@@ -1,0 +1,205 @@
+[
+ {
+  "id": "hook1",
+  "s": 0.0,
+  "e": 2.134,
+  "voice": "af_heart",
+  "text": "Nobody in Pinewhistle builds the snowmen."
+ },
+ {
+  "id": "hook2",
+  "s": 2.284,
+  "e": 4.173,
+  "voice": "af_heart",
+  "text": "But every snow day, there are more of them."
+ },
+ {
+  "id": "card",
+  "s": 4.523,
+  "e": 10.611,
+  "voice": "af_heart",
+  "text": "School's cancelled, and every kid on Maple Street finds the same card on their doorstep. Snow Day Rules."
+ },
+ {
+  "id": "r1",
+  "s": 10.861,
+  "e": 12.837,
+  "voice": "af_heart",
+  "text": "Be home before the streetlights come on."
+ },
+ {
+  "id": "r2",
+  "s": 12.987,
+  "e": 15.421,
+  "voice": "af_heart",
+  "text": "You may build a snowman, but never give it a face."
+ },
+ {
+  "id": "r3",
+  "s": 15.571,
+  "e": 17.829,
+  "voice": "af_heart",
+  "text": "Count the snowmen at noon, and again at dusk."
+ },
+ {
+  "id": "r4",
+  "s": 17.979,
+  "e": 21.257,
+  "voice": "af_heart",
+  "text": "If one is closer to your house than this morning, do not go outside."
+ },
+ {
+  "id": "r5",
+  "s": 21.407,
+  "e": 23.871,
+  "voice": "af_heart",
+  "text": "If the snow starts falling up, go to the basement."
+ },
+ {
+  "id": "r6",
+  "s": 24.021,
+  "e": 25.312,
+  "voice": "af_heart",
+  "text": "Rule six is torn off."
+ },
+ {
+  "id": "kids1",
+  "s": 25.662,
+  "e": 30.252,
+  "voice": "af_heart",
+  "text": "June reads it twice. Her little brother Pip can't read yet. Theo doesn't read it at all."
+ },
+ {
+  "id": "kids2",
+  "s": 30.452,
+  "e": 33.464,
+  "voice": "af_heart",
+  "text": "And Mo, the new kid, got a card with nothing written on it."
+ },
+ {
+  "id": "noon1",
+  "s": 33.814,
+  "e": 39.158,
+  "voice": "af_heart",
+  "text": "At noon there are three snowmen on the street. Round heads, stick arms, and nothing where a face should be."
+ },
+ {
+  "id": "theo1",
+  "s": 39.408,
+  "e": 44.743,
+  "voice": "af_heart",
+  "text": "Theo thinks that's creepy. So he finds two lumps of coal and pushes them in, right where the eyes go."
+ },
+ {
+  "id": "theo2",
+  "s": 44.893,
+  "e": 45.925,
+  "voice": "am_puck",
+  "text": "See? Now it's friendly."
+ },
+ {
+  "id": "laugh",
+  "s": 46.225,
+  "e": 47.155,
+  "voice": "af_heart",
+  "text": "Nobody laughs."
+ },
+ {
+  "id": "dusk1",
+  "s": 47.605,
+  "e": 51.505,
+  "voice": "af_heart",
+  "text": "At dusk the sky turns pink, and June counts again, like the card says."
+ },
+ {
+  "id": "count",
+  "s": 51.655,
+  "e": 53.43,
+  "voice": "af_heart",
+  "text": "One. Two. Three. Four."
+ },
+ {
+  "id": "dusk2",
+  "s": 53.83,
+  "e": 59.111,
+  "voice": "af_heart",
+  "text": "There's a new one at the end of her driveway. No face. Just a little closer to the house than the others."
+ },
+ {
+  "id": "dusk3",
+  "s": 59.361,
+  "e": 63.343,
+  "voice": "af_heart",
+  "text": "And the one with Theo's coal eyes has turned around. It's facing Theo's house."
+ },
+ {
+  "id": "lights",
+  "s": 63.693,
+  "e": 66.472,
+  "voice": "af_heart",
+  "text": "Then the streetlights come on, and Theo still isn't home."
+ },
+ {
+  "id": "knock",
+  "s": 66.972,
+  "e": 71.73,
+  "voice": "af_heart",
+  "text": "At ten o'clock, somebody knocks on June's front door. Three slow knocks. Then Theo's voice."
+ },
+ {
+  "id": "theo3",
+  "s": 71.93,
+  "e": 74.209,
+  "voice": "am_puck",
+  "text": "June, it's me. I'm freezing. Please, let me in."
+ },
+ {
+  "id": "porch",
+  "s": 74.609,
+  "e": 79.886,
+  "voice": "af_heart",
+  "text": "June looks out the window. The snowman from the driveway is on the porch now, right next to the door."
+ },
+ {
+  "id": "pip1",
+  "s": 80.186,
+  "e": 81.821,
+  "voice": "af_heart",
+  "text": "And behind her, Pip whispers,"
+ },
+ {
+  "id": "pip2",
+  "s": 81.921,
+  "e": 84.007,
+  "voice": "af_sky",
+  "text": "June... why is the snow going up?"
+ },
+ {
+  "id": "vote1",
+  "s": 84.507,
+  "e": 85.667,
+  "voice": "af_heart",
+  "text": "So, what does June do?"
+ },
+ {
+  "id": "voteA",
+  "s": 85.867,
+  "e": 87.36,
+  "voice": "af_heart",
+  "text": "A: open the door for Theo."
+ },
+ {
+  "id": "voteB",
+  "s": 87.56,
+  "e": 90.637,
+  "voice": "af_heart",
+  "text": "B: take Pip down to the basement, and leave Theo outside."
+ },
+ {
+  "id": "vote2",
+  "s": 90.887,
+  "e": 93.071,
+  "voice": "af_heart",
+  "text": "Comment A or B. The majority decides."
+ }
+]
