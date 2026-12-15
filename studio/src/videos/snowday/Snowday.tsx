@@ -73,19 +73,15 @@ const outline = (px: number, col = "#000") => {
 const RED = /^(footprints|faces|friendly|run|lock|didn't|stopped|four|freezing|knocked)$/i;
 
 /** the count is seen from inside, through her front window: a dark frame and frost round the edge of the picture */
+/** she is watching from her front window: a cold frosted edge, not a letterbox - the count stays full frame */
 const WindowFrame: React.FC<{ t: number }> = ({ t }) => {
   const t0 = ls("count") - 0.35, t1 = ls("k1") - 0.35;
   if (t < t0 || t > t1) return null;
-  const k = Math.min(1, (t - t0) / 0.25) * Math.min(1, (t1 - t) / 0.25);
-  const bar: React.CSSProperties = { position: "absolute", background: "#0b0d1c", opacity: 0.97 };
+  const k = Math.min(1, (t - t0) / 0.3) * Math.min(1, (t1 - t) / 0.3);
   return (
-    <AbsoluteFill style={{ opacity: k }}>
-      <div style={{ ...bar, left: 0, right: 0, top: 0, height: 300 }} />
-      <div style={{ ...bar, left: 0, right: 0, bottom: 0, height: 360 }} />
-      <div style={{ ...bar, top: 0, bottom: 0, left: 0, width: 74 }} />
-      <div style={{ ...bar, top: 0, bottom: 0, right: 0, width: 74 }} />
-      <div style={{ position: "absolute", left: 74, right: 74, top: 300, bottom: 360, boxShadow: "inset 0 0 120px 60px rgba(173,199,235,0.5), inset 0 0 26px 10px rgba(255,255,255,0.55)" }} />
-      <div style={{ ...bar, left: 0, right: 0, top: 1060, height: 22, opacity: 0.9 }} />
+    <AbsoluteFill style={{ opacity: k, pointerEvents: "none" }}>
+      <AbsoluteFill style={{ boxShadow: "inset 0 0 220px 90px rgba(10,14,32,0.92), inset 0 0 90px 30px rgba(168,196,236,0.30)" }} />
+      <AbsoluteFill style={{ background: "linear-gradient(180deg, rgba(176,204,240,0.16) 0%, rgba(176,204,240,0) 26%, rgba(176,204,240,0) 74%, rgba(176,204,240,0.14) 100%)" }} />
     </AbsoluteFill>
   );
 };
