@@ -17,3 +17,11 @@
 hour. Episode 2 is written from the winning vote.
 
 **YouTube Shorts title:** SNOW DAY - Episode 1 (you decide) #snowday #horror #animation
+
+## Account: @nobodyaskswhy (Instagram)
+- **Profile picture:** `out-shared/profile_picture.jpg` (a faceless snowman head; reads well in the circle crop).
+- **Name field:** Nobody Asks Why · You Decide
+- **Bio (under 150 characters):**
+  > Every rule has a reason. Nobody asks why.
+  > Animated horror where YOU vote what happens next.
+  > ❄️ SNOW DAY · Ep 1 ↓
