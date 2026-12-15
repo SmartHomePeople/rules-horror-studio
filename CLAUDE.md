@@ -34,7 +34,10 @@ Read `SERIES_BIBLE.md` first: format, stakes mechanic, pilot concepts, episode t
   - Final shot is always the A/B vote card.
 - **Voice:** Kokoro TTS (free, local). Word timings from mlx-whisper.
 - **Sound:** synthesized with the skill's `templates/audio` scripts.
-- **3D props:** Kenney CC0 kits (Holiday Kit for snow, Nature Kit, Fantasy Town Kit) in `studio/public/kenney/`.
+- **3D props:** built in code (no downloads): see `studio/src/videos/snowday/world.ts` (houses, pines, lamps, snowmen).
+- **Tools:** `tools/make_voice.py` (Kokoro + whisper from `lines.json`), `tools/sync_timing.py` (timings into the
+  composition), `tools/make_bed.py` (synth music + SFX), `tools/render_ep.sh` (full Mac render + review copies).
+  Test stills: `STILLS_GL=swangle node studio/scripts/bridge-stills.mjs out/x_ 100,200 0.5 SnowDayEp1` (cloud).
 - **Licences:** Remotion is free for individuals and companies of up to 3 people.
 
 ## Layout

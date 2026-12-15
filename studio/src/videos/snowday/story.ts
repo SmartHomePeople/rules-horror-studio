@@ -36,8 +36,8 @@ export const DRIVE_END: V3 = [4.6, 0, -3.2];      // end of June's driveway, by 
 /** the three noon snowmen + the fourth. S1 gets Theo's coal eyes. */
 export const SNOWMEN: { p: V3; yaw: number; h: number }[] = [
   { p: [-5.4, 0, 7.5], yaw: Math.PI / 2, h: 1.0 },   // S1, Theo's (faces the road at noon)
-  { p: [5.6, 0, 9.5], yaw: -Math.PI / 2, h: 0.95 },  // S2
-  { p: [-5.6, 0, -6], yaw: Math.PI / 2, h: 1.05 },   // S3
+  { p: [-5.0, 0, 0.5], yaw: Math.PI / 2 + 0.2, h: 0.95 },  // S2
+  { p: [-5.6, 0, -7], yaw: Math.PI / 2 - 0.15, h: 1.05 },   // S3
 ];
 /** S1 at dusk: turned to face Theo's house */
 export const S1_TURNED_YAW = Math.atan2(THEO_HOUSE[0] - SNOWMEN[0].p[0], THEO_HOUSE[2] - SNOWMEN[0].p[2]);
@@ -55,28 +55,28 @@ const c = (pos: V3, look: V3, fov = 40): Cam => ({ pos, look, fov });
 export const SHOTS: ShotDef[] = [
   // 1 HOOK: low over the road, a long line of faceless snowmen in every yard; slow push up the street
   { id: "hook", from: "hook1", light: "noon", snow: "down", stage: "crowd",
-    cams: [c([0.6, 1.25, 30], [0.2, 1.2, 0], 42), c([0.4, 1.5, 22], [0, 1.4, -10], 40)] },
+    cams: [c([2.3, 1.0, 26], [-0.6, 1.15, 0], 42), c([1.8, 1.2, 20], [-0.6, 1.3, -8], 40)] },
   // 2 THE CARD: June on her porch with the card (the rules card overlay takes the screen)
   { id: "card", from: "card", light: "noon", snow: "down", stage: "june_card",
     cams: [c([2.2, 1.5, -0.4], [7.0, 2.3, -0.9], 38), c([3.3, 1.45, -0.6], [7.0, 2.2, -0.9], 34)] },
   // 3 THE KIDS: the four of them in the road, camera tracks across
   { id: "kids", from: "kids1", light: "noon", snow: "down", stage: "kids",
-    cams: [c([-2.6, 1.2, 7.2], [-1.2, 1.0, 2.0], 38), c([2.4, 1.2, 7.2], [1.0, 1.0, 2.0], 38)] },
+    cams: [c([-1.0, 1.25, 10.5], [-0.6, 0.95, 2.3], 36), c([1.0, 1.2, 10.0], [0.4, 0.95, 2.3], 36)] },
   // 4 NOON: the street, three snowmen, kids small
   { id: "noon", from: "noon1", light: "noon", snow: "down", stage: "noon",
-    cams: [c([0.4, 3.2, 22], [0, 1.0, 2], 40), c([0.2, 2.6, 18.5], [0, 1.0, 1], 40)] },
+    cams: [c([1.6, 2.4, 25], [-5.0, 0.9, 0], 40), c([1.4, 2.1, 22.5], [-5.0, 0.9, 0], 40)] },
   // 5 THEO + COAL: close on S1, Theo pushes the eyes in, the others watch
   { id: "coal", from: "theo1", light: "noon", snow: "down", stage: "coal",
-    cams: [c([-1.8, 1.3, 9.6], [-5.2, 1.35, 7.6], 34), c([-2.4, 1.35, 9.0], [-5.3, 1.45, 7.6], 30)] },
+    cams: [c([-0.4, 1.35, 9.4], [-5.4, 1.1, 7.6], 42), c([-1.0, 1.35, 9.0], [-5.4, 1.15, 7.6], 38)] },
   // 6 DUSK COUNT: pink dusk; the camera pans across the snowmen from June's driveway
   { id: "count", from: "dusk1", light: "dusk", snow: "none", stage: "dusk",
-    cams: [c([6.2, 1.5, -1.0], [-4.0, 1.0, 9.0], 40), c([6.2, 1.5, -1.0], [-4.0, 1.0, -9.0], 40)] },
+    cams: [c([5.4, 1.6, 4.0], [-5.4, 1.0, 9.5], 40), c([5.4, 1.6, 4.0], [-5.6, 1.0, -8.0], 40)] },
   // 7 THE FOURTH: slow push on the new snowman at the end of the driveway, June's house behind
   { id: "fourth", from: "dusk2", light: "dusk", snow: "none", stage: "dusk",
     cams: [c([-0.6, 1.2, -9.5], [5.0, 1.0, -1.5], 36), c([0.8, 1.15, -7.6], [5.0, 1.0, -2.0], 30)] },
   // 8 TURNED: behind S1, looking past its head at Theo's house
   { id: "turned", from: "dusk3", light: "dusk", snow: "none", stage: "dusk",
-    cams: [c([-3.0, 1.6, 11.5], [-9.5, 1.6, -12], 36), c([-3.7, 1.7, 10.2], [-9.5, 1.8, -12], 32)] },
+    cams: [c([-4.4, 1.95, 11.0], [-10.5, 1.9, -16], 34), c([-4.7, 1.85, 10.0], [-10.5, 2.0, -16], 30)] },
   // 9 STREETLIGHTS: dusk -> night across the shot, the lamps come on, empty road
   { id: "lights", from: "lights", light: ["dusk", "night"], snow: "down", stage: "night",
     cams: [c([0.5, 2.2, 26], [0, 1.6, -8], 40), c([0.4, 2.0, 21], [0, 1.6, -10], 40)] },
@@ -85,13 +85,13 @@ export const SHOTS: ShotDef[] = [
     cams: [c([1.6, 1.4, 4.4], [8.0, 1.3, 0.4], 36), c([2.6, 1.35, 3.3], [8.0, 1.25, 0.4], 30)] },
   // 11 THE WINDOW: June's lit window; the porch snowman in the foreground
   { id: "porch", from: "porch", light: "night", snow: "down", stage: "porch",
-    cams: [c([3.6, 1.2, 6.0], [7.6, 1.4, 1.0], 34), c([4.6, 1.25, 4.8], [7.6, 1.5, 1.0], 28)] },
+    cams: [c([2.8, 1.3, 2.4], [8.0, 1.5, 0.6], 36), c([3.9, 1.3, 2.0], [8.0, 1.6, 0.6], 30)] },
   // 12 SNOW GOING UP: the street, the snow stops, then rises; camera tilts up after it
   { id: "up", from: "pip1", light: "night", snow: "rise", stage: "night_porch",
     cams: [c([1.0, 1.4, 14], [3, 1.4, 0], 38), c([1.2, 1.3, 13], [2.5, 5.0, 0], 42)] },
   // 13 VOTE: high wide over the night street (vote card overlay)
   { id: "vote", from: "vote1", light: "night", snow: "up", stage: "night_porch",
-    cams: [c([-6, 8, 24], [2, 0.8, 0], 42), c([-5, 9.5, 21], [2, 0.8, 0], 42)] },
+    cams: [c([-1.5, 2.0, 5.5], [8.0, 1.4, 0.8], 40), c([-0.4, 1.9, 4.6], [8.0, 1.4, 0.8], 38)] },
 ];
 export const SHOT_START = SHOTS.map((s, i) => (i === 0 ? 0 : Math.round(ls(s.from) * FPS) - 2)); // cut 2 f before the line
 export const shotAt = (f: number) => {

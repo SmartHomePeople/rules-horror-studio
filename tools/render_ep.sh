@@ -1,0 +1,23 @@
+#!/usr/bin/env bash
+# Full render of an episode on the Mac, plus small review files for the cloud session.
+# Usage: tools/render_ep.sh episodes/snowday/ep01 snowday SnowDayEp1 [--frames=0-299]
+set -euo pipefail
+EP="$1"; COMP_DIR="$2"; COMP="$3"; EXTRA="${4:-}"
+ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
+mkdir -p "studio/public/$COMP_DIR" out-shared
+cp "$EP/voice/voice.wav" "studio/public/$COMP_DIR/voice.wav"
+.venv/bin/python tools/make_bed.py "$EP" "studio/public/$COMP_DIR/bed.wav"
+cd studio
+export TMPDIR="$PWD/.remotion-tmp"; mkdir -p "$TMPDIR"
+START=$(date +%s)
+npx remotion render src/index.ts "$COMP" "out/$COMP.mp4" --gl=angle --props='{"audio":true}' --crf=18 --concurrency=6 $EXTRA
+echo "render took $(( $(date +%s) - START )) s"
+cd "$ROOT"
+cp "studio/out/$COMP.mp4" "$EP/final.mp4"
+# review copies: 540p preview + one frame every 3 s as a contact sheet
+ffmpeg -y -loglevel error -i "$EP/final.mp4" -vf scale=540:-2 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k "out-shared/${COMP}_preview.mp4"
+ffmpeg -y -loglevel error -i "$EP/final.mp4" -vf "fps=1/3,scale=270:-2,tile=8x4" -frames:v 1 "out-shared/${COMP}_sheet.jpg"
+ffprobe -v error -show_entries format=duration:stream=codec_name,width,height -of compact "$EP/final.mp4"
+git add -f "out-shared/${COMP}_preview.mp4" "out-shared/${COMP}_sheet.jpg"
+git commit -qm "Render $COMP (review copies)" && git push -q origin main
+echo "DONE $COMP"

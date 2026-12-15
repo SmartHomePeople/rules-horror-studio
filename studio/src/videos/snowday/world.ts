@@ -38,11 +38,11 @@ export const SNOW_LIGHTS: Record<LightName, Preset> = {
     fog: "#d6e4f2", fogNear: 40, fogFar: 320, sunCol: "#fff6ea", sunI: 2.6, sat: 1.06, snow: "#ffffff", grade: GRADE_DAY2,
   },
   dusk: {
-    az: 25, el: 7,
-    lit: [1.5, 0.86, 0.72], shade: [0.2, 0.18, 0.44], lift: [0.05, 0.04, 0.15], lambert: 0.3, sideK: 0.82, term: 0.08,
+    az: 115, el: 9,
+    lit: [1.62, 1.0, 0.78], shade: [0.34, 0.27, 0.5], lift: [0.06, 0.04, 0.12], lambert: 0.3, sideK: 0.84, term: 0.1,
     charTint: [1.0, 0.82, 0.8], charShade: 0.86, charGrad: 0.1, bodyGrad: 0.25, sideTint: [0.85, 0.8, 0.98],
     sky: ["#ffb89c", "#f5a0a4", "#cf8fb4", "#8f7ab4", "#4f5c9e"], skyE: [0, 4, 10, 20, 42],
-    fog: "#dca2b0", fogNear: 35, fogFar: 260, sunCol: "#ffb08a", sunI: 4.5, sat: 1.1, snow: "#ffe8f0", grade: GRADE_GOLDEN2,
+    fog: "#f0b4a8", fogNear: 45, fogFar: 300, sunCol: "#ffb08a", sunI: 4.5, sat: 1.12, snow: "#ffe8f0", grade: GRADE_GOLDEN2,
   },
   night: {
     az: -45, el: 32,
@@ -217,7 +217,7 @@ const makeSnowman = (h: number, eyes: boolean) => {
   if (eyes) {
     const coal = lam("coal", () => ({ color: "#1d1a22" }));
     for (const sgn of [-1, 1]) {
-      const e = new THREE.Mesh(new THREE.SphereGeometry(0.05 * h + 0.012, 10, 8), coal);
+      const e = new THREE.Mesh(new THREE.SphereGeometry(0.032 * h + 0.006, 10, 8), coal);
       e.position.set(sgn * rs[2] * 0.36, headY + rs[2] * 0.18, rs[2] * 0.9); e.scale.z = 0.6; eyeG.add(e);
     }
     g.add(eyeG);
@@ -260,18 +260,18 @@ const castFor = (stage: string, t: number): Pose[] => {
       { kid: "mo", p: [1.7, 0, 2.4], expr: "neutral", look: -0.5 },
     ];
     case "noon": return [
-      { kid: "theo", p: [-3.9, 0, 8.4], expr: "grin" },
-      { kid: "june", p: [-1.4, 0, 6.4], expr: "nervous" },
-      { kid: "pip", p: [-0.6, 0, 6.8], expr: "neutral" },
-      { kid: "mo", p: [0.6, 0, 7.6], expr: "neutral" },
+      { kid: "theo", p: [-4.0, 0, 9.3], expr: "grin" },
+      { kid: "june", p: [-2.5, 0, 10.6], expr: "nervous" },
+      { kid: "pip", p: [-1.9, 0, 11.2], expr: "neutral" },
+      { kid: "mo", p: [-3.3, 0, 12.0], expr: "neutral" },
     ];
     case "coal": {
       const done = t > COAL_AT();
       return [
-        { kid: "theo", p: [-4.6, 0, 8.6], expr: done ? "grin" : "whistle", look: -0.6, facing: -1 },
-        { kid: "june", p: [-3.2, 0, 5.3], expr: done ? "shock" : "nervous", look: -0.5 },
-        { kid: "pip", p: [-2.5, 0, 5.7], expr: done ? "dazed" : "neutral", look: -0.5 },
-        { kid: "mo", p: [-4.7, 0, 5.0], expr: done ? "stern" : "neutral", look: 0.3 },
+        { kid: "theo", p: [-4.7, 0, 6.8], expr: done ? "grin" : "whistle", look: -0.6, facing: -1 },
+        { kid: "june", p: [-7.2, 0, 9.6], expr: done ? "shock" : "nervous", look: 0.5 },
+        { kid: "pip", p: [-6.7, 0, 10.4], expr: done ? "dazed" : "neutral", look: 0.5 },
+        { kid: "mo", p: [-7.6, 0, 11.2], expr: done ? "stern" : "neutral", look: 0.3 },
       ];
     }
     default: return [];
@@ -377,7 +377,7 @@ export class SnowWorld {
     SNOWMEN.forEach((s, i) => { const sm = makeSnowman(s.h * 0.95, i === 0); sm.g.position.set(...s.p); sm.g.rotation.y = s.yaw; this.snowmen.push(sm); R.add(sm.g); });
     const s4 = makeSnowman(1.0, false); this.snowmen.push(s4); R.add(s4.g);
     for (let i = 0; i < 18; i++) {
-      const s = i % 2 ? 1 : -1, z = 20 - i * 4.6 - (s > 0 ? 2 : 0);
+      const s = i % 2 ? 1 : -1, z = 24 - i * 4.6 - (s > 0 ? 2 : 0);
       const c = makeSnowman(0.82 + 0.22 * hh(i + 11), false).g;
       c.position.set(s * (5.4 + 0.8 * hh(i + 4)), 0, z); c.rotation.y = -s * Math.PI / 2 + 0.3 * (hh(i) - 0.5);
       this.crowd.push(c); R.add(c);
