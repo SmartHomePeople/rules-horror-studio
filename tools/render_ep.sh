@@ -17,18 +17,19 @@ START=$(date +%s)
 npx remotion render src/index.ts "$COMP" "out/$COMP.mp4" --gl=angle --props='{"audio":true}' --crf=18 --concurrency=6 $EXTRA
 echo "render took $(( $(date +%s) - START )) s"
 cd "$ROOT"
-# loudness for Reels/Shorts: -14 LUFS integrated, -1.5 dBTP; video stream copied untouched
+# loudness for Reels/Shorts: -14 LUFS integrated; the ceiling is set to -2.5 dBTP because the AAC encode after
+# normalising adds about 0.7 dB back, which landed the last render at -1.3 dBFS. Video stream copied untouched.
 # two passes: a single loudnorm pass lands about 1.3 LU short of the target
-MEAS=$(ffmpeg -hide_banner -nostats -i "studio/out/$COMP.mp4" -af loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+MEAS=$(ffmpeg -hide_banner -nostats -i "studio/out/$COMP.mp4" -af loudnorm=I=-14:TP=-2.5:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
 MI=$(printf '%s' "$MEAS" | sed -n 's/.*"input_i" *: *"\([^"]*\)".*/\1/p')
 MT=$(printf '%s' "$MEAS" | sed -n 's/.*"input_tp" *: *"\([^"]*\)".*/\1/p')
 ML=$(printf '%s' "$MEAS" | sed -n 's/.*"input_lra" *: *"\([^"]*\)".*/\1/p')
 MX=$(printf '%s' "$MEAS" | sed -n 's/.*"input_thresh" *: *"\([^"]*\)".*/\1/p')
 MO=$(printf '%s' "$MEAS" | sed -n 's/.*"target_offset" *: *"\([^"]*\)".*/\1/p')
 if [ -n "$MI" ]; then
-  AF="loudnorm=I=-14:TP=-2.0:LRA=11:measured_I=$MI:measured_TP=$MT:measured_LRA=$ML:measured_thresh=$MX:offset=$MO:linear=true"
+  AF="loudnorm=I=-14:TP=-2.5:LRA=11:measured_I=$MI:measured_TP=$MT:measured_LRA=$ML:measured_thresh=$MX:offset=$MO:linear=true"
 else
-  AF="loudnorm=I=-14:TP=-2.0:LRA=11"
+  AF="loudnorm=I=-14:TP=-2.5:LRA=11"
 fi
 ffmpeg -y -loglevel error -i "studio/out/$COMP.mp4" -c:v copy -af "$AF" -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$EP/final.mp4"
 ffmpeg -hide_banner -i "$EP/final.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I:|Peak:)" | tail -2
