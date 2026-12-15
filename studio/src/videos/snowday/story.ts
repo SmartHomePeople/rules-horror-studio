@@ -175,14 +175,20 @@ export const SHOTS: ShotDef[] = [
     [ls("k1") - 0.35, c([7.1, 1.45, -0.9], [4.6, 0.95, -3.2], 31)]),
   // 19 THE KNOCK: close on the door and the shadow in the frosted glass
   S("knock", ls("k1") - 0.35, "hall", "hall", "none", 10,
-    [ls("k1") - 0.35, c(H(0.2, 1.35, 3.6), H(0.55, 1.2, 0), 44)], [ls("walk"), c(H(0.35, 1.3, 2.9), H(0.66, 1.2, 0), 40)]),
+    [ls("k1") - 0.35, c(H(0.2, 1.35, 3.6), H(0.55, 1.2, 0), 44)], [ls("t3") - 0.25, c(H(0.33, 1.3, 3.0), H(0.64, 1.2, 0), 41)]),
+  // 20 SHE HEARS HIM: June on the stairs while the voice outside says it is Theo
+  S("hear", ls("t3") - 0.25, "hall", "hall", "none", 9,
+    [ls("t3") - 0.25, c(H(0.75, 1.2, 2.7), H(-1.25, 0.92, 4.45), 40)], [ls("walk"), c(H(0.73, 1.19, 2.9), H(-1.26, 0.94, 4.45), 36)]),
   // 20 SHE GOES TO IT: June crosses the hall toward the lock
   S("walk", ls("walk"), "hall", "hall", "none", 10,
     [ls("walk"), c(H(1.45, 1.3, 3.9), H(-0.5, 1.0, 1.4), 44)], [ls("walk") + 1.9, c(H(1.35, 1.3, 3.5), H(-0.3, 1.0, 1.1), 42)]),
   // 21 AT THE LOCK: her hand going up, the shadow still there, and the text lands
   S("lock", ls("walk") + 1.9, "hall", "hall", "none", 8,
-    [ls("walk") + 1.9, c(H(-0.6, 1.35, 2.9), H(0.45, 1.1, 0.4), 42)], [ls("reveal"), c(H(-0.45, 1.32, 2.5), H(0.45, 1.12, 0.4), 38)]),
-  // 22 THE PORCH, then the vote over it: the figure at the door and the coal-eyed snowman beside it
+    [ls("walk") + 1.9, c(H(-0.6, 1.35, 2.9), H(0.45, 1.1, 0.4), 42)], [ls("readtext") + 1.9, c(H(-0.45, 1.32, 2.5), H(0.45, 1.12, 0.4), 38)]),
+  // 22 THE GLASS: while he reads "the real Theo is still outside", the shadow is still standing in it
+  S("glass", ls("readtext") + 1.9, "hall", "hall", "none", 11,
+    [ls("readtext") + 1.9, c(H(0.42, 1.3, 2.4), H(0.68, 1.2, 0), 34)], [ls("reveal"), c(H(0.5, 1.28, 1.95), H(0.7, 1.2, 0), 30)]),
+  // 23 THE PORCH, then the vote over it: the figure at the door and the coal-eyed snowman beside it
   S("porch", ls("reveal"), "night", "porch", "down", 10,
     [ls("reveal"), c([1.6, 1.25, -2.9], [7.4, 1.0, 0.2], 40)], [ls("vote"), c([2.3, 1.3, -2.6], [7.3, 1.6, 0.45], 42)],
     [END_T, c([2.6, 1.35, -2.35], [7.3, 1.8, 0.48], 42)]),
