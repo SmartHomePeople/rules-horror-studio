@@ -1,6 +1,6 @@
 # Rules-horror cartoon shorts studio
 
-Goal: an autonomous pipeline that makes an original interactive rules-horror series as 55-65 s vertical shorts for
+Goal: an autonomous pipeline that makes an original interactive rules-horror series as 75-95 s vertical shorts for
 Instagram Reels first, then TikTok and YouTube Shorts. Characters are flat 2D cartoons in a colourful, ink-outlined
 3D world, rendered with three.js inside Remotion on the owner's MacBook Pro (M3 Max, 36 GB). No AI video
 generators and no paid tools.

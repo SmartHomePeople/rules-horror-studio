@@ -1,6 +1,6 @@
 # Rules-horror cartoon series: series bible (draft v0.1)
 
-Format: an interactive horror series of 55-65 s vertical shorts. 2D cartoon characters live in a colourful,
+Format: an interactive horror series of 75-95 s vertical shorts (reference: their S1 Ep2 runs 1:32). 2D cartoon characters live in a colourful,
 ink-outlined 3D world (the claude-animated-shorts look, re-lit for night). Every episode ends with a vote, and
 the majority in the comments decides the next episode.
 
@@ -42,23 +42,33 @@ given a face can *see*, and the first thing it looks for is whoever gave it one.
 **Looks (lighting arcs over each episode):** warm snowy noon, pink-golden dusk with long violet shadows, then deep
 night blue with warm window light pools. The look should be cosy first and wrong second.
 
-**Episode 1 draft script (~210 words, ~57 s at 3.7 words/s)**
-> In Pinewhistle, you can build a snowman on a snow day, but you are never allowed to give it a face.
-> School's cancelled, and every kid on Maple Street gets the same little card from the town hall. Snow Day Rules.
-> June reads it twice. Theo doesn't read it at all.
-> By noon there are three snowmen on the street. Round heads, stick arms, and nothing where a face should be.
+**Episode 1 script v2 (hook rewritten; target ~85 s to match the reference series, whose S1 Ep2 runs 1:32)**
+
+Hook rule, taken from the measured formula in the skill's source video: the first spoken line is a paradox, with no
+intro or setup. Frame 0 already shows the faceless snowmen and the `4/4 HOME` counter; the narration starts at
+frame 0 with zero dead air. Lighting follows the story: bright noon while the rules are set up, pink dusk for the
+escalation, deep night blue from the moment Theo is missing.
+
+> Nobody in Pinewhistle builds the snowmen. But every snow day, there are more of them.
+> School's cancelled, and every kid on Maple Street finds the same card on their doorstep. Snow Day Rules.
+> Be home before the streetlights come on. You may build a snowman, but never give it a face. Count the snowmen
+> at noon, and again at dusk. If one is closer to your house than this morning, do not go outside. If the snow
+> starts falling up, go to the basement. Rule six is torn off.
+> June reads it twice. Her little brother Pip can't read yet. Theo doesn't read it at all. And Mo, the new kid,
+> got a card with nothing written on it.
+> At noon there are three snowmen on the street. Round heads, stick arms, and nothing where a face should be.
 > Theo thinks that's creepy. So he finds two lumps of coal and pushes them in, right where the eyes go.
 > "See? Now it's friendly."
 > Nobody laughs.
-> At dusk June counts the snowmen again, like the card says. One, two, three... four.
+> At dusk the sky turns pink, and June counts again, like the card says. One. Two. Three. Four.
 > There's a new one at the end of her driveway. No face. Just a little closer to the house than the others.
+> And the one with Theo's coal eyes has turned around. It's facing Theo's house.
 > Then the streetlights come on, and Theo still isn't home.
-> At ten o'clock somebody knocks on June's front door. Three slow knocks. Then Theo's voice: "June, it's me, I'm
-> freezing, let me in."
-> But rule four says if a snowman is closer to your house than this morning, you do not go outside.
-> And the one in the driveway is now on the porch.
-> So, what does June do?
-> **A:** open the door for Theo. **B:** stay inside and go to the basement.
+> At ten o'clock, somebody knocks on June's front door. Three slow knocks. Then Theo's voice: "June, it's me.
+> I'm freezing. Please, let me in."
+> June looks out the window. The snowman from the driveway is on the porch now, right next to the door.
+> And behind her, Pip whispers, "June... why is the snow going up?"
+> So, what does June do? A: open the door for Theo. B: take Pip down to the basement, and leave Theo outside.
 > Comment A or B. The majority decides.
 
 ### 2. THE PIER AFTER DARK
@@ -77,7 +87,7 @@ matters more than all the others: the light must never go out.
 - **Look:** golden-hour island, then fog and a sweeping beam. Strong lighting set pieces.
 
 ## Episode template (every episode)
-1. **Hook (sentence 1, no intro):** the rule, stated so it sounds absurd or dangerous.
+1. **Hook (sentence 1, no intro, frame 0):** a paradox or impossible fact about the place (e.g. "Nobody builds the snowmen. But every snow day, there are more of them."). Never open on setup like "School is cancelled...".
 2. **Setting (1-2 lines):** place, time, who.
 3. **Escalation (3-4 beats):** each beat a little worse. One small joke or human moment.
 4. **The rule bites:** something happens exactly as the rule warned.
