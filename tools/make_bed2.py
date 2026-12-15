@@ -122,7 +122,7 @@ for cue, lvl in [("mom1", -18), ("mom2", -16), ("mom3", -16), ("mom4", -17), ("t
     add(buzz(), s(cue) - 0.02, db(lvl)); add(ding(), s(cue) + 0.05, db(lvl - 4), 0.1)
 # footsteps: Theo jogging in (noon) and sprinting (dusk) -- same paths and speeds as story.ts
 def path_len(p): return sum(np.hypot(p[i + 1][0] - p[i][0], p[i + 1][2] - p[i][2]) for i in range(len(p) - 1))
-ARRIVE = [[-0.6, 0, 11.6], [-2.6, 0, 9.7], [-4.75, 0, 7.6]]; RUN = [[-3.4, 0, 4.4], [-1.4, 0, 1.5], [0.4, 0, -4.5], [1.6, 0, -10.2]]
+ARRIVE = [[-0.6, 0, 11.6], [-2.6, 0, 9.7], [-4.6, 0, 7.6]]; RUN = [[-3.4, 0, 4.4], [-1.4, 0, 1.5], [0.4, 0, -4.5], [1.6, 0, -10.2]]
 a0 = s("t1") - 0.35 - path_len(ARRIVE) / 2.3
 for j, tt0 in enumerate(np.arange(a0 + 0.25 / 2.3, s("t1") - 0.35, 0.62 / 2.3)): add(crunch(), tt0, db(-21), 0.15 * (-1) ** j)
 r0 = s("gone") - path_len(RUN) / 3.6

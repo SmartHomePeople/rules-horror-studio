@@ -45,7 +45,7 @@ export const yawTo = (a: V3, b: V3) => Math.atan2(b[0] - a[0], b[2] - a[2]);
 /** S1's head at dusk: turned to look at Theo's house */
 export const S1_LOOK_THEO = yawTo(SNOWMEN[0].p, [-8, 0, -16]);
 /** Theo's positions */
-export const THEO_COAL: V3 = [-4.75, 0, 7.6];       // in front of S1's face (clear of the stick arms), pushing the coal in
+export const THEO_COAL: V3 = [-4.6, 0, 7.6];        // in front of S1's face (clear of the stick arms), pushing the coal in
 export const THEO_DUSK: V3 = [-3.4, 0, 4.4];        // the yard edge at sunset
 export const ARRIVE: V3[] = [[-0.6, 0, 11.6], [-2.6, 0, 9.7], THEO_COAL];  // noon: jogs in from the road
 export const RUN: V3[] = [THEO_DUSK, [-1.4, 0, 1.5], [0.4, 0, -4.5], [1.6, 0, -10.2]]; // dusk: runs for home, stops dead
@@ -76,7 +76,7 @@ const sm = (i: number, y = 1.05): V3 => [SNOWMEN[i].p[0], y, SNOWMEN[i].p[2]];
 export const SHOTS: ShotDef[] = [
   // 1 HOOK: low dolly toward the three faceless snowmen across the untouched yard
   S("hook", 0, "noon", "yard", "down", 5,
-    [0, c([-4.0, 4.5, 14.0], [-5.3, 0.6, 0.5], 50)], [ls("n2") + 0.3, c([-4.1, 3.6, 11.5], [-5.3, 0.6, 0.0], 46)]),
+    [0, c([-6.4, 3.3, 14.5], [-5.1, 0.5, 0.0], 48)], [ls("n2") + 0.3, c([-6.3, 2.7, 12.0], [-5.1, 0.55, -0.5], 46)]),
   // 2 NO FOOTPRINTS: an inch above the smooth snow up to a snowman's base, tilting up its body
   S("skim", wordAt("n2", "no") - 0.25, "noon", "yard", "down", 10,
     [wordAt("n2", "no") - 0.25, c([-2.4, 0.16, 3.1], [-5.0, 0.12, 0.8], 40)], [ls("mom1") - 0.25, c([-3.6, 0.32, 1.7], [-5.0, 1.15, 0.6], 44)]),
@@ -119,7 +119,7 @@ export const SHOTS: ShotDef[] = [
   S("night", ls("night"), "night", "night", "down", 0,
     [ls("night"), c([0.4, 7.4, 33], [0.6, 1.6, -8], 54)], [ls("inside"), c([0.4, 7.0, 31], [0.6, 1.6, -8], 54)]),
   // 16 INSIDE: the hallway, June on the stairs, the red door with the frosted window
-  S("hall", ls("inside"), "hall", "hall", "none", 8,
+  S("hall", ls("inside"), "hall", "hall", "none", 4,
     [ls("inside"), c(H(-1.45, 1.6, 6.25), H(-0.95, 0.95, 1.6), 50)], [ls("k1") - 0.15, c(H(-1.35, 1.55, 5.95), H(-0.9, 0.97, 1.6), 46)]),
   // 16b THE KNOCK: closer on the door and the frosted glass
   S("door", ls("k1") - 0.15, "hall", "hall", "none", 10,

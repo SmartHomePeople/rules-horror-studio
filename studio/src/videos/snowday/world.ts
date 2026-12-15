@@ -324,7 +324,7 @@ const castFor = (stage: string, shot: string, t: number): Pose[] => {
       ];
       const pose = Math.max(pushAt(t, ls("coal1")), pushAt(t, ls("coal2")));
       return [{ kid: "theo", p: THEO_COAL, view: "side", heading: [SNOWMEN[0].p[0] - THEO_COAL[0], SNOWMEN[0].p[2] - THEO_COAL[2]],
-        so: { mode: "push", pose: q2(pose), hand: [490, 355], expr: done ? "grin" : "whistle" } }];
+        so: { mode: "push", pose: q2(pose), hand: [560, 355], expr: done ? "grin" : "whistle" } }];
     }
     case "dusk": {
       const scared = shot === "notice";
