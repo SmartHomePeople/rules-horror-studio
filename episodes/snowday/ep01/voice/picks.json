@@ -40,7 +40,7 @@
   }
  },
  "n3": {
-  "take": "n3_1.wav",
+  "take": "n3_0.wav",
   "all": {
    "n3_0.wav": {
     "err": 0.0,
@@ -119,68 +119,28 @@
    }
   }
  },
- "c1": {
-  "take": "c1_2.wav",
+ "count": {
+  "take": "count_2.wav",
   "all": {
-   "c1_0.wav": {
-    "err": 1.0,
-    "dead": 0.0,
-    "dur": 0.83
-   },
-   "c1_1.wav": {
-    "err": 1.0,
-    "dead": 0.0,
-    "dur": 0.45
-   },
-   "c1_2.wav": {
-    "err": 1.0,
-    "dead": 0.0,
-    "dur": 0.19
-   }
-  }
- },
- "c2": {
-  "take": "c2_2.wav",
-  "all": {
-   "c2_0.wav": {
-    "err": 1.0,
-    "dead": 0.0,
-    "dur": 0.37
-   },
-   "c2_1.wav": {
-    "err": 1.0,
-    "dead": 0.0,
-    "dur": 1.03
-   },
-   "c2_2.wav": {
+   "count_0.wav": {
     "err": 0.0,
-    "dead": 0.0,
-    "dur": 1.27
-   }
-  }
- },
- "c3": {
-  "take": "c3_0.wav",
-  "all": {
-   "c3_0.wav": {
-    "err": 0.0,
-    "dead": 0.0,
-    "dur": 0.48
+    "dead": 0.44,
+    "dur": 1.37
    },
-   "c3_1.wav": {
-    "err": 1.0,
-    "dead": 0.3,
-    "dur": 1.69
-   },
-   "c3_2.wav": {
+   "count_1.wav": {
     "err": 0.0,
-    "dead": 0.0,
-    "dur": 0.49
+    "dead": 0.32,
+    "dur": 1.77
+   },
+   "count_2.wav": {
+    "err": 0.0,
+    "dead": 0.52,
+    "dur": 2.14
    }
   }
  },
  "t3": {
-  "take": "t3_0.wav",
+  "take": "t3_1.wav",
   "all": {
    "t3_0.wav": {
     "err": 0.0,
@@ -220,7 +180,7 @@
   }
  },
  "t4": {
-  "take": "t4_0.wav",
+  "take": "t4_1.wav",
   "all": {
    "t4_0.wav": {
     "err": 0.0,

@@ -16,77 +16,63 @@
  {
   "id": "n3",
   "s": 8.9,
-  "e": 10.7,
+  "e": 11.08,
   "voice": "narrator",
   "text": "Theo never believed in the rules."
  },
  {
   "id": "t1",
-  "s": 11.0,
-  "e": 12.92,
+  "s": 11.38,
+  "e": 13.3,
   "voice": "theo",
   "text": "Relax, June. It's just snow."
  },
  {
   "id": "t2",
-  "s": 15.62,
-  "e": 17.02,
+  "s": 16.0,
+  "e": 17.4,
   "voice": "theo",
   "text": "See? Now he's friendly."
  },
  {
   "id": "n4",
-  "s": 19.77,
-  "e": 22.46,
+  "s": 20.15,
+  "e": 22.84,
   "voice": "narrator",
   "text": "At sunset, June counted them again."
  },
  {
-  "id": "c1",
-  "s": 22.81,
-  "e": 23.0,
+  "id": "count",
+  "s": 23.14,
+  "e": 25.28,
   "voice": "narrator",
-  "text": "One."
- },
- {
-  "id": "c2",
-  "s": 23.35,
-  "e": 24.62,
-  "voice": "narrator",
-  "text": "Two."
- },
- {
-  "id": "c3",
-  "s": 24.97,
-  "e": 25.45,
-  "voice": "narrator",
-  "text": "Three."
+  "text": "One... two... three."
  },
  {
   "id": "t3",
-  "s": 27.35,
-  "e": 28.51,
+  "s": 27.18,
+  "e": 28.67,
   "voice": "theo",
   "text": "June... who built that one?"
  },
  {
   "id": "n6",
-  "s": 31.61,
-  "e": 32.94,
+  "s": 31.77,
+  "e": 33.1,
   "voice": "narrator",
   "text": "Theo ran for home."
  },
  {
   "id": "t4",
-  "s": 44.36,
-  "e": 47.18,
+  "s": 44.52,
+  "e": 47.91,
   "voice": "theo",
   "text": "June, it's me, Theo. I'm freezing. Please let me in."
  },
  {
   "id": "n7",
-  "s": 54.68,
-  "e": 58.66,
+  "s": 55.41,
+  "e": 59.39,
   "voice": "narrator",
   "text": "Open the door, or keep it locked? Comment A or B."
  }
