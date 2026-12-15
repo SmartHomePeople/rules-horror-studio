@@ -1,9 +1,26 @@
-"""Copy an episode's voice timings into the Remotion project: python3 tools/sync_timing.py episodes/snowday/ep01 snowday"""
+"""Write the composition's timing.json from an episode timeline.
+Usage: python3 tools/sync_timing.py episodes/snowday/ep01 snowday
+With voice/lines_timed.json + words.json (from make_voice2.py) it uses the real takes; without them it estimates."""
 import json, sys
 from pathlib import Path
+sys.path.insert(0, str(Path(__file__).parent))
+from timeline import load, resolve, est
 ep, comp = Path(sys.argv[1]), sys.argv[2]
-L = json.loads((ep / "voice/lines_timed.json").read_text()); W = json.loads((ep / "voice/words.json").read_text())
-lines = [{"id": l["id"], "s": l["s"], "e": l["e"], "text": l["text"]} for l in L]
-words = [{"w": w["w"], "s": w["s"], "e": w["e"], "line": w.get("line")} for w in W]
-Path(f"studio/src/videos/{comp}/timing.json").write_text(json.dumps({"lines": lines, "words": words}, separators=(",", ":")))
-print(f"{len(lines)} lines, {len(words)} words, voice ends {lines[-1]['e']:.2f} s")
+tl = load(ep)
+lt, wp = ep / "voice/lines_timed.json", ep / "voice/words.json"
+real = lt.exists() and wp.exists() and (ep / "voice/events.json").exists() and "--estimate" not in sys.argv
+if real:
+    L = {l["id"]: l for l in json.loads(lt.read_text())}
+    T = {k: {"s": v["s"], "e": v["e"]} for k, v in json.loads((ep / "voice/events.json").read_text()).items()}
+    words = [{"w": w["w"], "s": w["s"], "e": w["e"], "line": w.get("line")} for w in json.loads(wp.read_text())]
+else:
+    T = resolve(tl)
+    words = []
+    for ev in tl["events"]:
+        if "voice" not in ev: continue
+        ws = ev["text"].split(); s, e = T[ev["id"]]["s"], T[ev["id"]]["e"] - 0.2; d = (e - s) / len(ws)
+        words += [{"w": w, "s": round(s + i * d, 3), "e": round(s + (i + 1) * d, 3), "line": ev["id"]} for i, w in enumerate(ws)]
+lines = [{"id": ev["id"], "s": T[ev["id"]]["s"], "e": T[ev["id"]]["e"], "text": ev.get("text", ""), "voice": ev.get("voice")} for ev in tl["events"]]
+out = {"estimated": not real, "end": T["_end"]["s"], "events": lines, "words": words}
+Path(f"studio/src/videos/{comp}/timing.json").write_text(json.dumps(out, separators=(",", ":")))
+print(f"{'real' if real else 'ESTIMATED'} timing: {len(lines)} events, {len(words)} words, ends {out['end']:.2f} s")

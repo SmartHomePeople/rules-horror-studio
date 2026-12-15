@@ -1,4 +1,4 @@
-// SNOW DAY world: Maple Street in Pinewhistle, built in code (no downloaded models). Reuses the bridge template's
+// SNOW DAY world (v2): Maple Street in Pinewhistle and the hallway inside June's house, built in code (no downloads). Reuses the bridge template's
 // look engine: two-tone world shading (shade.ts), lit flat character cards (cast.ts Actor/Pool + toon.ts), ink pass.
 // update(f, cam, scene) poses everything for frame f (a pure function of f).
 import * as THREE from "three";
@@ -7,12 +7,13 @@ import { ctex, rep, roofHD } from "../bridge/paint";
 import { TONE, CHAR, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { Pool, Actor, Fx } from "../bridge/cast";
-import { bodyFront, fxContact, Outfit, Expr, SKINS } from "../bridge/toon";
+import { Pen, bodyFront, bodySide, fxContact, Outfit, Expr, SKINS, FrontOpts, SideOpts } from "../bridge/toon";
 import { GradeParams } from "../bridge/grade";
 import { GRADE_DAY2, GRADE_GOLDEN2 } from "../bridge/grade";
 import {
-  FPS, V3, LightName, SHOTS, SNOWMEN, S1_TURNED_YAW, JUNE_HOUSE, THEO_HOUSE, PORCH, DRIVE_END, camAt, shotAt, lightAt,
-  lampsAt, snowDirAt, WORDS, ls, clamp01,
+  FPS, V3, LightName, SHOTS, SNOWMEN, S1_LOOK_THEO, JUNE_HOUSE, THEO_HOUSE, PORCH, FIGURE, DRIVE_END, JUNE_PORCH, THEO_COAL, THEO_DUSK,
+  PHONE_AT, HALL, hall, LAMPS, camAt, shotAt, lightAt, lampAt, snowDirAt, ls, le, smooth, yawTo, walkAt, Walk,
+  THEO_ARRIVE, THEO_RUN, JUNE_WALK,
 } from "./story";
 
 // ---------------- light presets (ours: noon / dusk / night) ----------------
@@ -50,6 +51,14 @@ export const SNOW_LIGHTS: Record<LightName, Preset> = {
     charTint: [0.66, 0.72, 0.98], charShade: 0.84, charGrad: 0.08, bodyGrad: 0.2, sideTint: [0.75, 0.8, 1.0],
     sky: ["#34467e", "#2a3a6e", "#1f2c5a", "#172248", "#101839"], skyE: [0, 3, 9, 18, 40],
     fog: "#2c3b6a", fogNear: 25, fogFar: 190, sunCol: "#b9c8ff", sunI: 1.6, sat: 1.0, snow: "#c9d6ff", grade: GRADE_NIGHT,
+  },
+  // inside June's house at night: one warm lamp, deep shadows
+  hall: {
+    az: 135, el: 28,
+    lit: [1.3, 0.98, 0.7], shade: [0.3, 0.22, 0.3], lift: [0.05, 0.035, 0.05], lambert: 0.4, sideK: 0.84, term: 0.2,
+    charTint: [1.0, 0.86, 0.74], charShade: 0.84, charGrad: 0.1, bodyGrad: 0.24, sideTint: [0.88, 0.82, 0.92],
+    sky: ["#34467e", "#2a3a6e", "#1f2c5a", "#172248", "#101839"], skyE: [0, 3, 9, 18, 40],
+    fog: "#2a2228", fogNear: 80, fogFar: 400, sunCol: "#ffc58a", sunI: 2.0, sat: 1.04, snow: "#ffffff", grade: GRADE_GOLDEN2,
   },
 };
 const L3 = (a: C3, b: C3, t: number): C3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
@@ -102,6 +111,45 @@ const flakeTex = () => ctex("flake", 64, 64, (g) => {
   const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
   gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.5, "rgba(255,255,255,0.85)"); gr.addColorStop(1, "rgba(255,255,255,0)");
   g.fillStyle = gr; g.fillRect(0, 0, 64, 64);
+});
+
+const printTex = () => ctex("bootPrint", 64, 128, (g) => {
+  g.clearRect(0, 0, 64, 128);
+  const pr = (cx: number, cy: number, rx: number, ry: number, a: number) => { g.fillStyle = `rgba(40,50,90,${a})`; g.beginPath(); g.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); g.fill(); };
+  pr(32, 40, 22, 34, 0.55); pr(32, 98, 17, 22, 0.55);   // sole + heel
+  pr(32, 40, 15, 26, 0.35); pr(32, 98, 11, 15, 0.35);   // pressed deeper in the middle
+  for (let y = 16; y < 70; y += 9) { g.fillStyle = "rgba(255,255,255,0.18)"; g.fillRect(14, y, 36, 3); } // tread
+});
+const wallpaperTex = () => ctex("wallpaper", 256, 256, (g, r) => {
+  g.fillStyle = "#6f8a7c"; g.fillRect(0, 0, 256, 256);
+  for (let x = 0; x < 256; x += 32) { g.fillStyle = "rgba(255,240,210,0.13)"; g.fillRect(x, 0, 10, 256); }
+  for (let i = 0; i < 40; i++) { g.fillStyle = "rgba(255,235,200,0.18)"; const x = (i % 8) * 32 + 21, y = Math.floor(i / 8) * 52 + 20 + r() * 4; g.beginPath(); g.arc(x, y, 3.5, 0, Math.PI * 2); g.fill(); }
+});
+const floorTex = () => ctex("woodFloor", 256, 512, (g, r) => {
+  for (let x = 0; x < 256; x += 32) {
+    for (let y = -r() * 300; y < 512; y += 300) { g.fillStyle = ["#8a5a3a", "#7d5034", "#93623f", "#86573a"][Math.floor(r() * 4)]; g.fillRect(x, y, 32, 300); g.fillStyle = "rgba(40,20,10,0.5)"; g.fillRect(x, y, 32, 3); }
+    g.fillStyle = "rgba(40,20,10,0.45)"; g.fillRect(x, 0, 2, 512);
+  }
+});
+const frostTex = () => ctex("frost", 128, 512, (g, r) => {
+  const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#4a66b0"); gr.addColorStop(1, "#22346c");
+  g.fillStyle = gr; g.fillRect(0, 0, 128, 512);
+  for (let i = 0; i < 2600; i++) { g.fillStyle = `rgba(200,220,255,${0.05 + r() * 0.12})`; g.fillRect(r() * 128, r() * 512, 2, 2); }
+});
+/** a small, blurred figure seen through frosted glass (head and shoulders, about Theo's size) */
+const shadowTex = () => ctex("frostShadow", 128, 512, (g) => {
+  g.clearRect(0, 0, 128, 512); g.filter = "blur(9px)"; g.fillStyle = "rgba(8,10,24,0.9)";
+  g.beginPath(); g.ellipse(64, 170, 30, 34, 0, 0, Math.PI * 2); g.fill();           // head
+  g.beginPath(); g.moveTo(14, 520); g.quadraticCurveTo(12, 230, 64, 218); g.quadraticCurveTo(116, 230, 114, 520); g.fill(); // shoulders
+  g.filter = "none";
+});
+const phoneTex = (lit: boolean) => ctex(lit ? "phoneLit" : "phoneOff", 256, 512, (g) => {
+  g.fillStyle = lit ? "#1c2340" : "#07080d"; g.fillRect(0, 0, 256, 512);
+  if (!lit) return;
+  g.fillStyle = "rgba(255,255,255,0.92)"; g.beginPath(); g.roundRect(14, 150, 228, 150, 26); g.fill();
+  g.fillStyle = "#1b1d26"; g.font = "bold 36px Arial"; g.fillText("June", 34, 200);
+  g.font = "32px Arial"; g.fillText("did you get", 34, 244); g.fillText("home?", 34, 282);
+  g.fillStyle = "rgba(255,255,255,0.7)"; g.font = "bold 64px Arial"; g.fillText("10:02", 52, 100);
 });
 
 // ---------------- houses ----------------
@@ -176,6 +224,8 @@ const buildHouse = (b: Batch, x: number, z: number, yaw: number, w: number, d: n
     b.add(boxGeo(V(-2.6, 2.9, hd), V(2.6, 3.05, hd + 1.6)), trim, m);
     b.add(boxGeo(V(-2.6, 3.05, hd), V(2.6, 3.3, hd + 1.6)), sn, m);
     b.add(boxGeo(V(-0.18, 2.62, hd + 0.08), V(0.18, 2.86, hd + 0.3)), glass, m); // porch light
+    b.add(boxGeo(V(-0.9, 0, hd + 1.4), V(0.9, 0.16, hd + 1.85)), lam("snowCap", () => ({ color: "#f6f8fc" })), m); // snowed-over step
+    b.add(boxGeo(V(-2.4, 0.3, hd + 0.15), V(-0.9, 0.36, hd + 0.8)), lam("snowCap", () => ({ color: "#f6f8fc" })), m);
   } else b.add(boxGeo(V(-1.0, 0, hd), V(1.0, 0.25, hd + 0.9)), lam("step", () => ({ color: "#a7a2ae" })), m);
 };
 
@@ -195,15 +245,19 @@ const bush = (b: Batch, x: number, z: number, s: number) =>
 
 // ---------------- snowmen ----------------
 const SNOWMAT = () => lam("snowman", () => ({ color: "#f8f9fd" }));
-const makeSnowman = (h: number, eyes: boolean) => {
+type Snowman = { g: THREE.Group; head: THREE.Group; eyes: THREE.Mesh[] };
+/** three balls, stick arms; the head (+ coal eyes) is its own group so it can turn */
+const makeSnowman = (h: number, eyes: boolean): Snowman => {
   const g = new THREE.Group(), sm = SNOWMAT(), stick = lam("stick", () => ({ color: "#6b4a36" }));
   const rs = [0.5, 0.37, 0.27].map((r) => r * h);
   let y = 0;
+  const head = new THREE.Group();
   rs.forEach((r, i) => {
     const s = new THREE.Mesh(new THREE.SphereGeometry(r, 28, 20), sm);
     s.scale.set(1, i === 0 ? 0.88 : 0.92, 1);
     y += i === 0 ? r * 0.85 : r * 0.85 + rs[i - 1] * 0.75;
-    s.position.y = y; s.castShadow = true; s.receiveShadow = true; g.add(s);
+    s.castShadow = true; s.receiveShadow = true;
+    if (i < 2) { s.position.y = y; g.add(s); } else { head.position.y = y; head.add(s); }
   });
   for (const sgn of [-1, 1]) { // stick arms out to the sides (local x), pointing slightly up
     const a = new THREE.Mesh(new THREE.CylinderGeometry(0.018 * h + 0.01, 0.03 * h + 0.01, 0.75 * h, 6), stick);
@@ -212,73 +266,88 @@ const makeSnowman = (h: number, eyes: boolean) => {
     const tw = new THREE.Mesh(new THREE.CylinderGeometry(0.012 * h + 0.006, 0.016 * h + 0.008, 0.22 * h, 5), stick);
     tw.position.set(sgn * (rs[1] + 0.55 * h), yy + 0.36 * h, 0); tw.rotation.z = sgn * -0.3; g.add(tw);
   }
-  const headY = y;
-  const eyeG = new THREE.Group();
+  const ev: THREE.Mesh[] = [];
   if (eyes) {
     const coal = lam("coal", () => ({ color: "#1d1a22" }));
     for (const sgn of [-1, 1]) {
-      const e = new THREE.Mesh(new THREE.SphereGeometry(0.032 * h + 0.006, 10, 8), coal);
-      e.position.set(sgn * rs[2] * 0.36, headY + rs[2] * 0.18, rs[2] * 0.9); e.scale.z = 0.6; eyeG.add(e);
+      const e = new THREE.Mesh(new THREE.SphereGeometry(0.034 * h + 0.007, 10, 8), coal);
+      e.position.set(sgn * rs[2] * 0.36, rs[2] * 0.18, rs[2] * 0.9); e.scale.z = 0.6; e.visible = false; head.add(e); ev.push(e);
     }
-    g.add(eyeG);
   }
-  return { g, eyes: eyeG };
+  g.add(head);
+  return { g, head, eyes: ev };
 };
 
 // ---------------- the cast ----------------
-type Kid = { name: string; o: Outfit; scale: number; seed: number };
-const KIDS: Record<string, Kid> = {
-  june: { name: "june", o: { jacket: "#d9473f", pants: "#2e3d66", boots: "#4a3020", hat: "cap", cap: "#f2c84a", build: "kid", skin: SKINS[0] }, scale: 1.0, seed: 3 },
-  theo: { name: "theo", o: { jacket: "#3f8f5a", pants: "#3b3f52", boots: "#2b2230", hat: "cap", cap: "#2f5fb5", build: "kid", skin: SKINS[1] }, scale: 1.04, seed: 5 },
-  pip: { name: "pip", o: { jacket: "#f2b632", pants: "#3b5b9a", boots: "#c0353a", hat: "cap", cap: "#e2453c", build: "kid", skin: SKINS[0] }, scale: 0.8, seed: 2 },
-  mo: { name: "mo", o: { jacket: "#7b5ac9", pants: "#2e3d66", boots: "#4a3020", hat: "hair", hair: "#2a1d18", build: "kid", skin: SKINS[3] }, scale: 0.98, seed: 6 },
+type Kid = { o: Outfit; scale: number; seed: number };
+const KIDS: Record<"june" | "theo", Kid> = {
+  june: { o: { jacket: "#d9473f", pants: "#2e3d66", boots: "#4a3020", hat: "cap", cap: "#f2c84a", hair: "#4a2c1e", build: "kid", skin: SKINS[0] }, scale: 1.0, seed: 3 },
+  theo: { o: { jacket: "#3f8f5a", pants: "#3b3f52", boots: "#2b2230", hat: "cap", cap: "#2f5fb5", hair: "#2a1d18", build: "kid", skin: SKINS[1] }, scale: 1.04, seed: 5 },
 };
-type Pose = { kid: string; p: V3; expr: Expr; look?: number; facing?: -1 | 0 | 1; wave?: number };
+/** view "auto" picks front / back / side from the heading against the camera (like the bridge template's viewOf) */
+type Pose = {
+  kid: "june" | "theo"; p: V3; view: "front" | "back" | "side" | "auto"; heading?: [number, number];
+  fo?: FrontOpts; so?: SideOpts; dist?: number; stepLen?: number; noBlob?: boolean;
+};
 const tier = (d: number): [number, number, number] =>
   d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 const hh = (i: number) => { const v = Math.sin(i * 127.1) * 43758.5453; return v - Math.floor(v); };
-/** 4-frame blinks every 1.5-3.5 s, desynchronised per kid */
+/** 4-frame blinks every 1.5-3.5 s */
 const blinkAt = (f: number, seed: number) => {
   let s = Math.round(20 * hh(seed));
   for (let n = 0; s <= f && n < 200; n++) { const k = f - s; if (k >= 0 && k < 4) return [0.5, 1, 1, 0.5][k]; s += Math.round(45 + 60 * hh(seed * 31 + n)); }
   return 0;
 };
-const wordEnd = (line: string, word: string) => {
-  const w = WORDS.find((x) => x.line === line && x.w.toLowerCase().replace(/[^a-z]/g, "") === word);
-  return w ? w.e : ls(line) + 2.5;
+const q2 = (x: number) => Math.round(x * 100) / 100;
+/** pushing a hand forward at time tc: 0 -> 1 -> back */
+const pushAt = (t: number, tc: number) => smooth((t - (tc - 0.42)) / 0.38) * (1 - smooth((t - (tc + 0.18)) / 0.35));
+/** walker pose along a path (jog / run / walk), auto view */
+const walker = (kid: "june" | "theo", w: Walk, t: number, stepLen: number, expr: Expr, stand?: Partial<Pose>): Pose => {
+  const a = walkAt(w, t);
+  if (!a.moving && a.done && stand) return { kid, p: a.p, view: "front", heading: a.dir, fo: { mode: "stand", expr }, ...stand };
+  return { kid, p: a.p, view: "auto", heading: a.dir, dist: a.dist, stepLen, fo: { mode: "march", expr, lift: 70 }, so: { mode: "march", expr } };
 };
-export const COAL_AT = () => wordEnd("theo1", "pushes") + 0.15;
 
 /** who stands where, per stage */
-const castFor = (stage: string, t: number): Pose[] => {
+const castFor = (stage: string, shot: string, t: number): Pose[] => {
   switch (stage) {
-    case "june_card": return [{ kid: "june", p: [6.9, 0.3, -0.9], expr: "nervous", look: -0.4 }];
-    case "kids": return [
-      { kid: "june", p: [-1.15, 0, 2.2], expr: "nervous", look: 0.3 },
-      { kid: "pip", p: [-0.45, 0, 2.6], expr: "neutral", look: -0.2 },
-      { kid: "theo", p: [0.35, 0, 2.1], expr: "grin", look: -0.2 },
-      { kid: "mo", p: [1.15, 0, 2.4], expr: "neutral", look: -0.5 },
-    ];
-    case "noon": return [
-      { kid: "theo", p: [-4.0, 0, 9.3], expr: "grin" },
-      { kid: "june", p: [-2.5, 0, 10.6], expr: "nervous" },
-      { kid: "pip", p: [-1.9, 0, 11.2], expr: "neutral" },
-      { kid: "mo", p: [-3.3, 0, 12.0], expr: "neutral" },
-    ];
-    case "coal": {
-      const done = t > COAL_AT();
-      return [
-        { kid: "theo", p: [-5.0, 0, 7.05], expr: done ? "grin" : "whistle", look: -0.6, facing: -1 },
-        { kid: "june", p: [-7.2, 0, 9.6], expr: done ? "shock" : "nervous", look: 0.5 },
-        { kid: "pip", p: [-6.7, 0, 10.4], expr: done ? "dazed" : "neutral", look: 0.5 },
-        { kid: "mo", p: [-7.6, 0, 11.2], expr: done ? "stern" : "neutral", look: 0.3 },
-      ];
+    case "june": { // nervous on the porch; eyes flick across the street when the text lands
+      const look = -0.75 * smooth((t - ls("mom1") - 1.0) / 0.3) * (1 - smooth((t - ls("mom1") - 2.4) / 0.3));
+      return [{ kid: "june", p: JUNE_PORCH, view: "front", fo: { mode: "stand", expr: "nervous", look } }];
     }
+    case "arrive": return [walker("theo", THEO_ARRIVE, t, 0.62, "grin", {})];
+    case "coal": {
+      const raise = smooth((t - ls("mom2") + 0.2) / 0.35);
+      const done = t > ls("coal2") + 0.2;
+      if (shot === "twoshot") return [
+        { kid: "theo", p: THEO_COAL, view: "front", fo: { mode: "stand", expr: done ? "grin" : "whistle", look: 0.5, wave: raise > 0 ? q2(raise * 0.6) : undefined } },
+      ];
+      const pose = Math.max(pushAt(t, ls("coal1")), pushAt(t, ls("coal2")));
+      return [{ kid: "theo", p: THEO_COAL, view: "side", heading: [SNOWMEN[0].p[0] - THEO_COAL[0], SNOWMEN[0].p[2] - THEO_COAL[2]],
+        so: { mode: "push", pose: q2(pose), hand: [490, 355], expr: done ? "grin" : "whistle" } }];
+    }
+    case "dusk": {
+      const scared = shot === "notice";
+      return [{ kid: "theo", p: THEO_DUSK, view: "front", fo: { mode: "stand", expr: scared ? (t > ls("t3") + 0.9 ? "shock" : "nervous") : "neutral", look: scared ? 0.6 : 0.2 } }];
+    }
+    case "run": return t < ls("gone") ? [walker("theo", THEO_RUN, t, 0.85, "shock")] : [];
+    case "hall": {
+      if (shot === "walk") {
+        const a = walkAt(JUNE_WALK, t);
+        if (!a.done) return [walker("june", JUNE_WALK, t, 0.5, "nervous")];
+        const reach = smooth((t - (JUNE_WALK.t0 + 1.9)) / 0.5) * (1 - smooth((t - ls("theotext") - 0.1) / 0.25));
+        return [{ kid: "june", p: a.p, view: "side", heading: [0.35, -1], so: { mode: "push", pose: q2(0.15 + 0.5 * reach), hand: [500, 470], expr: t > ls("theotext") ? "shock" : "nervous" } }];
+      }
+      return [{ kid: "june", p: hall(-1.32, 0.2, 4.45), view: "front", noBlob: true,
+        fo: { mode: "sit", expr: t > ls("k1") + 0.1 ? "shock" : "nervous", look: t > ls("k1") + 0.05 ? -0.8 : 0.1 } }];
+    }
+    case "porch": return [{ kid: "theo", p: FIGURE, view: "back", fo: { mode: "stand", back: true } }];
     default: return [];
   }
 };
 
 // ---------------- the world ----------------
+type Lamp = { glass: THREE.MeshBasicMaterial; pool: THREE.MeshBasicMaterial };
 export class SnowWorld {
   root = new THREE.Group();
   private pool = new Pool();
@@ -287,10 +356,16 @@ export class SnowWorld {
   private sun: THREE.DirectionalLight; private hemi: THREE.HemisphereLight;
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial;
   private fog = new THREE.Fog("#d6e4f2", 40, 320);
-  private glass: THREE.MeshBasicMaterial; private juneGlass: THREE.MeshBasicMaterial; private theoGlass: THREE.MeshBasicMaterial;
-  private lampGlass: THREE.MeshBasicMaterial; private pools: THREE.MeshBasicMaterial;
-  private snowmen: { g: THREE.Group; eyes: THREE.Group }[] = [];
-  private crowd: THREE.Group[] = [];
+  private houseGlass: { m: THREE.MeshBasicMaterial; who: "june" | "theo" | "other"; order: number }[] = [];
+  private lamps: Lamp[] = [];
+  private homePools: THREE.MeshBasicMaterial;
+  private snowmen: Snowman[] = [];
+  private sway: { g: THREE.Group; ph: number }[] = [];
+  private prints: { m: THREE.Mesh; t: number }[] = [];
+  private printMat: THREE.MeshBasicMaterial;
+  private phone: THREE.Group; private phoneScreen: THREE.MeshBasicMaterial; private phoneGlow: THREE.Mesh;
+  private interior = new THREE.Group();
+  private knob!: THREE.Mesh; private frostShadow!: THREE.Mesh; private hallPhone!: THREE.MeshBasicMaterial; private lampShade!: THREE.MeshBasicMaterial;
   private flakes: THREE.Points; private flakeBase: Float32Array; private flakeMat: THREE.PointsMaterial;
   private snowAcc: number[] = [0];
   private groundMat: THREE.MeshLambertMaterial;
@@ -315,73 +390,109 @@ export class SnowWorld {
     this.sun.castShadow = true; this.sun.shadow.mapSize.set(4096, 4096);
     R.add(this.hemi, this.sun, this.sun.target);
 
-    // ---- ground, road, driveway ----
+    // ---- ground, road, driveway (June's front walk stays under smooth snow) ----
     const b = new Batch();
     this.groundMat = lam("snowGround", () => ({ map: rep(snowTex(), 60, 60) }));
     b.add(quad(V(-300, 0, 300), V(300, 0, 300), V(300, 0, -300), V(-300, 0, -300)), this.groundMat);
     b.add(quad(V(-3.6, 0.012, 200), V(3.6, 0.012, 200), V(3.6, 0.012, -200), V(-3.6, 0.012, -200), 1, 40), lam("snowRoad", () => ({ map: roadTex() })));
     b.add(quad(V(3.6, 0.014, -2.0), V(8.0, 0.014, -2.0), V(8.0, 0.014, -4.6), V(3.6, 0.014, -4.6), 1, 1), lam("drive", () => ({ color: "#cdd5e4" })));
-    b.add(quad(V(3.6, 0.014, 0.8), V(6.6, 0.014, 0.8), V(6.6, 0.014, -0.8), V(3.6, 0.014, -0.8), 1, 1), lam("drive", () => ({ color: "#cdd5e4" })));
-    // snowbanks along the road
     const bank = lam("snowCap", () => ({ color: "#f6f8fc" }));
     for (let z = -150; z < 150; z += 3.2) for (const s of [-1, 1]) {
-      if (s > 0 && Math.abs(z + 1.6) < 4) continue; // June's driveway + path
-      if (s < 0 && Math.abs(z + 16) < 2.5) continue; // Theo's path
+      if (s > 0 && Math.abs(z + 1.6) < 4) continue; // June's driveway + walk
       b.add(new THREE.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(0.75, 0.22 + 0.1 * hh(z * 3 + s), 2.3), bank,
         new THREE.Matrix4().makeTranslation(s * 4.1, 0, z + 0.4 * hh(z)));
     }
-    // ---- houses ----
-    this.glass = new THREE.MeshBasicMaterial({ color: "#5b6f96" });
-    this.juneGlass = new THREE.MeshBasicMaterial({ color: "#5b6f96" });
-    this.theoGlass = new THREE.MeshBasicMaterial({ color: "#5b6f96" });
-    buildHouse(b, JUNE_HOUSE[0], JUNE_HOUSE[2], -Math.PI / 2, 10, 8, 5.4, HOUSES[0], this.juneGlass, true);
-    buildHouse(b, THEO_HOUSE[0], THEO_HOUSE[2], Math.PI / 2, 9, 8, 5.4, HOUSES[2], this.theoGlass);
+    for (const z of [-1.05, 1.05]) // low ridges either side of June's buried front walk
+      b.add(new THREE.SphereGeometry(1, 12, 6, 0, Math.PI * 2, 0, Math.PI / 2).scale(1.3, 0.1, 0.22), bank, new THREE.Matrix4().makeTranslation(5.0, 0, z));
+    // ---- houses, each with its own window glass so they can light one by one ----
+    const glass = (who: "june" | "theo" | "other") => {
+      const m = new THREE.MeshBasicMaterial({ color: "#5b6f96" });
+      this.houseGlass.push({ m, who, order: hh(this.houseGlass.length * 7 + 3) }); return m;
+    };
+    buildHouse(b, JUNE_HOUSE[0], JUNE_HOUSE[2], -Math.PI / 2, 10, 8, 5.4, HOUSES[0], glass("june"), true);
+    buildHouse(b, THEO_HOUSE[0], THEO_HOUSE[2], Math.PI / 2, 9, 8, 5.4, HOUSES[2], glass("theo"));
     let k = 1;
-    for (const z of [-64, -48, -32, -16, 16, 32, 48, 64]) buildHouse(b, 12.5, z, -Math.PI / 2, 9 + (k % 2), 8, k % 3 ? 5.4 : 3.6, HOUSES[(k++ % 5) + 1], this.glass);
-    for (const z of [-64, -48, -32, 0, 16, 32, 48, 64]) buildHouse(b, -12.5, z, Math.PI / 2, 9 + (k % 2), 8, k % 3 ? 5.4 : 3.6, HOUSES[(k++ % 5) + 1], this.glass);
-    // ---- trees, bushes, far mountains ----
+    for (const z of [-64, -48, -32, -16, 16, 32, 48, 64]) buildHouse(b, 12.5, z, -Math.PI / 2, 9 + (k % 2), 8, k % 3 ? 5.4 : 3.6, HOUSES[(k++ % 5) + 1], glass("other"));
+    for (const z of [-64, -48, -32, 0, 16, 32, 48, 64]) buildHouse(b, -12.5, z, Math.PI / 2, 9 + (k % 2), 8, k % 3 ? 5.4 : 3.6, HOUSES[(k++ % 5) + 1], glass("other"));
+    // ---- trees: far ones batched, near ones their own groups so they sway ----
     for (let i = 0; i < 70; i++) {
       const z = -110 + i * 3.3, s = i % 2 ? 1 : -1, x = s * (21 + 9 * hh(i + 3));
       pine(b, x, z + 2 * hh(i + 9), 6 + 5 * hh(i + 1));
       if (i % 3 === 0) pine(b, s * (34 + 12 * hh(i + 5)), z, 8 + 6 * hh(i + 7));
     }
-    for (const z of [-56, -40, -24, -8, 8, 24, 40, 56]) { pine(b, 9.2, z, 4.5 + 2 * hh(z)); pine(b, -9.2, z + 3, 4 + 2 * hh(z + 1)); }
+    const near: [number, number, number][] = [];
+    for (const z of [-56, -40, -24, -8, 8, 24, 40, 56]) { near.push([9.2, z, 4.5 + 2 * hh(z)], [-9.2, z + 3, 4 + 2 * hh(z + 1)]); }
+    near.push([-8.4, 13.5, 5.2], [-7.6, -12.5, 4.6]);
+    near.forEach(([x, z, h], i) => {
+      const tb = new Batch(), g = new THREE.Group(); pine(tb, 0, 0, h); tb.build(g); g.position.set(x, 0, z); R.add(g); this.sway.push({ g, ph: hh(i + 40) * 6 });
+    });
     for (const [x, z] of [[8.6, 4.6], [8.6, -6.0], [-8.6, -12], [-8.6, -20], [8.8, 12], [-8.8, 4]]) bush(b, x, z, 0.8);
     const mt = lam("mountain", () => ({ color: "#e6ecf7" }));
     for (let i = 0; i < 14; i++) {
       const a = (i / 14) * Math.PI * 2 + 0.2, d = 760 + 120 * hh(i), hgt = 90 + 90 * hh(i + 2);
       b.add(new THREE.ConeGeometry(hgt * 1.6, hgt, 7).translate(0, hgt / 2 - 10, 0), mt, new THREE.Matrix4().makeTranslation(Math.cos(a) * d, 0, Math.sin(a) * d));
     }
-    // ---- street lamps ----
-    this.lampGlass = new THREE.MeshBasicMaterial({ color: "#8a8f9e" });
+    // ---- street lamps: each its own glass + light pool, so they strike one at a time ----
     const iron = lam("iron", () => ({ color: "#2b2f3a" }));
-    this.pools = new THREE.MeshBasicMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false,
-      polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
     const poolGeo = new THREE.PlaneGeometry(7.5, 7.5).rotateX(-Math.PI / 2);
-    for (let z = -88; z <= 88; z += 22) for (const s of [-1, 1]) {
-      const x = s * 4.6, zz = z + (s > 0 ? 11 : 0);
+    for (const [x, zz] of LAMPS) {
+      const s = Math.sign(x);
+      const lg = new THREE.MeshBasicMaterial({ color: "#8a8f9e" });
+      const pl = new THREE.MeshBasicMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false,
+        polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
       const m = new THREE.Matrix4().makeTranslation(x, 0, zz);
       b.add(new THREE.CylinderGeometry(0.09, 0.13, 4.2, 8).translate(0, 2.1, 0), iron, m);
       b.add(boxGeo(V(-s * 0.9, 4.1, -0.06), V(0, 4.22, 0.06)), iron, m);
-      b.add(new THREE.CylinderGeometry(0.22, 0.32, 0.45, 8).translate(-s * 0.9, 3.85, 0), this.lampGlass, m);
+      b.add(new THREE.CylinderGeometry(0.22, 0.32, 0.45, 8).translate(-s * 0.9, 3.85, 0), lg, m);
       b.add(new THREE.ConeGeometry(0.42, 0.3, 8).translate(-s * 0.9, 4.2, 0), iron, m);
-      const pm = new THREE.Mesh(poolGeo, this.pools); pm.position.set(x - s * 0.9, 0.03, zz); pm.layers.set(NOINK); pm.renderOrder = 2; R.add(pm);
+      const pm = new THREE.Mesh(poolGeo, pl); pm.position.set(x - s * 0.9, 0.03, zz); pm.layers.set(NOINK); pm.renderOrder = 2; R.add(pm);
+      this.lamps.push({ glass: lg, pool: pl });
     }
     // warm pools under June's windows and porch light (night)
-    for (const [x, z, s] of [[7.0, 0.6, 5], [6.4, -3.0, 4], [6.4, 3.8, 4], [-7.0, -16, 5]] as [number, number, number][]) {
-      const pm = new THREE.Mesh(new THREE.PlaneGeometry(s, s).rotateX(-Math.PI / 2), this.pools); pm.position.set(x, 0.035, z); pm.layers.set(NOINK); pm.renderOrder = 2; R.add(pm);
+    this.homePools = new THREE.MeshBasicMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, fog: false,
+      polygonOffset: true, polygonOffsetFactor: -3, polygonOffsetUnits: -3 });
+    for (const [x, y, z, s] of [[7.0, 0.035, 0.6, 5], [6.4, 0.035, -3.0, 4], [6.4, 0.035, 3.8, 4], [7.2, 0.33, 0.0, 3.2]] as [number, number, number, number][]) {
+      const pm = new THREE.Mesh(new THREE.PlaneGeometry(s, s).rotateX(-Math.PI / 2), this.homePools); pm.position.set(x, y, z); pm.layers.set(NOINK); pm.renderOrder = 2; R.add(pm);
     }
     b.build(R);
 
-    // ---- snowmen: S1 (coal eyes), S2, S3, S4 (the new one), plus the hook crowd ----
+    // ---- snowmen: S1 (coal eyes), S2, S3, S4 (the fourth) ----
     SNOWMEN.forEach((s, i) => { const sm = makeSnowman(s.h * 0.95, i === 0); sm.g.position.set(...s.p); sm.g.rotation.y = s.yaw; this.snowmen.push(sm); R.add(sm.g); });
-    const s4 = makeSnowman(1.0, false); this.snowmen.push(s4); R.add(s4.g);
-    for (let i = 0; i < 18; i++) {
-      const s = i % 2 ? 1 : -1, z = 25 - i * 3.4 - (s > 0 ? 1.7 : 0);
-      const c = makeSnowman(0.82 + 0.22 * hh(i + 11), false).g;
-      c.position.set(s * (5.4 + 0.8 * hh(i + 4)), 0, z); c.rotation.y = -s * Math.PI / 2 + 0.3 * (hh(i) - 0.5);
-      this.crowd.push(c); R.add(c);
-    }
+    const s4 = makeSnowman(0.95, false); this.snowmen.push(s4); R.add(s4.g);
+
+    // ---- footprints: Theo's jog in at noon, his sprint at dusk (each print appears as the foot lands) ----
+    this.printMat = new THREE.MeshBasicMaterial({ map: printTex(), transparent: true, depthWrite: false, color: "#ffffff",
+      polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2 });
+    const pgeo = new THREE.PlaneGeometry(0.13, 0.27).rotateX(-Math.PI / 2);
+    const lay = (w: Walk, stride: number, len: number) => {
+      const L = (() => { let s = 0; for (let i = 1; i < w.pts.length; i++) s += Math.hypot(w.pts[i][0] - w.pts[i - 1][0], w.pts[i][2] - w.pts[i - 1][2]); return s; })();
+      let side = 1;
+      for (let d = 0.25; d <= L - 0.05; d += stride) {
+        const a = walkAt(w, w.t0 + d / w.speed), nx = -a.dir[1], nz = a.dir[0];
+        const m = new THREE.Mesh(pgeo, this.printMat);
+        m.position.set(a.p[0] + nx * 0.09 * side, 0.02, a.p[2] + nz * 0.09 * side);
+        m.rotation.y = Math.atan2(a.dir[0], a.dir[1]) + 0.12 * (hh(d * 13) - 0.5); m.scale.set(1, 1, len);
+        m.layers.set(NOINK); m.renderOrder = 1; R.add(m); this.prints.push({ m, t: w.t0 + d / w.speed });
+        side = -side;
+      }
+      return L;
+    };
+    lay(THEO_ARRIVE, 0.62, 1.0);
+    lay(THEO_RUN, 0.85, 1.25);
+
+    // ---- Theo's phone, face up in the last footprint ----
+    this.phone = new THREE.Group();
+    const body = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.012, 0.17), lam("phoneBody", () => ({ color: "#22252e" })));
+    this.phoneScreen = new THREE.MeshBasicMaterial({ map: phoneTex(false) });
+    const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.076, 0.155).rotateX(-Math.PI / 2), this.phoneScreen); scr.position.y = 0.0065;
+    this.phoneGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.7, 0.7).rotateX(-Math.PI / 2),
+      new THREE.MeshBasicMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, color: "#9fb4ff", fog: false }));
+    this.phoneGlow.position.y = -0.004; this.phoneGlow.layers.set(NOINK);
+    this.phone.add(body, scr, this.phoneGlow); this.phone.position.set(...PHONE_AT); this.phone.rotation.y = 0.5; R.add(this.phone);
+
+    // ---- the hallway inside June's house ----
+    this.buildHall();
+    R.add(this.interior);
 
     // ---- falling snow ----
     const N = 7000; this.flakeBase = new Float32Array(N * 3);
@@ -391,25 +502,71 @@ export class SnowWorld {
     this.flakes = new THREE.Points(g, this.flakeMat); this.flakes.frustumCulled = false; this.flakes.layers.set(NOINK); R.add(this.flakes);
   }
 
+  /** hallway, local frame: door wall at z = 0 (door x -0.5..0.5, frosted side window x 0.68..1.08), room to +z.
+   *  Stairs on the left rise toward the door; side table + lamp and a clock on the right. */
+  private buildHall() {
+    const b = new Batch(), W = 1.8, D = 6.4, Ht = 2.9, m = new THREE.Matrix4().makeTranslation(...HALL);
+    const wall = lam("hallWall", () => ({ map: rep(wallpaperTex(), 3, 2) })), wood = lam("hallFloor", () => ({ map: rep(floorTex(), 2, 3) }));
+    const trim = lam("hallTrim", () => ({ color: "#efe6d6" })), ceil = lam("hallCeil", () => ({ color: "#d9cdb8" })), stair = lam("stair", () => ({ color: "#7a4e33" }));
+    b.add(quad(V(-W, 0, D), V(W, 0, D), V(W, 0, 0), V(-W, 0, 0)), wood, m);
+    b.add(quad(V(-W, Ht, 0), V(W, Ht, 0), V(W, Ht, D), V(-W, Ht, D)), ceil, m);
+    b.add(quad(V(-W, 0, 0), V(W, 0, 0), V(W, Ht, 0), V(-W, Ht, 0)), wall, m);           // door wall (faces +z)
+    b.add(quad(V(W, 0, D), V(-W, 0, D), V(-W, Ht, D), V(W, Ht, D)), wall, m);           // back wall
+    b.add(quad(V(-W, 0, D), V(-W, 0, 0), V(-W, Ht, 0), V(-W, Ht, D)), wall, m);         // left
+    b.add(quad(V(W, 0, 0), V(W, 0, D), V(W, Ht, D), V(W, Ht, 0)), wall, m);             // right
+    for (const [x0, x1, z0, z1] of [[-W, W, 0.01, 0.06], [-W, -W + 0.05, 0, D], [W - 0.05, W, 0, D]]) b.add(boxGeo(V(x0, 0, z0), V(x1, 0.16, z1)), trim, m); // skirting
+    // door + frame + side window frame
+    b.add(boxGeo(V(-0.5, 0, 0.0), V(0.5, 2.12, 0.07)), lam("door#c0353a", () => ({ color: "#c0353a" })), m);
+    for (const [x0, y0, x1, y1] of [[-0.62, 2.1, 1.2, 2.24], [-0.62, 0, -0.5, 2.1], [0.5, 0, 0.68, 2.1], [1.08, 0, 1.2, 2.1], [0.68, 2.05, 1.08, 2.1], [0.68, 0, 1.08, 0.25]])
+      b.add(boxGeo(V(x0, y0, 0), V(x1, y1, 0.09)), trim, m);
+    for (const [y0, y1] of [[0.3, 0.95], [1.15, 1.95]]) b.add(boxGeo(V(-0.38, y0, 0.07), V(0.38, y1, 0.09)), lam("doorPanel", () => ({ color: "#a92e33" })), m);
+    // stairs: ten steps rising toward the door, plus a banister
+    for (let i = 0; i < 10; i++) b.add(boxGeo(V(-W, 0, 4.4 - 0.3 * i), V(-0.85, 0.19 * (i + 1), 4.7 - 0.3 * i)), stair, m);
+    b.add(boxGeo(V(-0.95, 0, 4.62), V(-0.83, 1.15, 4.74)), stair, m);
+    const rail = new THREE.CylinderGeometry(0.035, 0.035, Math.hypot(3.1, 1.9), 6).rotateX(Math.atan2(3.1, 1.9)).translate(-0.89, 1.0 + 0.95, 3.15);
+    b.add(rail, stair, m);
+    for (let i = 1; i < 10; i++) b.add(boxGeo(V(-0.91, 0.19 * (i + 1), 4.52 - 0.3 * i), V(-0.87, 0.19 * (i + 1) + 0.9, 4.56 - 0.3 * i)), trim, m);
+    // rug, side table, picture, clock
+    b.add(quad(V(-0.55, 0.005, 5.2), V(0.75, 0.005, 5.2), V(0.75, 0.005, 1.0), V(-0.55, 0.005, 1.0)), lam("rug", () => ({ color: "#7d3b4a" })), m);
+    b.add(boxGeo(V(1.3, 0.75, 2.0), V(1.8, 0.8, 2.9)), stair, m);
+    for (const [x, z] of [[1.35, 2.05], [1.75, 2.05], [1.35, 2.85], [1.75, 2.85]]) b.add(boxGeo(V(x - 0.025, 0, z - 0.025), V(x + 0.025, 0.75, z + 0.025)), stair, m);
+    b.add(new THREE.CylinderGeometry(0.06, 0.09, 0.36, 10).translate(1.55, 0.98, 2.45), lam("lampBase", () => ({ color: "#3f5a7a" })), m);
+    b.add(boxGeo(V(1.78, 1.45, 3.6), V(1.8, 2.05, 4.4)), lam("frame", () => ({ color: "#4a3324" })), m);
+    b.add(boxGeo(V(1.77, 1.5, 3.66), V(1.79, 2.0, 4.34)), lam("painting", () => ({ color: "#c9a86a" })), m);
+    b.add(new THREE.CylinderGeometry(0.2, 0.2, 0.04, 24).rotateZ(Math.PI / 2).translate(1.78, 2.2, 5.2), lam("clockFace", () => ({ color: "#f2ead8" })), m);
+    b.build(this.interior, false);
+    // lamp shade (glows), knob, frosted window + the shadow behind it, June's phone on the stairs
+    this.lampShade = new THREE.MeshBasicMaterial({ color: new THREE.Color("#ffcf8a").multiplyScalar(2.2) });
+    const shade = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.2, 0.24, 16, 1, true), this.lampShade); shade.position.set(...hall(1.55, 1.25, 2.45));
+    this.knob = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 8), lam("brass", () => ({ color: "#d9b25a" }))); this.knob.position.set(...hall(0.36, 1.0, 0.11));
+    const frost = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 1.8), new THREE.MeshBasicMaterial({ map: frostTex() })); frost.position.set(...hall(0.88, 1.15, 0.03));
+    this.frostShadow = new THREE.Mesh(new THREE.PlaneGeometry(0.4, 1.8), new THREE.MeshBasicMaterial({ map: shadowTex(), transparent: true, depthWrite: false, opacity: 0 }));
+    this.frostShadow.position.set(...hall(0.88, 1.15, 0.035)); this.frostShadow.layers.set(NOINK); frost.layers.set(NOINK);
+    this.hallPhone = new THREE.MeshBasicMaterial({ color: "#0b0d14" });
+    const hp = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.012, 0.16), this.hallPhone); hp.position.set(...hall(-1.05, 0.4, 4.25)); hp.rotation.y = 0.3;
+    this.interior.add(shade, this.knob, frost, this.frostShadow, hp);
+    this.interior.traverse((o) => { o.castShadow = false; });
+  }
+
   private actor(i: number) { while (this.actors.length <= i) this.actors.push(new Actor(this.root)); return this.actors[i]; }
   private fx(i: number) { while (this.fxs.length <= i) this.fxs.push(new Fx(this.root)); return this.fxs[i]; }
-  /** snow travel (m) by frame f: integral of the fall direction, so the reversal is continuous */
+  /** snow travel (m) by frame f */
   private snowOffset(f: number) {
     while (this.snowAcc.length <= f) { const n = this.snowAcc.length; this.snowAcc.push(this.snowAcc[n - 1] + snowDirAt(n) * (1.1 / FPS)); }
     return this.snowAcc[f];
   }
 
   update(f: number, cam: THREE.PerspectiveCamera, scene: THREE.Scene) {
-    const t = f / FPS, i = shotAt(f), s = SHOTS[i], { P } = presetAt(f);
+    const t = f / FPS, i = shotAt(f), s = SHOTS[i], { P } = presetAt(f), st = s.stage, inside = st === "hall";
     // ---- camera ----
     const c = camAt(f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look);
-    cam.fov = c.fov; cam.near = 0.1; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = inside ? 0.05 : 0.1; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     cam.layers.enable(NOINK);
     const focus = V(...c.look), dist = cam.position.distanceTo(focus);
-    // ---- light: sun / moon relative to the shot's mean view direction ----
-    const c0 = s.cams[0], c1 = s.cams[1];
-    let fx = (c0.look[0] - c0.pos[0]) + (c1.look[0] - c1.pos[0]), fz = (c0.look[2] - c0.pos[2]) + (c1.look[2] - c1.pos[2]);
+    // ---- light: sun / moon / lamp relative to the shot's mean view direction ----
+    const k0 = s.keys[0][1], k1 = s.keys[s.keys.length - 1][1];
+    let fx = (k0.look[0] - k0.pos[0]) + (k1.look[0] - k1.pos[0]), fz = (k0.look[2] - k0.pos[2]) + (k1.look[2] - k1.pos[2]);
     const fn = Math.hypot(fx, fz) || 1; fx /= fn; fz /= fn;
     const az = THREE.MathUtils.degToRad(P.az), el = THREE.MathUtils.degToRad(P.el);
     const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
@@ -420,6 +577,7 @@ export class SnowWorld {
     const sc = this.sun.shadow.camera;
     sc.left = -Rr; sc.right = Rr; sc.top = Rr; sc.bottom = -Rr; sc.near = 20; sc.far = 480; sc.updateProjectionMatrix();
     this.sun.shadow.bias = -0.0004; this.sun.shadow.normalBias = 0.02 * (Rr / 12);
+    this.sun.castShadow = !inside;
     TONE.uLitCol.value.set(...P.lit); TONE.uShadeCol.value.set(...P.shade); TONE.uShadeLift.value.set(...P.lift);
     TONE.uLambert.value = P.lambert; TONE.uSideK.value = P.sideK; TONE.uTerm.value = P.term; TONE.uBounce.value.set(0, 0, 0); TONE.uSat.value = P.sat;
     CHAR.uCharTint.value.set(...P.charTint); CHAR.uCharShade.value = P.charShade; CHAR.uGrad.value = P.charGrad;
@@ -429,56 +587,114 @@ export class SnowWorld {
     const e = P.skyE.map((d) => THREE.MathUtils.degToRad(d)); su.e.value.set(e[1], e[2], e[3], e[4]);
     this.sky.position.copy(cam.position);
     untone(P.fog, this.fog.color); this.fog.near = P.fogNear; this.fog.far = P.fogFar; scene.fog = this.fog; scene.background = null;
-    // ---- lamps and windows ----
-    const lamps = lampsAt(f), win = Math.max(lamps, 0.25 * clamp01(lightAt(f)[0] === "dusk" ? 1 : 0));
+    // ---- streetlights (one by one), windows (house by house at night), home glow ----
     const warm = new THREE.Color("#ffb766");
-    this.lampGlass.color.set("#8a8f9e").lerp(warm.clone().multiplyScalar(6), lamps);
-    this.glass.color.set("#5b6f96").lerp(warm.clone().multiplyScalar(2.6), win * 0.85);
-    this.juneGlass.color.set("#5b6f96").lerp(warm.clone().multiplyScalar(3.2), win);
-    this.theoGlass.color.set("#5b6f96").lerp(new THREE.Color("#2a3150"), lamps); // Theo's house stays dark
-    this.pools.opacity = 0.75 * lamps;
+    this.lamps.forEach((L, k) => {
+      const on = lampAt(k, t);
+      L.glass.color.set("#8a8f9e").lerp(warm.clone().multiplyScalar(6), on); L.pool.opacity = 0.75 * on;
+    });
+    const [la, lb, lt] = lightAt(f), lv = (n: LightName) => (n === "noon" ? 0 : n === "dusk" ? 0.4 : 1);
+    const base = lv(la) + (lv(lb) - lv(la)) * lt;
+    for (const h of this.houseGlass) {
+      let w = base;
+      if (t >= ls("night") && t < ls("inside")) w = t >= ls("night") + 0.25 + 1.0 * h.order ? 1 : 0.4; // light up one by one
+      if (h.who === "june" && t >= ls("night")) w = 1;
+      if (h.who === "theo" && t >= ls("gone")) w = 0; // nobody home
+      const col = h.who === "theo" && t >= ls("gone") ? new THREE.Color("#262c48") : new THREE.Color("#5b6f96").lerp(warm.clone().multiplyScalar(h.who === "june" ? 3.2 : 2.6), w * (h.who === "june" ? 1 : 0.85));
+      h.m.color.copy(col);
+    }
+    this.homePools.opacity = t >= ls("night") ? 0.75 : 0;
+    // ---- trees sway in the gusts ----
+    const gust = 0.6 + 0.4 * Math.sin(t * 0.7) * Math.sin(t * 0.23 + 1);
+    for (const w of this.sway) { w.g.rotation.z = 0.016 * gust * Math.sin(t * 1.7 + w.ph); w.g.rotation.x = 0.01 * gust * Math.sin(t * 1.3 + w.ph * 1.7); }
     // ---- snowmen by stage ----
-    const st = s.stage, noonOn = !["june_card", "kids", "crowd", "street"].includes(st), dusky = ["dusk", "night", "porch", "night_porch"].includes(st);
-    this.snowmen[0].g.visible = noonOn || st === "crowd";
-    this.snowmen[1].g.visible = this.snowmen[2].g.visible = noonOn || st === "crowd";
-    this.snowmen[0].g.rotation.y = dusky ? S1_TURNED_YAW : SNOWMEN[0].yaw;
-    this.snowmen[0].eyes.visible = dusky || (st === "coal" && t > COAL_AT());
-    const s4 = this.snowmen[3].g;
-    s4.visible = dusky;
-    if (st === "dusk") { s4.position.set(...DRIVE_END); s4.rotation.y = Math.atan2(JUNE_HOUSE[0] - DRIVE_END[0], JUNE_HOUSE[2] - DRIVE_END[2]); }
-    else { s4.position.set(...PORCH); s4.rotation.y = -Math.PI / 2 + 0.35; }
-    for (const cg of this.crowd) cg.visible = st === "crowd";
+    const outside = !inside, S1 = this.snowmen[0], S4 = this.snowmen[3];
+    const nightish = ["gone", "night", "porch"].includes(st);
+    for (const k of [1, 2]) this.snowmen[k].g.visible = outside;
+    S1.g.visible = outside && !(st === "gone" || st === "night");
+    S1.g.position.set(...(st === "porch" ? PORCH : SNOWMEN[0].p));
+    const toFigure = yawTo(PORCH, FIGURE);
+    S1.g.rotation.y = st === "porch" ? toFigure : SNOWMEN[0].yaw;
+    let headYaw = 0;
+    const lookTheo = S1_LOOK_THEO - SNOWMEN[0].yaw;
+    if (st === "dusk" && s.id !== "turned") headYaw = lookTheo - 0.4;
+    if (s.id === "turned") headYaw = lookTheo - 0.4 + 0.4 * smooth((t - s.t0 - 0.4) / 2.2);
+    if (st === "run") headYaw = lookTheo;
+    if (st === "porch") { const toCam = Math.atan2(cam.position.x - PORCH[0], cam.position.z - PORCH[2]) - toFigure; headYaw = toCam * smooth((t - ls("headturn")) / 1.1); }
+    S1.head.rotation.y = headYaw;
+    S1.eyes[0].visible = t >= ls("coal1") + 0.05; S1.eyes[1].visible = t >= ls("coal2") + 0.05;
+    S4.g.visible = outside && (["dusk", "run", "gone", "night", "porch"].includes(st));
+    S4.g.position.set(...DRIVE_END); S4.g.rotation.y = yawTo(DRIVE_END, JUNE_HOUSE);
+    // ---- footprints, phone ----
+    const pc = new THREE.Color(P.shade[0] * 2.2, P.shade[1] * 2.2, P.shade[2] * 2.2);
+    this.printMat.color.copy(pc);
+    for (const p of this.prints) p.m.visible = outside && t >= p.t;
+    this.phone.visible = outside && t >= ls("gone") - 0.05;
+    const buzz = t >= ls("buzz1") ? 1 : 0;
+    this.phoneScreen.map = phoneTex(buzz > 0); this.phoneScreen.color.setScalar(buzz ? 1.6 : 1);
+    (this.phoneGlow.material as THREE.MeshBasicMaterial).opacity = buzz ? 0.55 + 0.1 * Math.sin(t * 9) : 0;
+    this.phone.position.x = PHONE_AT[0] + (t >= ls("buzz1") && t < ls("buzz1") + 0.8 ? 0.003 * Math.sin(t * 160) : 0);
+    // ---- the hallway ----
+    this.interior.visible = inside;
+    if (inside) {
+      (this.frostShadow.material as THREE.MeshBasicMaterial).opacity = 0.85 * smooth((t - ls("k1") + 0.6) / 0.6);
+      this.frostShadow.position.x = HALL[0] + 0.88 + 0.015 * Math.sin(t * 2.1);
+      const r = t >= ls("rattle") && t < le("rattle") ? Math.sin((t - ls("rattle")) * 55) * 0.35 * (1 - (t - ls("rattle")) / (le("rattle") - ls("rattle"))) : 0;
+      this.knob.rotation.z = r; this.knob.position.x = HALL[0] + 0.36 + 0.004 * r;
+      const lit = (t >= ls("mom4") && t < ls("mom4") + 3) || t >= ls("theotext");
+      this.hallPhone.color.set(lit ? "#9fb4ff" : "#0b0d14");
+    }
     // ---- snow ----
     const dir = snowDirAt(f), off = this.snowOffset(f), pos = this.flakes.geometry.attributes.position.array as Float32Array;
     const N = pos.length / 3, cx = cam.position.x, cz = cam.position.z, by = Math.max(0, cam.position.y - 6);
-    this.flakes.visible = Math.abs(dir) > 0.01 || s.snow === "rise" || s.snow === "up";
+    this.flakes.visible = outside && s.snow !== "none";
     for (let k = 0; k < N; k++) {
       const bx = this.flakeBase[k * 3], bz = this.flakeBase[k * 3 + 2];
-      const sway = Math.sin(t * 0.9 + k) * 0.35;
+      const sway = Math.sin(t * 0.9 + k) * 0.35 + gust * 0.25 * Math.sin(t * 0.5 + k * 0.1);
       pos[k * 3] = cx + ((((bx - cx + sway) % 60) + 90) % 60) - 30;
       pos[k * 3 + 2] = cz + ((((bz - cz) % 60) + 90) % 60) - 30;
       pos[k * 3 + 1] = by + ((((this.flakeBase[k * 3 + 1] - off) % 24) + 24) % 24);
     }
     this.flakes.geometry.attributes.position.needsUpdate = true;
     this.flakeMat.color.set(P.snow);
-    this.flakeMat.opacity = s.snow === "none" ? 0 : 0.9;
+    this.flakeMat.opacity = s.snow === "light" ? 0.45 : 0.9;
+    void dir; void nightish;
     // ---- cast ----
     const right = V(0, 0, 0).setFromMatrixColumn(cam.matrixWorld, 0);
     const sx = sunDir.dot(right), light = Math.round(Math.atan2(-sunDir.y, sx) / (Math.PI / 4)) * (Math.PI / 4);
     let ai = 0, fi = 0;
     const used: Actor[] = [], fused: Fx[] = [];
-    for (const p of castFor(st, t)) {
+    for (const p of castFor(st, s.id, t)) {
       const K = KIDS[p.kid], sc2 = K.scale, d = cam.position.distanceTo(V(p.p[0], p.p[1] + 1.1, p.p[2])) / sc2;
       const [w, h, k] = tier(d), blink = blinkAt(f, K.seed * 13);
-      const opts = { mode: "stand" as const, expr: p.expr, look: p.look ?? 0, blink, light, seed: K.seed, facing: p.facing ?? 0, phase: 0 };
-      const key = `F|${K.name}|${JSON.stringify(opts)}`;
+      // view: front / back / side (+ mirror) from the heading against the camera
+      let view = p.view, mirror = false, fs = 1;
+      if (p.heading) {
+        const tx = cam.position.x - p.p[0], tz = cam.position.z - p.p[2], tl = Math.hypot(tx, tz) || 1;
+        const hl = Math.hypot(p.heading[0], p.heading[1]) || 1, cth = (tx * p.heading[0] + tz * p.heading[1]) / (tl * hl);
+        if (view === "auto") view = cth > 0.57 ? "front" : cth < -0.57 ? "back" : "side";
+        mirror = (p.heading[0] * right.x + p.heading[1] * right.z) < 0;
+        fs = Math.round(Math.sqrt(Math.max(0, 1 - cth * cth)) * 20) / 20;
+      }
+      const phase = p.dist !== undefined && p.stepLen ? q2((p.dist / (2 * p.stepLen)) % 1) : 0;
+      let key: string, draw: (pen: Pen) => void;
+      if (view === "side") {
+        const so: SideOpts = { mode: "stand", ...p.so, phase, blink, light: mirror ? Math.PI - light : light, seed: K.seed, stride: q2((p.stepLen ?? 0.8) / 0.83 * Math.max(0.35, fs)) };
+        key = `S|${p.kid}|${JSON.stringify(so)}`; draw = (pen) => bodySide(pen, K.o, so);
+      } else {
+        const fo: FrontOpts = { mode: "stand", ...p.fo, phase, blink, light, seed: K.seed, facing: 0, back: view === "back" || p.fo?.back };
+        if (fo.back) { fo.blink = 0; fo.expr = "neutral"; }
+        key = `F|${p.kid}|${JSON.stringify(fo)}`; draw = (pen) => bodyFront(pen, K.o, fo);
+        mirror = false;
+      }
       const a = this.actor(ai++);
-      a.r = this.pool.req(key, w, h, k, (pen) => bodyFront(pen, K.o, opts));
+      a.r = this.pool.req(key, w, h, k, draw);
       a.mesh.visible = true; a.mesh.position.set(...p.p);
       a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.p[0], cam.position.z - p.p[2]), 0);
-      a.mesh.scale.set(sc2, sc2, sc2); a.mesh.castShadow = true;
+      a.mesh.scale.set(mirror ? -sc2 : sc2, sc2, sc2); a.mesh.castShadow = !inside;
       used.push(a);
-      const cc = "#b9bfd8";
+      if (p.noBlob) continue;
+      const cc = inside ? "#8a6f72" : "#b9bfd8";
       const e2 = this.fx(fi++);
       e2.r = this.pool.req(`blob|contact|${cc}`, 128, 128, 1, (pen) => fxContact(pen, cc));
       e2.use(false); e2.mesh.visible = true; e2.mesh.position.set(p.p[0], p.p[1] + 0.02, p.p[2]);

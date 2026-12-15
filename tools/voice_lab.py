@@ -26,6 +26,18 @@ TESTS = {
     "theo_B_sky":       (THEO, R + "af_sky.wav", 0.6, 0.4, 1.0),
     "theo_C_puck_up5":  (THEO, R + "am_puck.wav", 0.6, 0.4, 2 ** (5 / 12)),
 }
+# round 2: every round-1 Theo measured adult (139-155 Hz median). A kid is ~230-300 Hz: start from bright female
+# references and shift up 4-5 semitones without formant preservation (shorter vocal tract = younger). Narrator: the
+# deepest voice (Onyx -1.5 st) read slower and calmer (lower cfg = more deliberate pacing).
+ROUND2 = {
+    "narr_G_onyx_slow": ([NARR], R + "am_onyx.wav", 0.5, 0.3, 2 ** (-1.5 / 12)),
+    "narr_H_lewis_low": ([NARR], R + "bm_lewis.wav", 0.5, 0.3, 2 ** (-2 / 12)),
+    "theo_D_heart_up4": (THEO, R + "af_heart.wav", 0.6, 0.45, 2 ** (4 / 12)),
+    "theo_E_bella_up4": (THEO, R + "af_bella.wav", 0.6, 0.45, 2 ** (4 / 12)),
+    "theo_F_heart_up5": (THEO, R + "af_heart.wav", 0.6, 0.45, 2 ** (5 / 12)),
+    "theo_G_sky_up5":   (THEO, R + "af_sky.wav", 0.6, 0.45, 2 ** (5 / 12)),
+}
+if "2" in sys.argv[1:]: TESTS = ROUND2
 out = Path("out-shared/voice_lab"); out.mkdir(parents=True, exist_ok=True)
 model = ChatterboxTTS.from_pretrained(device=dev)
 for name, (texts, ref, ex, cfg, pitch) in TESTS.items():

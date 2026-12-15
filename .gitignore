@@ -9,3 +9,4 @@ references/
 voices/refs/
 out-shared/voice_lab/*.wav
 .venv-cb/
+__pycache__/

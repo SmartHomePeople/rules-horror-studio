@@ -1,6 +1,6 @@
-// SNOW DAY, Episode 1: our original rules-horror short. One three.js world (world.ts) posed per frame from the shot
+// SNOW DAY, Episode 1 (v2): our original rules-horror short. One three.js world (world.ts) posed per frame from the shot
 // plan (story.ts), the bridge template's post chain (ink -> lens blur -> bloom -> neutral tone map -> grade), then
-// 2D overlays: one-word captions, the rules card, the 4/4 HOME counter and the A/B vote card.
+// 2D overlays: one-word captions, phone text banners, the A/B vote card and the cut to black.
 import React, { useEffect, useMemo } from "react";
 import * as THREE from "three";
 import { AbsoluteFill, Audio, getInputProps, interpolate, staticFile, useCurrentFrame } from "remotion";
@@ -24,8 +24,6 @@ const makeBloom = () => {
   mip.setSize = (w: number, h: number) => setSize(Math.round((1920 * w) / Math.max(h, 1)), 1920);
   return b;
 };
-/** depth of field per shot: blur-disc radius in px at infinity (1080x1920) */
-const DOF: Record<string, number> = { hook: 4, card: 14, rule_face: 12, rule_house: 8, card_end: 14, kids: 12, noon: 6, coal: 14, count: 8, fourth: 14, turned: 12, lights: 6, knock: 12, porch: 14, up: 8, vote: 0 };
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const Inner: React.FC = () => {
@@ -57,7 +55,7 @@ const Inner: React.FC = () => {
   cam.getWorldDirection(fwd);
   fpt.copy(target);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
-  fx.lens.cInf = DOF[SHOTS[shotAt(f)].id] ?? 8;
+  fx.lens.cInf = SHOTS[shotAt(f)].dof;
   const { a, b, t } = presetAt(f);
   fx.grade.set(SNOW_LIGHTS[a].grade, SNOW_LIGHTS[b].grade, t);
   fx.grade.amount = 1;
@@ -66,92 +64,76 @@ const Inner: React.FC = () => {
 
 // ---------------- overlays ----------------
 const FONT = "'Arial Black', 'Arial Bold', 'Helvetica Neue', Helvetica, Arial, sans-serif";
+const UI = "'Helvetica Neue', Helvetica, Arial, sans-serif";
 const outline = (px: number, col = "#000") => {
   const s: string[] = [];
   for (let a = 0; a < 16; a++) s.push(`${(Math.cos((a / 16) * Math.PI * 2) * px).toFixed(1)}px ${(Math.sin((a / 16) * Math.PI * 2) * px).toFixed(1)}px 0 ${col}`);
   return s.join(",");
 };
+const RED = /^(three|footprints|never|face|four|home|freezing|door|locked)$/i;
 
 const Caption: React.FC<{ t: number; f: number }> = ({ t, f }) => {
-  const cardOn = t > ls("card") + 0.4 && t < le("r6") + 0.9; // keep clear of the rules card
   const w = WORDS.find((x, i) => t >= x.s - 0.03 && t < (WORDS[i + 1] && WORDS[i + 1].s - x.e < 0.35 ? WORDS[i + 1].s - 0.03 : x.e + 0.12));
   if (!w) return null;
   const age = f - Math.round((w.s - 0.03) * FPS), pop = interpolate(age, [0, 3], [0.82, 1], { extrapolateRight: "clamp" });
-  const red = /^(never|face|four|up|basement|outside|closer)/i.test(w.w.replace(/[^a-z]/gi, ""));
+  const word = w.w.replace(/[",.?!]/g, "").replace(/\.\.\./g, "");
+  const theo = /^t\d/.test(w.line ?? "");
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: cardOn ? 1330 : 1180 }}>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, color: red ? "#ff5a5a" : "#ffffff", textShadow: outline(6), transform: `scale(${pop})`,
-        letterSpacing: 1, textTransform: "uppercase" }}>{w.w.replace(/[",]/g, "")}</div>
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1380 }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: theo ? 92 : 104, color: RED.test(word) ? "#ff5a5a" : theo ? "#bfe8ff" : "#ffffff",
+        textShadow: outline(6), transform: `scale(${pop})`, letterSpacing: 1, textTransform: "uppercase", fontStyle: theo ? "italic" : "normal" }}>{word}</div>
     </AbsoluteFill>
   );
 };
 
-const RULES = [
-  { id: "r1", n: "1", text: "Be home before the streetlights come on." },
-  { id: "r2", n: "2", text: "You may build a snowman. Never give it a face." },
-  { id: "r3", n: "3", text: "Count the snowmen at noon. Count them again at dusk." },
-  { id: "r4", n: "4", text: "If one is closer to your house than this morning, do not go outside." },
-  { id: "r5", n: "5", text: "If the snow starts falling UP, go to the basement." },
-];
-const RulesCard: React.FC<{ t: number }> = ({ t }) => {
-  const t0 = ls("card") + 0.6, t1 = le("r6") + 0.5;
-  if (t < t0 - 0.1 || t > t1 + 0.5) return null;
-  const k = interpolate(t, [t0 - 0.1, t0 + 0.35, t1, t1 + 0.45], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const torn = t >= ls("r6") - 0.1;
+/** a phone notification banner (our own generic design): slides down with a buzz, holds, slides away */
+const Banner: React.FC<{ t: number; id: string; from: string; text: string; big?: boolean; typing?: [number, number] }> = ({ t, id, from, text, big, typing }) => {
+  const t0 = ls(id), t1 = le(id);
+  if (t < t0 - 0.05 || t > t1 + 0.4) return null;
+  const k = interpolate(t, [t0, t0 + 0.22, t1, t1 + 0.3], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const shake = t - t0 < 0.35 ? Math.sin((t - t0) * 90) * 7 * (1 - (t - t0) / 0.35) : 0;
+  const dots = typing && t >= typing[0] && t < typing[1];
   return (
-    <AbsoluteFill style={{ alignItems: "center", top: 250 }}>
-      <div style={{ width: 860, transform: `translateY(${(1 - k) * 900}px) rotate(-2deg)`, opacity: k, background: "#fbf3e2", borderRadius: 10,
-        boxShadow: "0 30px 60px rgba(20,10,30,0.45)", padding: "40px 52px 70px", position: "relative",
-        clipPath: "polygon(0 0,100% 0,100% 93%,94% 96%,88% 92%,80% 97%,72% 93%,63% 98%,55% 93%,46% 97%,37% 92%,28% 97%,19% 93%,10% 98%,4% 94%,0 97%)" }}>
-        <div style={{ fontFamily: FONT, fontSize: 30, color: "#7a6a5a", letterSpacing: 6, textAlign: "center" }}>TOWN OF PINEWHISTLE</div>
-        <div style={{ fontFamily: FONT, fontSize: 82, color: "#c0353a", textAlign: "center", lineHeight: 1.05, margin: "6px 0 22px" }}>SNOW DAY RULES</div>
-        {RULES.map((r) => {
-          const on = t >= ls(r.id) - 0.1, now = on && t < le(r.id) + 0.1;
-          return (
-            <div key={r.id} style={{ display: "flex", gap: 22, margin: "14px 0", opacity: on ? 1 : 0.12, transition: "none" }}>
-              <div style={{ fontFamily: FONT, fontSize: 44, color: "#2c2433", width: 40 }}>{r.n}.</div>
-              <div style={{ fontFamily: "Georgia, 'Times New Roman', serif", fontWeight: 700, fontSize: 44, lineHeight: 1.2, color: "#2c2433",
-                background: now ? "linear-gradient(transparent 55%, #ffd95a 55%)" : "none" }}>{r.text}</div>
+    <AbsoluteFill style={{ alignItems: "center", top: 170 }}>
+      <div style={{ width: 960, transform: `translate(${shake}px, ${(1 - k) * -260}px) scale(${0.94 + 0.06 * k})`, opacity: Math.min(1, k * 1.4),
+        background: "rgba(246,246,250,0.94)", borderRadius: 44, padding: "30px 36px 34px", boxShadow: "0 24px 60px rgba(0,0,0,0.45)", display: "flex", gap: 28 }}>
+        <div style={{ width: 92, height: 92, borderRadius: 24, background: "linear-gradient(#5fe07f, #2fb455)", flexShrink: 0, display: "flex", alignItems: "center", justifyContent: "center" }}>
+          <div style={{ width: 54, height: 42, background: "#fff", borderRadius: "50%" }} />
+        </div>
+        <div style={{ flex: 1 }}>
+          <div style={{ display: "flex", justifyContent: "space-between", fontFamily: UI, fontSize: 34, color: "#6d6f7a", letterSpacing: 1 }}>
+            <span>MESSAGES</span><span>now</span>
+          </div>
+          <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 48, color: "#15161c", marginTop: 4 }}>{from}</div>
+          <div style={{ fontFamily: UI, fontWeight: big ? 800 : 500, fontSize: big ? 52 : 46, lineHeight: 1.18, color: "#15161c", marginTop: 6 }}>{text}</div>
+          {dots && (
+            <div style={{ display: "inline-flex", gap: 12, background: "#e4e5ea", borderRadius: 30, padding: "16px 24px", marginTop: 14 }}>
+              {[0, 1, 2].map((d) => <div key={d} style={{ width: 18, height: 18, borderRadius: 9, background: "#8a8c96", opacity: 0.35 + 0.65 * Math.max(0, Math.sin(t * 7 - d * 0.9)) }} />)}
             </div>
-          );
-        })}
-        <div style={{ display: "flex", gap: 22, margin: "14px 0", opacity: torn ? 1 : 0.12 }}>
-          <div style={{ fontFamily: FONT, fontSize: 44, color: "#2c2433", width: 40 }}>6.</div>
-          <div style={{ fontFamily: "Georgia, serif", fontWeight: 700, fontSize: 44, color: "#2c2433" }}>If you hear</div>
+          )}
         </div>
       </div>
     </AbsoluteFill>
   );
 };
 
-const Badges: React.FC<{ t: number }> = ({ t }) => {
-  const pill: React.CSSProperties = { fontFamily: FONT, fontSize: 40, color: "#fff", padding: "10px 26px", borderRadius: 40, background: "rgba(20,16,40,0.62)",
-    border: "3px solid rgba(255,255,255,0.85)", letterSpacing: 2 };
-  const home = t >= ls("lights") + 1.2 ? 3 : 4; // Theo is not home
-  const blink = home === 3 && Math.floor((t - ls("lights") - 1.2) * 3) % 2 === 0 && t < ls("lights") + 3;
-  return (
-    <AbsoluteFill style={{ padding: "160px 56px 0", flexDirection: "row", justifyContent: "space-between", alignItems: "flex-start" }}>
-      <div style={{ ...pill, background: home < 4 ? "rgba(170,30,40,0.8)" : pill.background, opacity: blink ? 0.4 : 1 }}>{home}/4 HOME</div>
-      <div style={pill}>SNOW DAY · EP 1</div>
-    </AbsoluteFill>
-  );
-};
-
 const VoteCard: React.FC<{ t: number }> = ({ t }) => {
-  const t0 = ls("vote1") - 0.2;
+  const t0 = ls("vote");
   if (t < t0) return null;
-  const k = (d: number) => interpolate(t, [t0 + d, t0 + d + 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const box = (col: string, d: number): React.CSSProperties => ({ display: "flex", alignItems: "center", gap: 28, background: col, borderRadius: 26, padding: "28px 34px",
+  const k = (d: number) => interpolate(t, [t0 + d, t0 + d + 0.3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const box = (col: string, d: number): React.CSSProperties => ({ display: "flex", alignItems: "center", gap: 28, background: col, borderRadius: 26, padding: "24px 34px",
     border: "5px solid #fff", boxShadow: "0 18px 40px rgba(0,0,0,0.45)", transform: `scale(${0.7 + 0.3 * k(d)})`, opacity: k(d), margin: "22px 0" });
   const letter: React.CSSProperties = { fontFamily: FONT, fontSize: 110, color: "#fff", textShadow: outline(5), width: 110, textAlign: "center" };
-  const txt: React.CSSProperties = { fontFamily: FONT, fontSize: 52, color: "#fff", lineHeight: 1.1, textShadow: outline(4) };
+  const txt: React.CSSProperties = { fontFamily: FONT, fontSize: 60, color: "#fff", lineHeight: 1.05, textShadow: outline(4) };
+  const sub: React.CSSProperties = { fontFamily: UI, fontWeight: 700, fontSize: 40, color: "#fff", opacity: 0.92, marginTop: 6, textShadow: outline(2) };
   return (
-    <AbsoluteFill style={{ alignItems: "center", top: 300 }}>
+    <AbsoluteFill style={{ alignItems: "center", top: 250 }}>
       <div style={{ width: 900 }}>
-        <div style={{ fontFamily: FONT, fontSize: 74, color: "#fff", textAlign: "center", textShadow: outline(6), opacity: k(0) }}>WHAT DOES JUNE DO?</div>
-        <div style={box("#c0353a", 0.9)}><div style={letter}>A</div><div style={txt}>Open the door for Theo</div></div>
-        <div style={box("#2f5fb5", 2.2)}><div style={letter}>B</div><div style={txt}>Take Pip to the basement. Leave Theo outside.</div></div>
-        <div style={{ fontFamily: FONT, fontSize: 56, color: "#ffd95a", textAlign: "center", textShadow: outline(5), opacity: k(4.2), marginTop: 26 }}>COMMENT A OR B</div>
+        <div style={{ fontFamily: FONT, fontSize: 70, color: "#fff", textAlign: "center", textShadow: outline(6), opacity: k(0) }}>WHAT SHOULD JUNE DO?</div>
+        <div style={box("#c0353a", 0.5)}><div style={letter}>A</div><div><div style={txt}>OPEN THE DOOR</div><div style={sub}>Let Theo in</div></div></div>
+        <div style={box("#2f5fb5", 1.3)}><div style={letter}>B</div><div><div style={txt}>KEEP IT LOCKED</div><div style={sub}>Leave him out there</div></div></div>
+        <div style={{ fontFamily: FONT, fontSize: 52, color: "#ffd95a", textAlign: "center", textShadow: outline(5), opacity: k(2.4), marginTop: 26 }}>COMMENT A OR B</div>
+        <div style={{ fontFamily: FONT, fontSize: 38, color: "#fff", textAlign: "center", textShadow: outline(4), opacity: k(2.8), marginTop: 8 }}>THE MAJORITY DECIDES</div>
       </div>
     </AbsoluteFill>
   );
@@ -161,7 +143,8 @@ export const SnowdayShort: React.FC = () => {
   const f = useCurrentFrame(), t = f / FPS, P = props();
   const dpr = P.post?.dpr;
   const showOver = P.overlays !== false;
-  const voteOn = t >= ls("vote1") - 0.2;
+  const voteOn = t >= ls("vote");
+  const black = interpolate(t, [ls("black"), ls("black") + 0.12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   return (
     <AbsoluteFill style={{ background: "#1a2347" }}>
       <AbsoluteFill>
@@ -170,13 +153,17 @@ export const SnowdayShort: React.FC = () => {
           <Inner />
         </ThreeCanvas>
       </AbsoluteFill>
-      {voteOn && <AbsoluteFill style={{ background: "rgba(8,10,30,0.35)" }} />}
-      {showOver && <RulesCard t={t} />}
+      {voteOn && <AbsoluteFill style={{ background: `rgba(8,10,30,${0.4 * interpolate(t, [ls("vote"), ls("vote") + 0.4], [0, 1], { extrapolateRight: "clamp" })})` }} />}
+      {showOver && <Banner t={t} id="mom1" from="Mom" text="Stuck at work till late. Stay away from the snowmen." />}
+      {showOver && <Banner t={t} id="mom2" from="Mom" text="And NEVER give one a face." />}
+      {showOver && <Banner t={t} id="mom3" from="Mom" text="Be inside before the streetlights come on." />}
+      {showOver && <Banner t={t} id="mom4" from="Mom" text="If anyone knocks after dark," typing={[ls("mom4") + 0.5, ls("mom4") + 2.2]} />}
+      {showOver && <Banner t={t} id="theotext" from="Theo" big text="JUNE. DON'T OPEN THE DOOR. THE REAL THEO IS STILL OUTSIDE." />}
       {showOver && <VoteCard t={t} />}
-      {showOver && <Badges t={t} />}
       {showOver && !voteOn && <Caption t={t} f={f} />}
+      {black > 0 && <AbsoluteFill style={{ background: "#000", opacity: black }} />}
       {P.audio && <Audio src={staticFile("snowday/voice.wav")} />}
-      {P.audio && <Audio src={staticFile("snowday/bed.wav")} volume={0.55} />}
+      {P.audio && <Audio src={staticFile("snowday/bed.wav")} />}
     </AbsoluteFill>
   );
 };
