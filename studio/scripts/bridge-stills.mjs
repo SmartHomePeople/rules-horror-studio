@@ -28,13 +28,14 @@ const t0 = Date.now();
 const serveUrl = await bundle({ entryPoint: entry, publicDir: path.join(root, "public") });
 console.log(`bundled in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
 const chromiumOptions = { gl: process.env.STILLS_GL || "angle" };
-const composition = await selectComposition({ serveUrl, id: compId, chromiumOptions });
+const inputProps = process.env.STILLS_PROPS ? JSON.parse(process.env.STILLS_PROPS) : {};
+const composition = await selectComposition({ serveUrl, id: compId, chromiumOptions, inputProps });
 fs.mkdirSync(path.dirname(path.resolve(root, outPrefix)), { recursive: true });
 try {
   for (const frame of frames) {
     const output = path.resolve(root, `${outPrefix}${String(frame).padStart(4, "0")}.jpg`);
     const t = Date.now();
-    await renderStill({ serveUrl, composition, frame, output, scale, imageFormat: "jpeg", jpegQuality: 90, chromiumOptions, timeoutInMilliseconds: 120000 });
+    await renderStill({ serveUrl, composition, frame, output, inputProps, scale, imageFormat: "jpeg", jpegQuality: 90, chromiumOptions, timeoutInMilliseconds: 120000 });
     console.log(`frame ${frame} -> ${path.relative(root, output)} (${((Date.now() - t) / 1000).toFixed(1)} s)`);
   }
 } finally {
