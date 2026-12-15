@@ -106,8 +106,8 @@ export const SHOTS: ShotDef[] = [
   S("notice", ls("t3") - 0.4, "dusk", "dusk", "none", 12,
     [ls("t3") - 0.4, c([-0.4, 1.25, 1.9], [-3.4, 1.15, 4.4], 36)], [ls("turn"), c([-0.75, 1.25, 2.3], [-3.4, 1.15, 4.4], 32)]),
   // 12 IT'S LOOKING AT HIS HOUSE: from behind S1's head, across to Theo's house; the head keeps turning
-  S("turned", ls("turn"), "dusk", "dusk", "none", 12,
-    [ls("turn"), c([-4.55, 1.85, 10.7], [-9.0, 1.6, -16], 34)], [ls("run"), c([-4.75, 1.8, 10.0], [-9.0, 1.7, -16], 30)]),
+  S("turned", ls("turn"), "dusk", "dusk", "none", 4,
+    [ls("turn"), c([-4.9, 1.75, 9.3], [-8.6, 1.2, -16], 34)], [ls("run"), c([-5.0, 1.72, 8.95], [-8.6, 1.3, -16], 31)]),
   // 13 STREETLIGHTS: low on the road ahead of him; Theo sprints toward us, the lamps come on behind him
   S("street", ls("run"), ["dusk", "night"], "run", "none", 6,
     [ls("run"), c([2.3, 1.35, -18.5], [0.3, 1.3, 0.0], 44)], [ls("gone"), c([2.2, 1.4, -17.6], [0.8, 1.6, -4.0], 46)]),

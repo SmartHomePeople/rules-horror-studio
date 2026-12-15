@@ -56,7 +56,7 @@ Ranked by how many viewers each one probably loses:
 
 ## 3. Script: narration and dialogue
 
-Narrator (calm, close, slightly ominous; conversational, not theatrical):
+Narrator (a man: low, calm and slightly menacing; conversational, not theatrical):
 
 | id | line |
 |---|---|
@@ -330,8 +330,14 @@ seconds, and the porch reveal lands while they're still deciding.
 - **Takes:** Three takes per line, keeping the one whose words transcribe cleanly and whose length fits.
 - **Best upgrade, if wanted:** a real person reads Theo's four lines into a phone (about two minutes, with that person's
   consent). Nothing synthetic beats a real performance. Optional.
-- **Voice lab:** a test job is running on the Mac now. It makes samples of four narrator voices and three Theo voices;
-  I'll pick the best by measurement, and you can overrule by ear.
+- **Voice lab, round 1 (measured):**
+  - Narrators: Onyx (deepest, about 90 Hz after -1.5 st) read too fast (3.45 words/s, sentence gaps of only 0.28 s).
+    George, Lewis and Fenrir paced naturally (about 2.8–2.9 words/s, sentence gaps of 0.4–0.55 s).
+  - Theo: all three candidates sat at 139–155 Hz, which is adult. A kid is about 230–300 Hz.
+- **Voice lab, round 2:**
+  - Narrator: Onyx low, read slower and calmer (lower cfg), against Lewis at -2 st.
+  - Theo: bright female references with a kid-style read, shifted up 4–5 st. Formants rise too, which reads as a
+    smaller, younger voice.
 
 ## Production checklist
 
