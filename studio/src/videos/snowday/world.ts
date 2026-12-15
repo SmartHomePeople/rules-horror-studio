@@ -11,9 +11,9 @@ import { Pen, bodyFront, bodySide, fxContact, Outfit, Expr, SKINS, FrontOpts, Si
 import { GradeParams } from "../bridge/grade";
 import { GRADE_DAY2, GRADE_GOLDEN2 } from "../bridge/grade";
 import {
-  FPS, V3, LightName, SHOTS, SNOWMEN, S1_LOOK_THEO, JUNE_HOUSE, THEO_HOUSE, PORCH, FIGURE, DRIVE_END, JUNE_PORCH, THEO_COAL, THEO_DUSK,
-  PHONE_AT, HALL, hall, LAMPS, camAt, shotAt, lightAt, lampAt, snowDirAt, ls, le, smooth, yawTo, walkAt, Walk,
-  THEO_ARRIVE, THEO_RUN, JUNE_WALK,
+  FPS, V3, LightName, SHOTS, SNOWMEN, S1_LOOK_THEO, JUNE_HOUSE, THEO_HOUSE, PORCH, FIGURE, DRIVE_END, THEO_COAL,
+  JUNE_YARD, THEO_TALK, PHONE_HELD, PHONE_AT, HALL, hall, LAMPS, camAt, shotAt, lightAt, lampAt, snowDirAt, ls, le, smooth, yawTo, walkAt, Walk,
+  THEO_TO_SNOWMAN, THEO_RUN, JUNE_RUN, JUNE_WALK,
 } from "./story";
 
 // ---------------- light presets (ours: noon / dusk / night) ----------------
@@ -310,27 +310,45 @@ const walker = (kid: "june" | "theo", w: Walk, t: number, stepLen: number, expr:
 
 /** who stands where, per stage */
 const castFor = (stage: string, shot: string, t: number): Pose[] => {
+  const juneHead = (t: number) => {  // she is looking down at the phone while each message is up
+    const m1 = smooth((t - ls("mom1") + 0.35) / 0.3) * (1 - smooth((t - le("mom1") - 0.1) / 0.3));
+    const m2 = smooth((t - ls("mom2") + 0.3) / 0.25) * (1 - smooth((t - le("mom2") - 0.1) / 0.3));
+    return Math.max(m1, m2);
+  };
   switch (stage) {
-    case "june": { // nervous on the porch; eyes flick across the street when the text lands
-      const look = -0.75 * smooth((t - ls("mom1") - 1.0) / 0.3) * (1 - smooth((t - ls("mom1") - 2.4) / 0.3));
-      return [{ kid: "june", p: JUNE_PORCH, view: "front", fo: { mode: "stand", expr: "nervous", look } }];
+    case "talk": {  // June at the kerb with her phone; Theo across the road, then walking over to the snowman
+      const down = juneHead(t);
+      const june: Pose = { kid: "june", p: JUNE_YARD, view: "front", heading: [-1, 0.15],
+        fo: { mode: "stand", expr: t > ls("j1") - 0.2 ? "nervous" : "neutral", headTilt: q2(0.5 * down), look: q2(-0.8 * (1 - down)) } };
+      const a = walkAt(THEO_TO_SNOWMAN, t);
+      if (t < THEO_TO_SNOWMAN.t0) return [june, { kid: "theo", p: THEO_TALK, view: "front", heading: [1, -0.2],
+        fo: { mode: "stand", expr: t > ls("t1") - 0.2 ? "grin" : "neutral", look: 0.6 } }];
+      if (!a.done) return [june, walker("theo", THEO_TO_SNOWMAN, t, 0.6, "grin")];
+      // he crouches to the snow and picks the coal up
+      const pick = smooth((t - (ls("coal1") - 1.1)) / 0.45) * (1 - smooth((t - (ls("coal1") - 0.35)) / 0.3));
+      return [june, { kid: "theo", p: THEO_COAL, view: "side", heading: [SNOWMEN[0].p[0] - THEO_COAL[0], SNOWMEN[0].p[2] - THEO_COAL[2]],
+        so: { mode: "push", pose: q2(pick), hand: [470, 930], expr: "grin" } }];
     }
-    case "arrive": return [walker("theo", THEO_ARRIVE, t, 0.62, "grin", {})];
-    case "coal": {
-      const raise = smooth((t - ls("mom2") + 0.2) / 0.35);
+    case "coal": {  // the two eyes go in; from 'phone2' on, June is reading the second message behind him
       const done = t > ls("coal2") + 0.2;
-      if (shot === "twoshot") return [
-        { kid: "theo", p: THEO_COAL, view: "front", fo: { mode: "stand", expr: done ? "grin" : "whistle", look: 0.5, wave: raise > 0 ? q2(raise * 0.6) : undefined } },
-      ];
+      const down = juneHead(t);
+      const june: Pose = { kid: "june", p: JUNE_YARD, view: "front", heading: [-1, 0.15],
+        fo: { mode: "stand", expr: t > ls("mom2") ? "shock" : "nervous", headTilt: q2(0.5 * down), look: q2(-0.8 * (1 - down)),
+          wave: t > ls("j2") - 0.2 ? q2(smooth((t - ls("j2") + 0.2) / 0.3)) : undefined } };
       const pose = Math.max(pushAt(t, ls("coal1")), pushAt(t, ls("coal2")));
-      return [{ kid: "theo", p: THEO_COAL, view: "side", heading: [SNOWMEN[0].p[0] - THEO_COAL[0], SNOWMEN[0].p[2] - THEO_COAL[2]],
-        so: { mode: "push", pose: q2(pose), hand: [560, 355], expr: done ? "grin" : "whistle" } }];
+      const theo: Pose = { kid: "theo", p: THEO_COAL, view: "side", heading: [SNOWMEN[0].p[0] - THEO_COAL[0], SNOWMEN[0].p[2] - THEO_COAL[2]],
+        so: { mode: "push", pose: q2(pose), hand: [560, 355], expr: done ? "grin" : "whistle" } };
+      return shot === "phone2" || shot === "tellhim" ? [june, theo] : [theo];
     }
-    case "dusk": {
-      const scared = shot === "notice";
-      return [{ kid: "theo", p: THEO_DUSK, view: "front", fo: { mode: "stand", expr: scared ? (t > ls("t3") + 0.9 ? "shock" : "nervous") : "neutral", look: scared ? 0.6 : 0.2 } }];
+    case "run": {  // both of them: June cuts to her own door and gets there, Theo keeps going and does not
+      const out: Pose[] = [];
+      const j = walkAt(JUNE_RUN, t);
+      out.push(j.done
+        ? { kid: "june", p: j.p, view: "front", heading: [-0.3, 1], fo: { mode: "stand", expr: "shock", look: -0.5 } }
+        : walker("june", JUNE_RUN, t, 0.8, "shock"));
+      if (t < ls("gone")) out.push(walker("theo", THEO_RUN, t, 0.85, "shock"));
+      return out;
     }
-    case "run": return t < ls("gone") ? [walker("theo", THEO_RUN, t, 0.85, "shock")] : [];
     case "hall": {
       if (shot === "walk" || shot === "lock") {
         const a = walkAt(JUNE_WALK, t);
@@ -364,6 +382,7 @@ export class SnowWorld {
   private prints: { m: THREE.Mesh; t: number }[] = [];
   private printMat: THREE.MeshBasicMaterial;
   private phone: THREE.Group; private phoneScreen: THREE.MeshBasicMaterial; private phoneGlow: THREE.Mesh;
+  private jPhone!: THREE.Group; private jScreen!: THREE.MeshBasicMaterial; private jGlow!: THREE.Mesh;
   private interior = new THREE.Group();
   private knob!: THREE.Mesh; private frostShadow!: THREE.Mesh; private hallPhone!: THREE.MeshBasicMaterial; private lampShade!: THREE.MeshBasicMaterial;
   private flakes: THREE.Points; private flakeBase: Float32Array; private flakeMat: THREE.PointsMaterial;
@@ -477,8 +496,9 @@ export class SnowWorld {
       }
       return L;
     };
-    lay(THEO_ARRIVE, 0.62, 1.0);
+    lay(THEO_TO_SNOWMAN, 0.6, 1.0);
     lay(THEO_RUN, 0.85, 1.25);
+    lay(JUNE_RUN, 0.8, 1.1);
 
     // ---- Theo's phone, face up in the last footprint ----
     this.phone = new THREE.Group();
@@ -489,6 +509,15 @@ export class SnowWorld {
       new THREE.MeshBasicMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, color: "#9fb4ff", fog: false }));
     this.phoneGlow.position.y = -0.004; this.phoneGlow.layers.set(NOINK);
     this.phone.add(body, scr, this.phoneGlow); this.phone.position.set(...PHONE_AT); this.phone.rotation.y = 0.5; R.add(this.phone);
+    // ---- June's own phone, held up while she reads each message ----
+    this.jPhone = new THREE.Group();
+    const jb = new THREE.Mesh(new THREE.BoxGeometry(0.075, 0.145, 0.011), lam("phoneBody", () => ({ color: "#22252e" })));
+    this.jScreen = new THREE.MeshBasicMaterial({ map: phoneTex(true) });
+    const js = new THREE.Mesh(new THREE.PlaneGeometry(0.066, 0.132), this.jScreen); js.position.z = 0.0062;
+    this.jGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.55, 0.55),
+      new THREE.MeshBasicMaterial({ map: glowTex(), transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0, color: "#bcd0ff", fog: false }));
+    this.jGlow.position.z = 0.012; this.jGlow.layers.set(NOINK);
+    this.jPhone.add(jb, js, this.jGlow); this.jPhone.position.set(...PHONE_HELD); this.jPhone.rotation.set(-0.5, 0.25, 0.08); R.add(this.jPhone);
 
     // ---- the hallway inside June's house ----
     this.buildHall();
@@ -597,43 +626,51 @@ export class SnowWorld {
     const base = lv(la) + (lv(lb) - lv(la)) * lt;
     for (const h of this.houseGlass) {
       let w = base;
-      if (t >= ls("night") && t < ls("inside")) w = t >= ls("night") + 0.25 + 1.0 * h.order ? 1 : 0.4; // light up one by one
-      if (h.who === "june" && t >= ls("night")) w = 1;
+      if (t >= ls("run") && t < ls("inside")) w = t >= ls("run") + 0.4 + 0.5 * h.order ? 1 : 0.4; // light up one by one
+      if (h.who === "june" && t >= ls("gone")) w = 1;
       if (h.who === "theo" && t >= ls("gone")) w = 0; // nobody home
       const col = h.who === "theo" && t >= ls("gone") ? new THREE.Color("#262c48") : new THREE.Color("#5b6f96").lerp(warm.clone().multiplyScalar(h.who === "june" ? 3.2 : 2.6), w * (h.who === "june" ? 1 : 0.85));
       h.m.color.copy(col);
     }
-    this.homePools.opacity = t >= ls("night") ? 0.75 : 0;
+    this.homePools.opacity = t >= ls("gone") ? 0.75 : 0;
     // ---- trees sway in the gusts ----
     const gust = 0.6 + 0.4 * Math.sin(t * 0.7) * Math.sin(t * 0.23 + 1);
     for (const w of this.sway) { w.g.rotation.z = 0.016 * gust * Math.sin(t * 1.7 + w.ph); w.g.rotation.x = 0.01 * gust * Math.sin(t * 1.3 + w.ph * 1.7); }
     // ---- snowmen by stage ----
     const outside = !inside, S1 = this.snowmen[0], S4 = this.snowmen[3];
-    const nightish = ["gone", "night", "porch"].includes(st);
+    const nightish = ["gone", "yard_night", "porch"].includes(st);
     for (const k of [1, 2]) this.snowmen[k].g.visible = outside;
-    S1.g.visible = outside && !(st === "gone" || st === "night");
+    S1.g.visible = outside && st !== "gone";
     S1.g.position.set(...(st === "porch" ? PORCH : SNOWMEN[0].p));
     const toFigure = yawTo(PORCH, FIGURE);
     S1.g.rotation.y = st === "porch" ? toFigure : SNOWMEN[0].yaw;
     let headYaw = 0;
     const lookTheo = S1_LOOK_THEO - SNOWMEN[0].yaw;
-    if (st === "dusk" && s.id !== "turned") headYaw = lookTheo - 0.4;
-    if (s.id === "turned") headYaw = lookTheo - 0.4 + 0.4 * smooth((t - s.t0 - 0.4) / 2.2);
-    if (st === "run") headYaw = lookTheo;
+    // once it has eyes it watches him: by the run its head has turned after him down the road
+    if (st === "run" || st === "gone") headYaw = lookTheo;
+    else if (st === "yard_night") headYaw = lookTheo * 0.65;
+    else if (t > ls("hush")) headYaw = lookTheo * 0.3 * smooth((t - ls("hush")) / 1.2);
     if (st === "porch") { const toCam = Math.atan2(cam.position.x - PORCH[0], cam.position.z - PORCH[2]) - toFigure; headYaw = toCam * smooth((t - ls("headturn")) / 1.1); }
     S1.head.rotation.y = headYaw;
     S1.eyes[0].visible = t >= ls("coal1") + 0.05; S1.eyes[1].visible = t >= ls("coal2") + 0.05;
-    S4.g.visible = outside && (["dusk", "run", "gone", "night", "porch"].includes(st));
+    S4.g.visible = outside && (["yard_night", "porch"].includes(st));  // nobody sees the fourth until she counts
     S4.g.position.set(...DRIVE_END); S4.g.rotation.y = yawTo(DRIVE_END, JUNE_HOUSE);
     // ---- footprints, phone ----
     const pc = new THREE.Color(P.shade[0] * 2.2, P.shade[1] * 2.2, P.shade[2] * 2.2);
     this.printMat.color.copy(pc);
     for (const p of this.prints) p.m.visible = outside && t >= p.t;
-    this.phone.visible = outside && t >= ls("gone") - 0.05;
+    this.phone.visible = outside && t >= ls("gone") - 0.05;  // his, face up where the prints stop
     const buzz = t >= ls("buzz1") ? 1 : 0;
     this.phoneScreen.map = phoneTex(buzz > 0); this.phoneScreen.color.setScalar(buzz ? 1.6 : 1);
     (this.phoneGlow.material as THREE.MeshBasicMaterial).opacity = buzz ? 0.55 + 0.1 * Math.sin(t * 9) : 0;
     this.phone.position.x = PHONE_AT[0] + (t >= ls("buzz1") && t < ls("buzz1") + 0.8 ? 0.003 * Math.sin(t * 160) : 0);
+    // June's phone: up while each message is on screen, with a short buzz as it lands
+    const up = (a: string) => smooth((t - ls(a) + 0.4) / 0.3) * (1 - smooth((t - le(a) - 0.15) / 0.3));
+    const held = Math.max(up("mom1"), up("mom2"));
+    this.jPhone.visible = outside && held > 0.02 && ["talk", "coal"].includes(st);
+    const jbz = (t >= ls("mom1") && t < ls("mom1") + 0.5) || (t >= ls("mom2") && t < ls("mom2") + 0.5) ? 0.004 * Math.sin(t * 150) : 0;
+    this.jPhone.position.set(PHONE_HELD[0] + jbz, PHONE_HELD[1] - 0.26 * (1 - held), PHONE_HELD[2]);
+    this.jScreen.color.setScalar(1.5); (this.jGlow.material as THREE.MeshBasicMaterial).opacity = 0.5 * held;
     // ---- the hallway ----
     this.interior.visible = inside;
     if (inside) {

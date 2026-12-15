@@ -10,8 +10,11 @@ tl = load(ep)
 lt, wp = ep / "voice/lines_timed.json", ep / "voice/words.json"
 real = lt.exists() and wp.exists() and (ep / "voice/events.json").exists() and "--estimate" not in sys.argv
 if real:
-    L = {l["id"]: l for l in json.loads(lt.read_text())}
     T = {k: {"s": v["s"], "e": v["e"]} for k, v in json.loads((ep / "voice/events.json").read_text()).items()}
+    missing = [ev["id"] for ev in tl["events"] if ev["id"] not in T]
+    if missing:  # the timeline has moved on since the last voice run: estimate until the takes are remade
+        print("stale voice takes, missing:", ", ".join(missing[:6]), file=sys.stderr); real = False
+if real:
     words = [{"w": w["w"], "s": w["s"], "e": w["e"], "line": w.get("line")} for w in json.loads(wp.read_text())]
 else:
     T = resolve(tl)

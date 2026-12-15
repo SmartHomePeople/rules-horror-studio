@@ -39,23 +39,27 @@ def ramp(t0, t1, n=None):  # 0..1 over [t0, t1] on the timeline (array over the 
 midi = lambda m: 440 * 2 ** ((m - 69) / 12)
 def rms_db(x): return 20 * np.log10(np.sqrt(np.mean(x ** 2)) + 1e-9)
 
-# ---------------- wind bed (exterior), shaped by the story ----------------
-w = bp(rng.standard_normal(N), 200, 1500) + 0.5 * bp(rng.standard_normal(N), 1500, 5000)
-gusts = np.interp(np.arange(N), np.linspace(0, N, 40), rng.uniform(0.35, 1.0, 40))
-wl = np.ones(N) * db(-36)
-tt = np.arange(N) / SR
-def seg(t0, t1, level_db, fade=0.25):
-    m = (tt >= t0 - fade) & (tt < t1 + fade)
-    k = np.clip(np.minimum((tt - (t0 - fade)) / fade, ((t1 + fade) - tt) / fade), 0, 1)
-    wl[m] = wl[m] * (1 - k[m]) + db(level_db) * k[m]
-seg(s("hush"), s("lapse"), -60, 0.08)                     # the world holds its breath
-seg(s("lapse"), s("run"), -40)                            # dusk: calmer
-seg(s("gone"), s("night") - 0.2, -75, 0.03)               # cut dead when his footsteps stop
-seg(s("night"), s("inside"), -40)
-seg(s("inside"), s("reveal"), -54, 0.05)                  # indoors: wind muffled behind the walls
-seg(s("reveal"), END, -34)
-w = w / np.sqrt(np.mean(w ** 2)) * gusts * wl
-mix += np.stack([w, np.roll(w, 1100)], 1)
+# ---------------- air: gusts only, never a constant bed (nothing broadband runs under the film) ----------------
+# A steady noise floor is what makes a mix hiss. Instead every bit of air here is a shaped, low-passed gust with a
+# beginning and an end, placed where the picture asks for one; between them the exterior is genuinely quiet.
+amb = np.zeros((N, 2)); tt = np.arange(N) / SR
+def gust(dur, hi=420, shape=1.6, rumble=True):
+    n = int(dur * SR); u = np.linspace(0, 1, n)
+    x = lp(rng.standard_normal(n), hi)
+    if rumble: x += 0.6 * lp(rng.standard_normal(n), 120)
+    x = x / (np.sqrt(np.mean(x ** 2)) + 1e-9)
+    return x * (np.sin(np.pi * u) ** shape)
+def air(t0, dur, level_db, hi=420, ramp_to=None):
+    g = gust(dur, hi)
+    if ramp_to is not None: g = g * np.linspace(1.0, db(ramp_to - level_db), len(g))
+    i = int(t0 * SR); g = g[: max(0, N - i)] * db(level_db)
+    amb[i:i + len(g)] += np.stack([g, np.roll(g, 900)], 1)
+air(0.6, 4.2, -42)                                   # the empty yard
+air(s("j1") - 0.6, 3.6, -45)                         # under the two of them talking
+air(s("run") - 0.2, s("gone") - s("run") + 0.2, -36, 520, ramp_to=-27)   # it gets up as they run
+air(s("buzz1") - 0.4, 3.0, -48, 300)                 # after he is gone: almost nothing, and low
+air(s("reveal") - 0.1, s("black") - s("reveal") + 1.0, -34, 460)
+mix += amb
 
 # ---------------- noon: music box, quiet, detunes and stops at the face ----------------
 box = np.zeros(N); tune = [76, 79, 83, 81, 79, 76, 74, 76, 71, 74, 76, 79, 78, 74, 71, None]
@@ -73,7 +77,7 @@ def music(sig, t0, level_db):  # music goes to its own bus (ducked under the voi
     if sig.ndim == 1: sig = np.stack([sig, np.roll(sig, 240)], 1)
     x = sig / (np.sqrt(np.mean(sig ** 2)) + 1e-9) * db(level_db); mus[i:i + len(x)] += x
 # rebuild the music box into the music bus (the add() calls above wrote into mix: move them)
-mb = mix.copy(); mix[:] = 0; mix += np.stack([w, np.roll(w, 1100)], 1); mb -= mix
+mb = mix.copy(); mix[:] = 0; mix += amb; mb -= mix
 mbl = reverb(mb[:, 0], 2.0, 0.4); mbl *= np.clip((s("hush") + 0.3 - tt) / 0.3, 0, 1) * (0.6 + 0.4 * ramp(0, 6))  # starts softer; cut at the face
 music(mbl, 0, -40)
 
@@ -82,12 +86,12 @@ def pad(freqs, dur, a=2.0, r=2.0, cutoff=1400):
     n = int(dur * SR); t = np.arange(n) / SR
     x = sum(np.sin(2 * np.pi * f * t + 0.7 * np.sin(2 * np.pi * 0.13 * t + i)) * 0.5 + np.sin(2 * np.pi * f * 1.004 * t) * 0.5 for i, f in enumerate(freqs))
     x = lp(x, cutoff); return x * np.minimum(np.clip(t / a, 0, 1), np.clip((dur - t) / r, 0, 1))
-d0, d1 = s("lapse") + 0.6, s("gone")
+d0, d1 = s("run") - 0.3, s("gone")
 dp = pad([midi(52), midi(55), midi(59), midi(62)], d1 - d0, 2.5, 0.05)
-dp *= np.linspace(0.7, 1.3, len(dp))  # builds across dusk
-music(dp, d0, -38)
-dr0 = s("four") - 0.15
-n = int((s("gone") - dr0) * SR); t_ = np.arange(n) / SR
+dp *= np.linspace(0.5, 1.6, len(dp)) ** 1.5  # builds hard across the run
+music(dp, d0, -34)
+dr0 = s("four") - 0.25
+n = int((s("k1") - dr0) * SR); t_ = np.arange(n) / SR
 drone = (np.sin(2 * np.pi * 41.2 * t_) + 0.6 * np.sin(2 * np.pi * 61.7 * t_ + 0.4 * np.sin(2 * np.pi * 0.3 * t_)) + 0.25 * lp(rng.standard_normal(n), 300)) * np.clip(t_ / 0.6, 0, 1)
 music(drone, dr0, -33)
 # run: low pulse that speeds up as the lights march toward him
@@ -97,7 +101,7 @@ while t < s("gone") - 0.05:
     add(x, t, db(-14)); t += per; per = max(0.26, per * 0.9)
 
 # ---------------- night / inside / reveal / vote ----------------
-music(pad([midi(40), midi(47), midi(52), midi(53)], s("inside") - s("night"), 1.2, 0.4, 900), s("night"), -40)
+music(pad([midi(40), midi(47), midi(52), midi(53)], s("count") - s("inside") + 1.2, 1.2, 0.4, 900), s("inside"), -40)
 cr0 = s("walk") - 0.2   # dread creeps in as June walks to the door
 n = int((s("reveal") - cr0) * SR); t_ = np.arange(n) / SR
 creep = (np.sin(2 * np.pi * 36.7 * t_) + 0.5 * np.sin(2 * np.pi * 55.0 * t_ * (1 + 0.01 * t_)) + 0.3 * bp(rng.standard_normal(n), 60, 400)) * (t_ / t_[-1]) ** 1.5
@@ -118,26 +122,36 @@ def buzz(dur=0.5):
     x = (np.sin(2 * np.pi * 172 * t_) + 0.5 * np.sign(np.sin(2 * np.pi * 86 * t_)) * 0.3) * on; return lp(x, 2200) * 0.7
 def ding():
     return tone(midi(88), 0.9, ((1, 1), (2.4, 0.25)), 0.002, 0.25) + np.concatenate([np.zeros(int(0.11 * SR)), tone(midi(93), 0.8, ((1, 1), (2.4, 0.2)), 0.002, 0.3)])[: int(0.9 * SR)]
-for cue, lvl in [("mom1", -18), ("mom2", -16), ("mom3", -16), ("mom4", -17), ("theotext", -12)]:
+for cue, lvl in [("mom1", -15), ("mom2", -13), ("theotext", -12)]:
     add(buzz(), s(cue) - 0.02, db(lvl)); add(ding(), s(cue) + 0.05, db(lvl - 4), 0.1)
-# footsteps: Theo jogging in (noon) and sprinting (dusk) -- same paths and speeds as story.ts
+# her hand on the glass: a soft tap as she lifts the phone, and a tiny click as it locks again
+for cue in ("mom1", "mom2"):
+    n_ = int(0.05 * SR); t_ = np.arange(n_) / SR
+    tap = bp(rng.standard_normal(n_), 1200, 6000) * np.exp(-t_ / 0.008) + 0.4 * np.sin(2 * np.pi * 320 * t_) * np.exp(-t_ / 0.01)
+    add(tap, s(cue) + 0.22, db(-30), 0.2); add(tap, e(cue) + 0.1, db(-34), 0.2)
+# footsteps: the same paths and speeds as story.ts, so every step lands on a real footfall
 def path_len(p): return sum(np.hypot(p[i + 1][0] - p[i][0], p[i + 1][2] - p[i][2]) for i in range(len(p) - 1))
-ARRIVE = [[-0.6, 0, 11.6], [-2.6, 0, 9.7], [-4.6, 0, 7.6]]; RUN = [[-3.4, 0, 4.4], [-1.4, 0, 1.5], [0.4, 0, -4.5], [1.6, 0, -10.2]]
-a0 = s("t1") - 0.35 - path_len(ARRIVE) / 2.3
-for j, tt0 in enumerate(np.arange(a0 + 0.25 / 2.3, s("t1") - 0.35, 0.62 / 2.3)): add(crunch(), tt0, db(-21), 0.15 * (-1) ** j)
-r0 = s("gone") - path_len(RUN) / 3.6
-for j, tt0 in enumerate(np.arange(max(s("run"), r0 + 0.25 / 3.6), s("gone") - 0.02, 0.85 / 3.6)): add(crunch(0.2, 500, 4500), tt0, db(-15), 0.1 * (-1) ** j)
+TO_SNOWMAN = [[-3.0, 0, 8.5], [-4.6, 0, 7.6]]
+RUN = [[-3.6, 0, 6.8], [-1.4, 0, 2.0], [0.4, 0, -4.5], [1.6, 0, -10.2]]
+JUNE_HOME = [[2.6, 0, 7.4], [4.4, 0, 4.4], [6.3, 0, 1.4], [6.95, 0.3, -1.0]]
+w0 = s("n3") - 0.15                                   # he walks over to the snowman
+for j, tt0 in enumerate(np.arange(w0 + 0.3 / 1.5, w0 + path_len(TO_SNOWMAN) / 1.5, 0.6 / 1.5)):
+    add(crunch(), tt0, db(-22), 0.15 * (-1) ** j)
+r0 = s("gone") - path_len(RUN) / 4.0                  # Theo, running, left of frame
+for j, tt0 in enumerate(np.arange(max(s("run"), r0 + 0.3 / 4.0), s("gone") - 0.02, 0.85 / 4.0)):
+    add(crunch(0.2, 500, 4500), tt0, db(-19), -0.25 + 0.12 * (-1) ** j)
+jt0 = s("run") + 0.1; jsp = path_len(JUNE_HOME) / max(0.5, s("n5") + 0.45 - jt0)   # June, nearer the lens
+for j, tt0 in enumerate(np.arange(jt0 + 0.3 / jsp, jt0 + path_len(JUNE_HOME) / jsp, 0.8 / jsp)):
+    add(crunch(0.22, 450, 4800), tt0, db(-14), 0.2 + 0.12 * (-1) ** j)
 # the coal: two gritty pushes
 for c in ("coal1", "coal2"):
     a_, b_ = crunch(0.28, 300, 3000), crunch(0.12, 2000, 8000); a_[: len(b_)] += 0.5 * b_
     add(reverb(a_, 0.3, 0.1), s(c) - 0.03, db(-12))
-# time-lapse: a soft reverse whoosh
-n = int((s("n4") - s("lapse")) * SR); u = np.linspace(0, 1, n)
-add(bp(rng.standard_normal(n), 300, 3000) * u ** 2 * np.clip((1 - u) / 0.05, 0, 1), s("lapse"), db(-22))
 # the snowman's head turning: a slow, low creak of packed snow
 n = int(1.8 * SR); t_ = np.arange(n) / SR
 creak = bp(rng.standard_normal(n), 120, 900) * (0.5 + 0.5 * np.sin(2 * np.pi * 7 * t_)) * np.sin(np.pi * t_ / 1.8)
-add(creak, s("turn") + 0.4, db(-24))
+add(creak, s("four") - 0.1, db(-22))
+add(creak, s("headturn") + 0.1, db(-18))
 # streetlights: a relay clunk + hum each, far ones quieter, the last one over Theo loudest
 LAMPZ = sorted([z for z in [0, 22, 44, 66, 88]] + [z for z in [-11, 11, 33, 55, 77, 99]], reverse=True)
 l0, l1 = s("run") + 0.25, s("gone") - 0.45
@@ -147,8 +161,8 @@ for k, z in enumerate(LAMPZ):
     hum = (np.sin(2 * np.pi * 120 * t_) + 0.3 * np.sin(2 * np.pi * 240 * t_)) * np.clip(t_ / 0.2, 0, 1) * np.clip((1.2 - t_) / 0.6, 0, 1) * 0.12
     near = 1 - (z + 11) / 120
     add(cl + hum, tl_, db(-30 + 18 * near ** 2))
-# his phone buzzing in the snow, muffled
-for j in range(3): add(lp(buzz(0.42), 900), s("buzz1") + 0.55 * j, db(-22))
+# his phone buzzing in the snow: muffled by the snow, but close, and it will not stop
+for j in range(5): add(lp(buzz(0.5), 1100), s("buzz1") + 0.78 * j, db(-13 + 0.6 * j), 0.15)
 # inside: clock + fridge hum (room tone), knocks, the handle, June's steps on wood
 tick = lambda f0: bp(rng.standard_normal(int(0.03 * SR)), f0, f0 * 3) * env(int(0.03 * SR), 0.0005, 0.006)
 for j, tc in enumerate(np.arange(s("inside") + 0.2, s("reveal"), 1.0)): add(tick(2200 if j % 2 else 1600), tc, db(-26), 0.4)
@@ -159,7 +173,7 @@ def knock():
     body = (np.sin(2 * np.pi * 88 * t_) * 1.0 + np.sin(2 * np.pi * 176 * t_) * 0.45 + np.sin(2 * np.pi * 263 * t_) * 0.2) * np.exp(-t_ / 0.07)
     click = lp(rng.standard_normal(n), 2200) * np.exp(-t_ / 0.006) * 0.7
     return reverb(body + click, 0.9, 0.3)
-for kk in ("k1", "k2", "k3"): add(knock(), s(kk), db(-5), 0.05)
+for kk in ("k1", "k2", "k3"): add(knock(), s(kk), db(-6), 0.05)
 n = int((e("rattle") - s("rattle")) * SR); t_ = np.arange(n) / SR
 rat = bp(rng.standard_normal(n), 1800, 7000) * (np.abs(np.sin(2 * np.pi * 9 * t_)) ** 6) + 0.6 * np.sin(2 * np.pi * 410 * t_) * (np.abs(np.sin(2 * np.pi * 9 * t_)) ** 8)
 add(rat, s("rattle"), db(-15))
@@ -183,7 +197,8 @@ venv = np.zeros(N)
 for x in T["words"]:
     a, b = int(x["s"] * SR), int(x["e"] * SR); venv[a:b] = 1
 venv = np.convolve(venv, np.ones(int(0.3 * SR)) / int(0.3 * SR), "same")
-mus *= (1 - (1 - db(-6)) * np.clip(venv, 0, 1))[:, None]
+mus *= (1 - (1 - db(-7)) * np.clip(venv, 0, 1))[:, None]
+mix *= (1 - (1 - db(-7)) * np.clip(venv, 0, 1))[:, None]  # effects duck too: every line stays >= 10 dB clear
 mus[int(s("black") * SR):] = 0
 mix += mus
 mix[: int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))[:, None]
@@ -192,7 +207,8 @@ if pk > 0.95: mix *= 0.95 / pk
 out.parent.mkdir(parents=True, exist_ok=True)
 with wave.open(str(out), "wb") as f:
     f.setnchannels(2); f.setsampwidth(2); f.setframerate(SR); f.writeframes((np.clip(mix, -1, 1) * 32767).astype("<i2").tobytes())
-for name, a, b in [("hook", 0, s("mom1")), ("noon", s("mom1"), s("hush")), ("hush", s("hush"), s("lapse")), ("dusk", s("n4"), s("run")), ("run", s("run"), s("gone")),
-                   ("gone", s("gone"), s("night")), ("inside", s("inside"), s("k1")), ("knock", s("k1"), s("t4")), ("reveal", s("reveal"), s("vote")), ("vote", s("vote"), s("black"))]:
+for name, a, b in [("hook", 0, s("mom1")), ("talk", s("mom1"), s("coal1")), ("coal", s("coal1"), s("hush")), ("hush", s("hush"), s("mom2")),
+                   ("warn", s("mom2"), s("run")), ("run", s("run"), s("gone")), ("gone", s("gone"), s("inside")),
+                   ("inside", s("inside"), s("k1")), ("knock", s("k1"), s("walk")), ("reveal", s("reveal"), s("vote")), ("vote", s("vote"), s("black"))]:
     print(f"{name:>7}: {rms_db(mix[int(a * SR):int(b * SR)]):6.1f} dBFS RMS")
 print(f"bed: {END:.2f} s, peak {20 * np.log10(np.abs(mix).max() + 1e-9):.1f} dBFS -> {out}")

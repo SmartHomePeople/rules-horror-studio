@@ -70,11 +70,29 @@ const outline = (px: number, col = "#000") => {
   for (let a = 0; a < 16; a++) s.push(`${(Math.cos((a / 16) * Math.PI * 2) * px).toFixed(1)}px ${(Math.sin((a / 16) * Math.PI * 2) * px).toFixed(1)}px 0 ${col}`);
   return s.join(",");
 };
-const RED = /^(three|footprints|never|face|four|home|freezing|door|locked)$/i;
+const RED = /^(footprints|faces|friendly|run|lock|didn't|stopped|four|freezing|knocked)$/i;
+
+/** the count is seen from inside, through her front window: a dark frame and frost round the edge of the picture */
+const WindowFrame: React.FC<{ t: number }> = ({ t }) => {
+  const t0 = ls("count") - 0.35, t1 = ls("k1") - 0.35;
+  if (t < t0 || t > t1) return null;
+  const k = Math.min(1, (t - t0) / 0.25) * Math.min(1, (t1 - t) / 0.25);
+  const bar: React.CSSProperties = { position: "absolute", background: "#0b0d1c", opacity: 0.97 };
+  return (
+    <AbsoluteFill style={{ opacity: k }}>
+      <div style={{ ...bar, left: 0, right: 0, top: 0, height: 300 }} />
+      <div style={{ ...bar, left: 0, right: 0, bottom: 0, height: 360 }} />
+      <div style={{ ...bar, top: 0, bottom: 0, left: 0, width: 74 }} />
+      <div style={{ ...bar, top: 0, bottom: 0, right: 0, width: 74 }} />
+      <div style={{ position: "absolute", left: 74, right: 74, top: 300, bottom: 360, boxShadow: "inset 0 0 120px 60px rgba(173,199,235,0.5), inset 0 0 26px 10px rgba(255,255,255,0.55)" }} />
+      <div style={{ ...bar, left: 0, right: 0, top: 1060, height: 22, opacity: 0.9 }} />
+    </AbsoluteFill>
+  );
+};
 
 const Caption: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const w = WORDS.find((x, i) => t >= x.s - 0.03 && t < (WORDS[i + 1] && WORDS[i + 1].s - x.e < 0.35 ? WORDS[i + 1].s - 0.03 : x.e + 0.12));
-  if (!w || w.line === "n7") return null; // the vote card already shows the question: no captions on top of it
+  if (!w || w.line === "n10") return null; // the vote card already shows the question: no captions on top of it
   const age = f - Math.round((w.s - 0.03) * FPS), pop = interpolate(age, [0, 3], [0.82, 1], { extrapolateRight: "clamp" });
   const word = w.w.replace(/[",.?!]/g, "").replace(/\.\.\./g, "");
   const theo = /^t\d/.test(w.line ?? "");
@@ -154,10 +172,9 @@ export const SnowdayShort: React.FC = () => {
         </ThreeCanvas>
       </AbsoluteFill>
       {voteOn && <AbsoluteFill style={{ background: `rgba(8,10,30,${0.4 * interpolate(t, [ls("vote"), ls("vote") + 0.4], [0, 1], { extrapolateRight: "clamp" })})` }} />}
-      {showOver && <Banner t={t} id="mom1" from="Mom" text="Stuck at work till late. Stay away from the snowmen." />}
-      {showOver && <Banner t={t} id="mom2" from="Mom" text="And NEVER give one a face." />}
-      {showOver && <Banner t={t} id="mom3" from="Mom" text="Be inside before the streetlights come on." />}
-      {showOver && <Banner t={t} id="mom4" from="Mom" text="If anyone knocks after dark," typing={[ls("mom4") + 0.5, ls("mom4") + 2.2]} />}
+      {showOver && <WindowFrame t={t} />}
+      {showOver && <Banner t={t} id="mom1" from="Mum" big text="NEVER GIVE A SNOWMAN A FACE." />}
+      {showOver && <Banner t={t} id="mom2" from="Mum" big text="RUN HOME. LOCK THE DOORS. NOW." />}
       {showOver && <Banner t={t} id="theotext" from="Theo" big text="JUNE. DON'T OPEN THE DOOR. THE REAL THEO IS STILL OUTSIDE." />}
       {showOver && <VoteCard t={t} />}
       {showOver && !voteOn && <Caption t={t} f={f} />}

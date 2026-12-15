@@ -1,26 +1,32 @@
 {
- "about": "SNOW DAY Ep1 v2. Ordered events. A line is spoken (voice + text); a cue is a moment (text banner, sfx, cut). Each event is placed 'at' seconds, or 'ref': [event, 's'|'e', offset]. Spoken lines get their real length from the voice takes; everything after them moves with them.",
+ "voices": {
+  "narrator": {
+   "ref": "voices/refs/bm_george.wav",
+   "exaggeration": 0.45,
+   "cfg": 0.35,
+   "pitch": 0,
+   "gain": 1.0
+  },
+  "june": {
+   "ref": "voices/refs/af_sky_kid.wav",
+   "exaggeration": 0.7,
+   "cfg": 0.25,
+   "pitch": 3,
+   "gain": 1.15
+  },
+  "theo": {
+   "ref": "voices/refs/am_puck_kid.wav",
+   "exaggeration": 0.7,
+   "cfg": 0.25,
+   "pitch": 2,
+   "gain": 1.2
+  }
+ },
  "end": [
   "black",
   "s",
   0.7
  ],
- "voices": {
-  "narrator": {
-   "ref": "voices/refs/bm_lewis.wav",
-   "exaggeration": 0.5,
-   "cfg": 0.3,
-   "pitch": -2,
-   "gain": 1.0
-  },
-  "theo": {
-   "ref": "voices/refs/af_sky.wav",
-   "exaggeration": 0.6,
-   "cfg": 0.45,
-   "pitch": 5,
-   "gain": 0.95
-  }
- },
  "events": [
   {
    "id": "n1",
@@ -33,56 +39,58 @@
    "ref": [
     "n1",
     "e",
-    0.22
+    0.2
    ],
    "voice": "narrator",
-   "text": "This morning, three stood outside June's house. No footprints."
+   "text": "No footprints. They're just there."
   },
   {
    "id": "mom1",
    "ref": [
     "n2",
     "e",
-    0.3
+    0.15
    ],
-   "dur": 3.2
+   "dur": 2.2
   },
   {
-   "id": "n3",
+   "id": "j1",
    "ref": [
     "mom1",
-    "s",
-    1.8
+    "e",
+    0.1
    ],
-   "voice": "narrator",
-   "text": "Theo never believed in the rules."
+   "voice": "june",
+   "text": "Theo, Mum just texted. Don't give the snowmen faces.",
+   "exaggeration": 0.6
   },
   {
    "id": "t1",
    "ref": [
-    "n3",
-    "e",
-    0.3
-   ],
-   "voice": "theo",
-   "text": "Relax, June. It's just snow.",
-   "exaggeration": 0.55
-  },
-  {
-   "id": "mom2",
-   "ref": [
-    "t1",
+    "j1",
     "e",
     0.15
    ],
-   "dur": 2.8
+   "voice": "theo",
+   "text": "Yeah, yeah. It's snow, June.",
+   "exaggeration": 0.75
+  },
+  {
+   "id": "n3",
+   "ref": [
+    "t1",
+    "e",
+    0.2
+   ],
+   "voice": "narrator",
+   "text": "He never believed it."
   },
   {
    "id": "coal1",
    "ref": [
-    "mom2",
-    "s",
-    1.5
+    "n3",
+    "e",
+    0.35
    ]
   },
   {
@@ -98,11 +106,11 @@
    "ref": [
     "coal2",
     "s",
-    0.5
+    0.6
    ],
    "voice": "theo",
-   "text": "See? Now he's friendly.",
-   "exaggeration": 0.65
+   "text": "See, June? It's friendly.",
+   "exaggeration": 0.8
   },
   {
    "id": "hush",
@@ -113,28 +121,111 @@
    ]
   },
   {
-   "id": "lapse",
+   "id": "mom2",
    "ref": [
     "hush",
     "s",
-    1.2
+    1.0
    ],
-   "dur": 1.6
+   "dur": 2.0
+  },
+  {
+   "id": "j2",
+   "ref": [
+    "mom2",
+    "s",
+    0.95
+   ],
+   "voice": "june",
+   "text": "Theo, we need to run home and lock the doors!",
+   "exaggeration": 0.85
+  },
+  {
+   "id": "run",
+   "ref": [
+    "j2",
+    "e",
+    0.1
+   ]
   },
   {
    "id": "n4",
    "ref": [
-    "lapse",
+    "run",
     "s",
-    1.4
+    0.45
    ],
    "voice": "narrator",
-   "text": "At sunset, June counted them again."
+   "text": "They ran."
+  },
+  {
+   "id": "n5",
+   "ref": [
+    "n4",
+    "e",
+    1.0
+   ],
+   "voice": "narrator",
+   "text": "June made it to her door."
+  },
+  {
+   "id": "gone",
+   "ref": [
+    "n5",
+    "e",
+    0.15
+   ]
+  },
+  {
+   "id": "n6",
+   "ref": [
+    "gone",
+    "s",
+    0.8
+   ],
+   "voice": "narrator",
+   "text": "Theo didn't."
+  },
+  {
+   "id": "buzz1",
+   "ref": [
+    "n6",
+    "e",
+    0.55
+   ]
+  },
+  {
+   "id": "n7",
+   "ref": [
+    "buzz1",
+    "s",
+    1.3
+   ],
+   "voice": "narrator",
+   "text": "His footprints stopped in the road."
+  },
+  {
+   "id": "inside",
+   "ref": [
+    "n7",
+    "e",
+    0.25
+   ]
+  },
+  {
+   "id": "n8",
+   "ref": [
+    "inside",
+    "s",
+    0.55
+   ],
+   "voice": "narrator",
+   "text": "She counted them again."
   },
   {
    "id": "count",
    "ref": [
-    "n4",
+    "n8",
     "e",
     0.3
    ],
@@ -147,102 +238,25 @@
    "ref": [
     "count",
     "e",
-    0.6
+    0.45
    ]
   },
   {
-   "id": "t3",
+   "id": "n9",
    "ref": [
     "four",
     "s",
-    1.3
-   ],
-   "voice": "theo",
-   "text": "June... who built that one?",
-   "exaggeration": 0.4
-  },
-  {
-   "id": "turn",
-   "ref": [
-    "t3",
-    "e",
-    0.35
-   ]
-  },
-  {
-   "id": "mom3",
-   "ref": [
-    "turn",
-    "s",
     0.7
    ],
-   "dur": 2.6
-  },
-  {
-   "id": "run",
-   "ref": [
-    "mom3",
-    "s",
-    1.7
-   ]
-  },
-  {
-   "id": "n6",
-   "ref": [
-    "run",
-    "s",
-    0.35
-   ],
    "voice": "narrator",
-   "text": "Theo ran for home."
-  },
-  {
-   "id": "gone",
-   "ref": [
-    "run",
-    "s",
-    3.4
-   ]
-  },
-  {
-   "id": "buzz1",
-   "ref": [
-    "gone",
-    "s",
-    1.6
-   ]
-  },
-  {
-   "id": "night",
-   "ref": [
-    "gone",
-    "s",
-    3.2
-   ]
-  },
-  {
-   "id": "inside",
-   "ref": [
-    "night",
-    "s",
-    1.5
-   ]
-  },
-  {
-   "id": "mom4",
-   "ref": [
-    "inside",
-    "s",
-    0.5
-   ],
-   "dur": 2.8
+   "text": "Four."
   },
   {
    "id": "k1",
    "ref": [
-    "mom4",
-    "s",
-    2.6
+    "n9",
+    "e",
+    1.1
    ]
   },
   {
@@ -262,7 +276,7 @@
    ]
   },
   {
-   "id": "t4",
+   "id": "t3",
    "ref": [
     "k3",
     "s",
@@ -270,13 +284,13 @@
    ],
    "voice": "theo",
    "text": "June, it's me, Theo. I'm freezing. Please let me in.",
-   "exaggeration": 0.7,
+   "exaggeration": 0.65,
    "door": true
   },
   {
    "id": "rattle",
    "ref": [
-    "t4",
+    "t3",
     "e",
     0.1
    ],
@@ -285,28 +299,48 @@
   {
    "id": "walk",
    "ref": [
-    "t4",
+    "t3",
     "e",
     0.0
    ],
    "dur": 1.9
   },
   {
+   "id": "n9b",
+   "ref": [
+    "walk",
+    "s",
+    0.3
+   ],
+   "voice": "narrator",
+   "text": "She knew that voice."
+  },
+  {
    "id": "theotext",
    "ref": [
     "walk",
     "s",
-    2.0
+    1.9
    ],
-   "dur": 5.6
+   "dur": 4.0
   },
   {
    "id": "reveal",
    "ref": [
     "theotext",
     "s",
-    3.0
+    2.5
    ]
+  },
+  {
+   "id": "n9c",
+   "ref": [
+    "reveal",
+    "s",
+    0.4
+   ],
+   "voice": "narrator",
+   "text": "So who knocked?"
   },
   {
    "id": "vote",
@@ -317,19 +351,19 @@
    ]
   },
   {
-   "id": "n7",
+   "id": "n10",
    "ref": [
     "vote",
     "s",
-    0.3
+    0.25
    ],
    "voice": "narrator",
-   "text": "Open the door, or keep it locked? Comment A or B."
+   "text": "Open it, or keep it locked? Comment A or B."
   },
   {
    "id": "headturn",
    "ref": [
-    "n7",
+    "n10",
     "e",
     0.1
    ],
@@ -338,7 +372,7 @@
   {
    "id": "black",
    "ref": [
-    "n7",
+    "n10",
     "e",
     1.2
    ]

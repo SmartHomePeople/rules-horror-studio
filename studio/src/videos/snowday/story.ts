@@ -44,12 +44,16 @@ export const SNOWMEN: { p: V3; yaw: number; h: number }[] = [
 export const yawTo = (a: V3, b: V3) => Math.atan2(b[0] - a[0], b[2] - a[2]);
 /** S1's head at dusk: turned to look at Theo's house */
 export const S1_LOOK_THEO = yawTo(SNOWMEN[0].p, [-8, 0, -16]);
-/** Theo's positions */
-export const THEO_COAL: V3 = [-4.6, 0, 7.6];        // in front of S1's face (clear of the stick arms), pushing the coal in
-export const THEO_DUSK: V3 = [-3.4, 0, 4.4];        // the yard edge at sunset
-export const ARRIVE: V3[] = [[-0.6, 0, 11.6], [-2.6, 0, 9.7], THEO_COAL];  // noon: jogs in from the road
-export const RUN: V3[] = [THEO_DUSK, [-1.4, 0, 1.5], [0.4, 0, -4.5], [1.6, 0, -10.2]]; // dusk: runs for home, stops dead
-export const PHONE_AT: V3 = [1.42, 0.012, -10.62];
+/** where the two of them are at noon: June at the kerb on her side, Theo across the road in the yard */
+export const JUNE_YARD: V3 = [2.6, 0, 7.4];
+export const THEO_TALK: V3 = [-3.0, 0, 8.5];        // where he is standing when she warns him
+export const THEO_COAL: V3 = [-4.6, 0, 7.6];        // in front of S1's face (clear of the stick arms)
+export const TO_SNOWMAN: V3[] = [THEO_TALK, THEO_COAL];                                 // he walks over anyway
+export const RUN: V3[] = [[-3.6, 0, 6.8], [-1.4, 0, 2.0], [0.4, 0, -4.5], [1.6, 0, -10.2]];  // Theo runs on down the road
+export const JUNE_HOME: V3[] = [JUNE_YARD, [4.4, 0, 4.4], [6.3, 0, 1.4], JUNE_PORCH];   // June cuts straight to her door
+export const PHONE_AT: V3 = [1.42, 0.012, -10.62];  // his phone, face up in the last footprint
+/** where June holds her phone, and where she stands to read it */
+export const PHONE_HELD: V3 = [JUNE_YARD[0] - 0.12, 1.02, JUNE_YARD[2] - 0.34];
 /** the hallway inside June's house is built off-street (a closed room); local +z points into the room, the door is at z = 0 */
 export const HALL: V3 = [150, 0, 150];
 export const hall = (x: number, y: number, z: number): V3 => [HALL[0] + x, HALL[1] + y, HALL[2] + z];
@@ -69,71 +73,82 @@ const H = hall;
 const S = (id: string, t0: number, light: ShotDef["light"], stage: string, snow: ShotDef["snow"], dof: number, ...keys: [number, Cam][]): ShotDef =>
   ({ id, t0, light, keys, snow, stage, dof });
 
-// the count pan (from June's porch): S1 -> S2 -> S3 -> on to the fourth at the end of the driveway
-const PAN_EYE: V3 = [7.55, 1.6, -0.35];
+// the count pan (from June's front window): S1 -> S2 -> S3 -> on to the fourth at the end of the driveway
+const WIN_EYE: V3 = [7.9, 1.55, 0.45];  // June's front window, where she counts them
 const sm = (i: number, y = 1.05): V3 => [SNOWMEN[i].p[0], y, SNOWMEN[i].p[2]];
 
 export const SHOTS: ShotDef[] = [
-  // 1 HOOK: low dolly toward the three faceless snowmen across the untouched yard
+  // 1 HOOK: the three faceless snowmen across the untouched yard
   S("hook", 0, "noon", "yard", "down", 5,
     [0, c([-6.4, 3.3, 14.5], [-5.1, 0.5, 0.0], 48)], [ls("n2") + 0.3, c([-6.3, 2.7, 12.0], [-5.1, 0.55, -0.5], 46)]),
-  // 2 NO FOOTPRINTS: an inch above the smooth snow up to a snowman's base, tilting up its body
+  // 2 NO FOOTPRINTS: an inch above the smooth snow, tilting up a snowman's body
   S("skim", wordAt("n2", "no") - 0.25, "noon", "yard", "down", 10,
-    [wordAt("n2", "no") - 0.25, c([-2.4, 0.16, 3.1], [-5.0, 0.12, 0.8], 40)], [ls("mom1") - 0.25, c([-3.6, 0.32, 1.7], [-5.0, 1.15, 0.6], 44)]),
-  // 3 MOM'S TEXT: June on her porch, phone buzzing; she glances across at the snowmen
-  S("june", ls("mom1") - 0.25, "noon", "june", "down", 14,
-    [ls("mom1") - 0.25, c([3.8, 1.3, -3.4], [6.95, 1.15, -1.0], 40)], [ls("n3") - 0.4, c([4.3, 1.3, -3.0], [6.95, 1.15, -1.0], 37)]),
-  // 4 THEO ARRIVES: jogging in from the road, footprints behind him
-  S("arrive", ls("n3") - 0.4, "noon", "arrive", "down", 9,
-    [ls("n3") - 0.4, c([0.6, 1.2, 6.2], [-2.4, 1.0, 9.7], 40)], [ls("t1") - 0.2, c([0.2, 1.2, 6.4], [-4.2, 1.0, 8.3], 40)]),
-  // 5 "IT'S JUST SNOW": Theo beside the faceless S1, talking across the street to June
-  S("twoshot", ls("t1") - 0.2, "noon", "coal", "down", 10,
-    [ls("t1") - 0.2, c([-2.4, 1.25, 10.2], [-4.9, 1.1, 7.5], 40)], [ls("coal1") - 0.7, c([-2.7, 1.25, 9.9], [-4.9, 1.15, 7.5], 36)]),
-  // 6 THE COAL: side-on close, both hands push the coal in
-  S("coal", ls("coal1") - 0.7, "noon", "coal", "down", 14,
-    [ls("coal1") - 0.7, c([-5.0, 1.3, 4.4], [-5.0, 1.3, 7.55], 40)], [ls("hush"), c([-5.0, 1.33, 4.9], [-5.0, 1.35, 7.55], 36)]),
-  // 7 THE FACE: head-on, slow push on the new coal eyes
+    [wordAt("n2", "no") - 0.25, c([-2.4, 0.16, 3.1], [-5.0, 0.12, 0.8], 40)], [ls("mom1") - 0.45, c([-3.6, 0.32, 1.7], [-5.0, 1.15, 0.6], 44)]),
+  // 3 MUM'S RULE: close on June, the phone lit in her hands, her head down, reading it
+  S("phone1", ls("mom1") - 0.45, "noon", "talk", "down", 12,
+    [ls("mom1") - 0.45, c([4.15, 1.3, 9.5], [2.55, 1.05, 7.4], 38)], [ls("j1") - 0.25, c([3.85, 1.27, 9.1], [2.55, 1.02, 7.4], 34)]),
+  // 4 SHE WARNS HIM: past June across the road to Theo at the snowmen
+  S("warn", ls("j1") - 0.25, "noon", "talk", "down", 8,
+    [ls("j1") - 0.25, c([4.3, 1.5, 8.4], [-3.0, 1.1, 8.5], 42)], [ls("t1") - 0.15, c([3.7, 1.47, 8.45], [-3.0, 1.1, 8.5], 40)]),
+  // 5 "YEAH, YEAH": Theo close, already not listening
+  S("reply", ls("t1") - 0.15, "noon", "talk", "down", 11,
+    [ls("t1") - 0.15, c([-0.7, 1.22, 9.5], [-3.0, 1.1, 8.5], 36)], [ls("n3") - 0.1, c([-1.1, 1.22, 9.35], [-3.1, 1.1, 8.5], 34)]),
+  // 6 HE PICKS UP THE COAL: he walks to the snowman anyway and crouches to the snow
+  S("pickup", ls("n3") - 0.1, "noon", "talk", "down", 10,
+    [ls("n3") - 0.1, c([-2.1, 1.35, 10.6], [-4.2, 0.95, 8.0], 40)], [ls("coal1") - 0.6, c([-2.5, 0.95, 10.0], [-4.55, 0.55, 7.7], 38)]),
+  // 7 THE COAL: side-on close, the two eyes pushed in one at a time
+  S("coal", ls("coal1") - 0.6, "noon", "coal", "down", 14,
+    [ls("coal1") - 0.6, c([-5.0, 1.3, 4.4], [-5.0, 1.3, 7.55], 40)], [ls("hush"), c([-5.0, 1.33, 4.9], [-5.0, 1.35, 7.55], 36)]),
+  // 8 THE FACE: head-on, slow push on the new coal eyes
   S("face", ls("hush"), "noon", "face", "light", 14,
-    [ls("hush"), c([-3.2, 1.4, 7.55], [-5.4, 1.37, 7.5], 34)], [ls("lapse"), c([-3.75, 1.4, 7.52], [-5.4, 1.38, 7.5], 30)]),
-  // 8 TIME-LAPSE: noon sweeps to sunset over the yard
-  S("lapse", ls("lapse"), ["noon", "dusk"], "yard_after", "none", 5,
-    [ls("lapse"), c([3.2, 2.4, 13.5], [-5.2, 1.0, 1.0], 44)], [ls("n4") - 0.1, c([3.0, 2.5, 13.0], [-5.2, 1.0, 0.6], 44)]),
-  // 9-10 THE COUNT and THE FOURTH: from June's porch, the pan lands on each snowman, then keeps going
-  S("count", ls("n4") - 0.1, "dusk", "dusk", "none", 6,
-    [ls("n4") - 0.1, c(PAN_EYE, [-5.2, 1.3, 9.6], 40)], [wordAt("count", "one"), c(PAN_EYE, sm(0), 40)], [wordAt("count", "two"), c(PAN_EYE, sm(1), 40)],
-    [wordAt("count", "three"), c(PAN_EYE, sm(2), 40)], [ls("four"), c(PAN_EYE, [4.6, 0.95, -3.2], 38)], [ls("t3") - 0.4, c([7.35, 1.5, -0.55], [4.6, 0.95, -3.2], 32)]),
-  // 11 THEO NOTICES: no longer grinning
-  S("notice", ls("t3") - 0.4, "dusk", "dusk", "none", 12,
-    [ls("t3") - 0.4, c([-0.4, 1.25, 1.9], [-3.4, 1.15, 4.4], 36)], [ls("turn"), c([-0.75, 1.25, 2.3], [-3.4, 1.15, 4.4], 32)]),
-  // 12 IT'S LOOKING AT HIS HOUSE: from behind S1's head, across to Theo's house; the head keeps turning
-  S("turned", ls("turn"), "dusk", "dusk", "none", 4,
-    [ls("turn"), c([-4.9, 1.75, 9.3], [-8.6, 1.2, -16], 34)], [ls("run"), c([-5.0, 1.72, 8.95], [-8.6, 1.3, -16], 31)]),
-  // 13 STREETLIGHTS: low on the road ahead of him; Theo sprints toward us, the lamps come on behind him
-  S("street", ls("run"), ["dusk", "night"], "run", "none", 6,
-    [ls("run"), c([2.3, 1.35, -18.5], [0.3, 1.3, 0.0], 44)], [ls("gone"), c([2.2, 1.4, -17.6], [0.8, 1.6, -4.0], 46)]),
-  // 14 THE FOOTPRINTS STOP: at snow level along the trail to where it ends; his phone in the last print
-  S("prints", ls("gone"), "night", "gone", "none", 12,
-    [ls("gone"), c([2.9, 0.75, -14.6], [0.9, 0.1, -6.5], 40)], [ls("buzz1") - 0.3, c([2.2, 0.7, -12.9], [1.3, 0.05, -9.4], 42)],
-    [ls("night"), c([1.85, 0.95, -11.75], [1.42, 0.0, -10.62], 40)]),
-  // 15 NIGHT: the street from high up; windows light house by house, Theo's stays dark
-  S("night", ls("night"), "night", "night", "down", 0,
-    [ls("night"), c([0.4, 7.4, 33], [0.6, 1.6, -8], 54)], [ls("inside"), c([0.4, 7.0, 31], [0.6, 1.6, -8], 54)]),
-  // 16 INSIDE: the hallway, June on the stairs, the red door with the frosted window
+    [ls("hush"), c([-3.2, 1.4, 7.55], [-5.4, 1.37, 7.5], 34)], [ls("mom2") - 0.35, c([-3.75, 1.4, 7.52], [-5.4, 1.38, 7.5], 30)]),
+  // 9 RUN HOME NOW: her phone again, closer and harder
+  S("phone2", ls("mom2") - 0.35, "noon", "coal", "down", 12,
+    [ls("mom2") - 0.35, c([3.95, 1.28, 9.3], [2.55, 1.02, 7.4], 34)], [ls("j2") - 0.2, c([3.6, 1.26, 8.95], [2.55, 1.0, 7.4], 31)]),
+  // 10 SHE SHOUTS ACROSS THE ROAD
+  S("tellhim", ls("j2") - 0.2, "noon", "coal", "down", 9,
+    [ls("j2") - 0.2, c([2.2, 1.55, 11.2], [-2.0, 1.1, 8.1], 44)], [ls("run"), c([1.7, 1.52, 10.7], [-2.5, 1.1, 8.1], 44)]),
+  // 11 THEY RUN: both of them, down the street, the light going
+  S("runwide", ls("run"), ["noon", "dusk"], "run", "none", 6,
+    [ls("run"), c([5.6, 2.3, 11.2], [0.3, 1.0, 4.0], 46)], [ls("n5") - 0.6, c([6.0, 2.05, 7.2], [1.3, 1.0, -1.0], 46)]),
+  // 12 BOOTS: low and fast, the snow breaking under them
+  S("runclose", ls("n5") - 0.6, "dusk", "run", "none", 9,
+    [ls("n5") - 0.6, c([3.3, 0.4, 2.6], [5.4, 0.3, 0.6], 42)], [ls("n5") + 0.75, c([4.2, 0.45, 1.6], [6.5, 0.35, -0.6], 42)]),
+  // 13 HER DOOR: June reaches the porch and turns round
+  S("doorstep", ls("n5") + 0.75, "dusk", "run", "none", 10,
+    [ls("n5") + 0.75, c([4.3, 1.45, -1.9], [6.95, 1.2, -1.0], 40)], [ls("gone"), c([4.6, 1.42, -1.6], [6.95, 1.2, -1.0], 37)]),
+  // 14 THE EMPTY STREET: what she sees behind her is nothing at all
+  S("empty", ls("gone"), ["dusk", "night"], "gone", "none", 6,
+    [ls("gone"), c([6.2, 1.5, -1.2], [0.9, 1.1, -9.0], 42)], [ls("buzz1") - 0.9, c([5.6, 1.5, -1.6], [1.1, 0.8, -10.0], 42)]),
+  // 15 THE PRINTS STOP: down at snow level to where the trail ends, his phone buzzing in the last print
+  S("prints", ls("buzz1") - 0.9, "night", "gone", "none", 12,
+    [ls("buzz1") - 0.9, c([2.9, 0.75, -14.6], [0.9, 0.1, -6.5], 40)], [ls("buzz1") + 0.5, c([2.2, 0.7, -12.9], [1.3, 0.05, -9.4], 42)],
+    [ls("inside"), c([1.85, 0.95, -11.75], [1.42, 0.0, -10.62], 40)]),
+  // 16 LOCKED IN: the hallway, the red door, the bolt thrown
   S("hall", ls("inside"), "hall", "hall", "none", 4,
-    [ls("inside"), c(H(-1.45, 1.6, 6.25), H(-0.95, 0.95, 1.6), 50)], [ls("k1") - 0.15, c(H(-1.35, 1.55, 5.95), H(-0.9, 0.97, 1.6), 46)]),
-  // 16b THE KNOCK: closer on the door and the frosted glass
-  S("door", ls("k1") - 0.15, "hall", "hall", "none", 10,
-    [ls("k1") - 0.15, c(H(0.2, 1.35, 3.6), H(0.55, 1.2, 0), 44)], [ls("walk"), c(H(0.35, 1.3, 2.9), H(0.66, 1.2, 0), 40)]),
-  // 17 THEO'S TEXT: June walks to the door and reaches for the lock
+    [ls("inside"), c(H(-1.45, 1.6, 6.25), H(-0.95, 0.95, 1.6), 50)], [ls("count") - 0.35, c(H(-1.3, 1.55, 5.8), H(-0.9, 0.97, 1.6), 46)]),
+  // 17 THROUGH THE WINDOW: the pan lands on each snowman as she counts
+  S("count", ls("count") - 0.35, "night", "yard_night", "none", 6,
+    [ls("count") - 0.35, c(WIN_EYE, [-5.2, 1.3, 9.6], 40)], [wordAt("count", "one"), c(WIN_EYE, sm(0), 40)],
+    [wordAt("count", "two"), c(WIN_EYE, sm(1), 40)], [wordAt("count", "three"), c(WIN_EYE, sm(2), 40)],
+    [ls("four") - 0.3, c(WIN_EYE, sm(2), 40)]),
+  // 18 THE FOURTH: the pan keeps going and finds one more at the end of her own drive
+  S("fourth", ls("four") - 0.3, "night", "yard_night", "none", 6,
+    [ls("four") - 0.3, c(WIN_EYE, [1.2, 1.1, 1.0], 40)], [ls("four") + 0.5, c(WIN_EYE, [4.6, 0.95, -3.2], 38)],
+    [ls("k1") - 0.35, c([7.1, 1.45, -0.9], [4.6, 0.95, -3.2], 31)]),
+  // 19 THE KNOCK: close on the door and the shadow in the frosted glass
+  S("knock", ls("k1") - 0.35, "hall", "hall", "none", 10,
+    [ls("k1") - 0.35, c(H(0.2, 1.35, 3.6), H(0.55, 1.2, 0), 44)], [ls("walk"), c(H(0.35, 1.3, 2.9), H(0.66, 1.2, 0), 40)]),
+  // 20 SHE GOES TO IT: June crosses the hall toward the lock
   S("walk", ls("walk"), "hall", "hall", "none", 10,
-    [ls("walk"), c(H(1.45, 1.3, 3.9), H(-0.5, 1.0, 1.4), 44)], [ls("walk") + 2.0, c(H(1.35, 1.3, 3.5), H(-0.3, 1.0, 1.1), 42)]),
-  // 17b AT THE LOCK: June in profile at the door, the shadow still in the frosted glass beside her; the text lands
-  S("lock", ls("walk") + 2.0, "hall", "hall", "none", 8,
-    [ls("walk") + 2.0, c(H(-0.6, 1.35, 2.9), H(0.45, 1.1, 0.4), 42)], [ls("reveal"), c(H(-0.45, 1.32, 2.5), H(0.45, 1.12, 0.4), 38)]),
-  // 18-19 THE PORCH, then the vote over it: the figure at the door, the snowman behind it, untouched snow on the steps
+    [ls("walk"), c(H(1.45, 1.3, 3.9), H(-0.5, 1.0, 1.4), 44)], [ls("walk") + 1.9, c(H(1.35, 1.3, 3.5), H(-0.3, 1.0, 1.1), 42)]),
+  // 21 AT THE LOCK: her hand going up, the shadow still there, and the text lands
+  S("lock", ls("walk") + 1.9, "hall", "hall", "none", 8,
+    [ls("walk") + 1.9, c(H(-0.6, 1.35, 2.9), H(0.45, 1.1, 0.4), 42)], [ls("reveal"), c(H(-0.45, 1.32, 2.5), H(0.45, 1.12, 0.4), 38)]),
+  // 22 THE PORCH, then the vote over it: the figure at the door and the coal-eyed snowman beside it
   S("porch", ls("reveal"), "night", "porch", "down", 10,
     [ls("reveal"), c([1.6, 1.25, -2.9], [7.4, 1.0, 0.2], 40)], [ls("vote"), c([2.3, 1.3, -2.6], [7.3, 1.6, 0.45], 42)],
-    [END_T, c([2.6, 1.35, -2.35], [7.3, 1.8, 0.48], 42)]),  // figure + snowman sit below the vote card, the head turn stays in view
+    [END_T, c([2.6, 1.35, -2.35], [7.3, 1.8, 0.48], 42)]),
 ];
 export const SHOT_START = SHOTS.map((s, i) => (i === 0 ? 0 : Math.round(s.t0 * FPS)));
 export const shotAt = (f: number) => {
@@ -164,7 +179,7 @@ export const lightAt = (f: number): [LightName, LightName, number] => {
   const i = shotAt(f), s = SHOTS[i];
   if (typeof s.light === "string") return [s.light, s.light, 0];
   const [a, b] = shotSpan(i);
-  const k = s.id === "street" ? ((f - a) / (b - a) - 0.05) / 0.8 : ((f - a) / (b - a) - 0.1) / 0.75;
+  const k = s.id === "runwide" || s.id === "empty" ? ((f - a) / (b - a) - 0.05) / 0.8 : ((f - a) / (b - a) - 0.1) / 0.75;
   return [s.light[0], s.light[1], smooth(k)];
 };
 
@@ -209,8 +224,10 @@ export const walkAt = (w: Walk, t: number) => {
   }
   return { p: w.pts[w.pts.length - 1], dir: [0, -1] as [number, number], dist: total, moving: false, done: true };
 };
-/** Theo's walks: jog in at noon (arrives just before he speaks), sprint home at dusk (stops dead at 'gone') */
-export const THEO_ARRIVE: Walk = (() => { const w = { pts: ARRIVE, t0: 0, speed: 2.3 }; w.t0 = ls("t1") - 0.35 - pathLen(w) / w.speed; return w; })();
-export const THEO_RUN: Walk = (() => { const w = { pts: RUN, t0: 0, speed: 3.6 }; w.t0 = ls("gone") - pathLen(w) / w.speed; return w; })();
+/** Theo walks over to the snowman, then runs on down the road and stops dead at 'gone' */
+export const THEO_TO_SNOWMAN: Walk = { pts: TO_SNOWMAN, t0: ls("n3") - 0.15, speed: 1.5 };
+export const THEO_RUN: Walk = (() => { const w = { pts: RUN, t0: 0, speed: 4.0 }; w.t0 = ls("gone") - pathLen(w) / w.speed; return w; })();
+/** June runs straight for her own door and gets there */
+export const JUNE_RUN: Walk = (() => { const w = { pts: JUNE_HOME, t0: ls("run") + 0.1, speed: 0 }; w.speed = pathLen(w) / Math.max(0.5, ls("n5") + 0.45 - w.t0); return w; })();
 /** June crosses the hall from the stairs to the door */
 export const JUNE_WALK: Walk = { pts: [hall(-0.75, 0, 3.15), hall(-0.2, 0, 1.6), hall(0.05, 0, 0.75)], t0: ls("walk") + 0.15, speed: 1.35 };
