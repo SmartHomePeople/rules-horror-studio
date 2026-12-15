@@ -2,78 +2,127 @@
  {
   "id": "n1",
   "s": 0.2,
-  "e": 2.44,
+  "e": 2.5,
   "voice": "narrator",
   "text": "Nobody in Pinewhistle builds the snowmen."
  },
  {
   "id": "n2",
-  "s": 2.66,
-  "e": 6.8,
+  "s": 2.7,
+  "e": 4.58,
   "voice": "narrator",
-  "text": "This morning, three stood outside June's house. No footprints."
+  "text": "No footprints. They're just there."
  },
  {
-  "id": "n3",
-  "s": 8.9,
-  "e": 11.08,
-  "voice": "narrator",
-  "text": "Theo never believed in the rules."
+  "id": "j1",
+  "s": 7.03,
+  "e": 9.82,
+  "voice": "june",
+  "text": "Theo, Mum just texted. Don't give the snowmen faces."
  },
  {
   "id": "t1",
-  "s": 11.38,
-  "e": 13.3,
+  "s": 9.97,
+  "e": 11.93,
   "voice": "theo",
-  "text": "Relax, June. It's just snow."
+  "text": "Yeah, yeah. It's snow, June."
+ },
+ {
+  "id": "n3",
+  "s": 12.13,
+  "e": 13.33,
+  "voice": "narrator",
+  "text": "He never believed it."
  },
  {
   "id": "t2",
-  "s": 16.0,
-  "e": 17.4,
+  "s": 14.83,
+  "e": 16.45,
   "voice": "theo",
-  "text": "See? Now he's friendly."
+  "text": "See, June? It's friendly."
+ },
+ {
+  "id": "j2",
+  "s": 18.55,
+  "e": 21.03,
+  "voice": "june",
+  "text": "Theo, we need to run home and lock the doors!"
  },
  {
   "id": "n4",
-  "s": 20.15,
-  "e": 22.84,
+  "s": 21.58,
+  "e": 22.4,
   "voice": "narrator",
-  "text": "At sunset, June counted them again."
+  "text": "They ran."
+ },
+ {
+  "id": "n5",
+  "s": 23.4,
+  "e": 25.17,
+  "voice": "narrator",
+  "text": "June made it to her door."
+ },
+ {
+  "id": "n6",
+  "s": 26.12,
+  "e": 26.98,
+  "voice": "narrator",
+  "text": "Theo didn't."
+ },
+ {
+  "id": "n7",
+  "s": 28.83,
+  "e": 31.12,
+  "voice": "narrator",
+  "text": "His footprints stopped in the road."
+ },
+ {
+  "id": "n8",
+  "s": 31.92,
+  "e": 33.26,
+  "voice": "narrator",
+  "text": "She counted them again."
  },
  {
   "id": "count",
-  "s": 23.14,
-  "e": 25.28,
+  "s": 33.56,
+  "e": 35.4,
   "voice": "narrator",
   "text": "One... two... three."
  },
  {
-  "id": "t3",
-  "s": 27.18,
-  "e": 28.67,
-  "voice": "theo",
-  "text": "June... who built that one?"
- },
- {
-  "id": "n6",
-  "s": 31.77,
-  "e": 33.1,
+  "id": "n9",
+  "s": 36.55,
+  "e": 37.16,
   "voice": "narrator",
-  "text": "Theo ran for home."
+  "text": "Four."
  },
  {
-  "id": "t4",
-  "s": 44.52,
-  "e": 47.91,
+  "id": "t3",
+  "s": 40.16,
+  "e": 43.65,
   "voice": "theo",
   "text": "June, it's me, Theo. I'm freezing. Please let me in."
  },
  {
-  "id": "n7",
-  "s": 55.41,
-  "e": 59.39,
+  "id": "n9b",
+  "s": 43.95,
+  "e": 45.44,
   "voice": "narrator",
-  "text": "Open the door, or keep it locked? Comment A or B."
+  "text": "She knew that voice."
+ },
+ {
+  "id": "n9c",
+  "s": 48.45,
+  "e": 49.38,
+  "voice": "narrator",
+  "text": "So who knocked?"
+ },
+ {
+  "id": "n10",
+  "s": 50.5,
+  "e": 53.64,
+  "voice": "narrator",
+  "text": "Open it, or keep it locked? Comment A or B."
  }
 ]
