@@ -59,6 +59,13 @@ air(s("j1") - 0.6, 3.6, -45)                         # under the two of them tal
 air(s("run") - 0.2, s("gone") - s("run") + 0.2, -38, 520, ramp_to=-30)   # it gets up as they run
 air(s("buzz1") - 0.4, 3.0, -48, 300)                 # after he is gone: almost nothing, and low
 air(s("reveal") - 0.1, s("black") - s("reveal") + 1.0, -34, 460)
+# A floor of room: 60-340 Hz only, -54 dB. There is no hiss in it (hiss lives above 2 kHz and there is none here),
+# but it stops the quiet beats falling to digital zero, which reads as the sound having dropped out.
+room = lp(rng.standard_normal(N), 340)
+room -= lp(room, 60)
+room *= db(-54) / (np.sqrt(np.mean(room ** 2)) + 1e-9)
+room *= np.clip(np.minimum(tt / 0.5, (s("black") - tt) / 0.4), 0, 1)
+amb += np.stack([room, np.roll(room, 1700)], 1)
 mix += amb
 
 # ---------------- noon: music box, quiet, detunes and stops at the face ----------------

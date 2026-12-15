@@ -18,7 +18,20 @@ npx remotion render src/index.ts "$COMP" "out/$COMP.mp4" --gl=angle --props='{"a
 echo "render took $(( $(date +%s) - START )) s"
 cd "$ROOT"
 # loudness for Reels/Shorts: -14 LUFS integrated, -1.5 dBTP; video stream copied untouched
-ffmpeg -y -loglevel error -i "studio/out/$COMP.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$EP/final.mp4"
+# two passes: a single loudnorm pass lands about 1.3 LU short of the target
+MEAS=$(ffmpeg -hide_banner -nostats -i "studio/out/$COMP.mp4" -af loudnorm=I=-14:TP=-2.0:LRA=11:print_format=json -f null - 2>&1 | sed -n '/^{/,/^}/p')
+MI=$(printf '%s' "$MEAS" | sed -n 's/.*"input_i" *: *"\([^"]*\)".*/\1/p')
+MT=$(printf '%s' "$MEAS" | sed -n 's/.*"input_tp" *: *"\([^"]*\)".*/\1/p')
+ML=$(printf '%s' "$MEAS" | sed -n 's/.*"input_lra" *: *"\([^"]*\)".*/\1/p')
+MX=$(printf '%s' "$MEAS" | sed -n 's/.*"input_thresh" *: *"\([^"]*\)".*/\1/p')
+MO=$(printf '%s' "$MEAS" | sed -n 's/.*"target_offset" *: *"\([^"]*\)".*/\1/p')
+if [ -n "$MI" ]; then
+  AF="loudnorm=I=-14:TP=-2.0:LRA=11:measured_I=$MI:measured_TP=$MT:measured_LRA=$ML:measured_thresh=$MX:offset=$MO:linear=true"
+else
+  AF="loudnorm=I=-14:TP=-2.0:LRA=11"
+fi
+ffmpeg -y -loglevel error -i "studio/out/$COMP.mp4" -c:v copy -af "$AF" -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$EP/final.mp4"
+ffmpeg -hide_banner -i "$EP/final.mp4" -af ebur128=peak=true -f null - 2>&1 | grep -E "^ +(I:|Peak:)" | tail -2
 # review copies: 540p preview + one frame every 3 s as a contact sheet
 ffmpeg -y -loglevel error -i "$EP/final.mp4" -vf scale=540:-2 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k "out-shared/${COMP}_preview.mp4"
 ffmpeg -y -loglevel error -i "$EP/final.mp4" -vf "fps=1/3,scale=270:-2,tile=8x4" -frames:v 1 "out-shared/${COMP}_sheet.jpg"
