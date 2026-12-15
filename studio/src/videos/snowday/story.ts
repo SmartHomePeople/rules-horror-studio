@@ -100,8 +100,8 @@ export const SHOTS: ShotDef[] = [
     [ls("lapse"), c([3.2, 2.4, 13.5], [-5.2, 1.0, 1.0], 44)], [ls("n4") - 0.1, c([3.0, 2.5, 13.0], [-5.2, 1.0, 0.6], 44)]),
   // 9-10 THE COUNT and THE FOURTH: from June's porch, the pan lands on each snowman, then keeps going
   S("count", ls("n4") - 0.1, "dusk", "dusk", "none", 6,
-    [ls("n4") - 0.1, c(PAN_EYE, [-5.2, 1.3, 9.6], 40)], [ls("c1"), c(PAN_EYE, sm(0), 40)], [ls("c2"), c(PAN_EYE, sm(1), 40)],
-    [ls("c3"), c(PAN_EYE, sm(2), 40)], [ls("four"), c(PAN_EYE, [4.6, 0.95, -3.2], 38)], [ls("t3") - 0.4, c([7.35, 1.5, -0.55], [4.6, 0.95, -3.2], 32)]),
+    [ls("n4") - 0.1, c(PAN_EYE, [-5.2, 1.3, 9.6], 40)], [wordAt("count", "one"), c(PAN_EYE, sm(0), 40)], [wordAt("count", "two"), c(PAN_EYE, sm(1), 40)],
+    [wordAt("count", "three"), c(PAN_EYE, sm(2), 40)], [ls("four"), c(PAN_EYE, [4.6, 0.95, -3.2], 38)], [ls("t3") - 0.4, c([7.35, 1.5, -0.55], [4.6, 0.95, -3.2], 32)]),
   // 11 THEO NOTICES: no longer grinning
   S("notice", ls("t3") - 0.4, "dusk", "dusk", "none", 12,
     [ls("t3") - 0.4, c([-0.4, 1.25, 1.9], [-3.4, 1.15, 4.4], 36)], [ls("turn"), c([-0.75, 1.25, 2.3], [-3.4, 1.15, 4.4], 32)]),

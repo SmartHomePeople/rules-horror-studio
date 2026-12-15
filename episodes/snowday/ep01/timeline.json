@@ -132,39 +132,20 @@
    "text": "At sunset, June counted them again."
   },
   {
-   "id": "c1",
+   "id": "count",
    "ref": [
     "n4",
     "e",
-    0.35
+    0.3
    ],
    "voice": "narrator",
-   "text": "One."
-  },
-  {
-   "id": "c2",
-   "ref": [
-    "c1",
-    "e",
-    0.35
-   ],
-   "voice": "narrator",
-   "text": "Two."
-  },
-  {
-   "id": "c3",
-   "ref": [
-    "c2",
-    "e",
-    0.35
-   ],
-   "voice": "narrator",
-   "text": "Three."
+   "text": "One... two... three.",
+   "exaggeration": 0.4
   },
   {
    "id": "four",
    "ref": [
-    "c3",
+    "count",
     "e",
     0.6
    ]
