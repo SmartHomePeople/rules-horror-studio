@@ -6,3 +6,6 @@ out/
 *.wav
 references/
 .DS_Store
+voices/refs/
+out-shared/voice_lab/*.wav
+.venv-cb/
