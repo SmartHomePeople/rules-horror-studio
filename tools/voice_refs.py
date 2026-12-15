@@ -8,7 +8,7 @@ TEXT = ("It snowed all night, and by morning the whole street was quiet. "
         "Nobody went outside. Nobody even opened the curtains. "
         "But if you listened very closely, you could hear something moving out there.")
 out = Path("voices/refs"); out.mkdir(parents=True, exist_ok=True)
-for v in ["af_heart", "am_michael", "bm_george", "am_puck", "af_sky"]:
+for v in ["am_onyx", "am_michael", "bm_george", "bm_lewis", "am_fenrir", "am_puck", "af_sky"]:
     p = KPipeline(lang_code=v[0])
     a = np.concatenate([x.numpy() if hasattr(x, "numpy") else x for _, _, x in p(TEXT, voice=v, speed=1.0)])
     sf.write(out / f"{v}.wav", a, 24000)

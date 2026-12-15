@@ -15,10 +15,13 @@ THEO = ["Relax, June. It's just snow.", "June, it's me, Theo. I'm freezing. Plea
 R = "voices/refs/"
 # name: (text(s), reference clip or None for the built-in voice, exaggeration, cfg_weight, pitch ratio after synthesis)
 TESTS = {
-    "narr_A_default":   ([NARR], None, 0.5, 0.5, 1.0),
-    "narr_B_heart":     ([NARR], R + "af_heart.wav", 0.6, 0.35, 1.0),
-    "narr_C_george":    ([NARR], R + "bm_george.wav", 0.55, 0.4, 1.0),
-    "narr_D_michael":   ([NARR], R + "am_michael.wav", 0.55, 0.4, 1.0),
+    # narrator: a man, low and slightly menacing, calm (not theatrical); pitch ratio < 1 deepens after synthesis
+    "narr_A_onyx":      ([NARR], R + "am_onyx.wav", 0.45, 0.4, 1.0),
+    "narr_B_onyx_low":  ([NARR], R + "am_onyx.wav", 0.45, 0.4, 2 ** (-1.5 / 12)),
+    "narr_C_george":    ([NARR], R + "bm_george.wav", 0.5, 0.4, 2 ** (-1 / 12)),
+    "narr_D_lewis":     ([NARR], R + "bm_lewis.wav", 0.5, 0.4, 2 ** (-1 / 12)),
+    "narr_E_fenrir":    ([NARR], R + "am_fenrir.wav", 0.45, 0.4, 2 ** (-1 / 12)),
+    "narr_F_michael":   ([NARR], R + "am_michael.wav", 0.5, 0.4, 2 ** (-1.5 / 12)),
     "theo_A_puck_up3":  (THEO, R + "am_puck.wav", 0.6, 0.4, 2 ** (3 / 12)),
     "theo_B_sky":       (THEO, R + "af_sky.wav", 0.6, 0.4, 1.0),
     "theo_C_puck_up5":  (THEO, R + "am_puck.wav", 0.6, 0.4, 2 ** (5 / 12)),
