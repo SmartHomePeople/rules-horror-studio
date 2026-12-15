@@ -254,10 +254,10 @@ const castFor = (stage: string, t: number): Pose[] => {
   switch (stage) {
     case "june_card": return [{ kid: "june", p: [6.9, 0.3, -0.9], expr: "nervous", look: -0.4 }];
     case "kids": return [
-      { kid: "june", p: [-1.5, 0, 2.2], expr: "nervous", look: 0.3 },
-      { kid: "pip", p: [-0.5, 0, 2.6], expr: "neutral", look: -0.2 },
-      { kid: "theo", p: [0.6, 0, 2.1], expr: "grin", look: -0.2 },
-      { kid: "mo", p: [1.7, 0, 2.4], expr: "neutral", look: -0.5 },
+      { kid: "june", p: [-1.15, 0, 2.2], expr: "nervous", look: 0.3 },
+      { kid: "pip", p: [-0.45, 0, 2.6], expr: "neutral", look: -0.2 },
+      { kid: "theo", p: [0.35, 0, 2.1], expr: "grin", look: -0.2 },
+      { kid: "mo", p: [1.15, 0, 2.4], expr: "neutral", look: -0.5 },
     ];
     case "noon": return [
       { kid: "theo", p: [-4.0, 0, 9.3], expr: "grin" },
@@ -268,7 +268,7 @@ const castFor = (stage: string, t: number): Pose[] => {
     case "coal": {
       const done = t > COAL_AT();
       return [
-        { kid: "theo", p: [-4.7, 0, 6.8], expr: done ? "grin" : "whistle", look: -0.6, facing: -1 },
+        { kid: "theo", p: [-5.0, 0, 7.05], expr: done ? "grin" : "whistle", look: -0.6, facing: -1 },
         { kid: "june", p: [-7.2, 0, 9.6], expr: done ? "shock" : "nervous", look: 0.5 },
         { kid: "pip", p: [-6.7, 0, 10.4], expr: done ? "dazed" : "neutral", look: 0.5 },
         { kid: "mo", p: [-7.6, 0, 11.2], expr: done ? "stern" : "neutral", look: 0.3 },
@@ -377,7 +377,7 @@ export class SnowWorld {
     SNOWMEN.forEach((s, i) => { const sm = makeSnowman(s.h * 0.95, i === 0); sm.g.position.set(...s.p); sm.g.rotation.y = s.yaw; this.snowmen.push(sm); R.add(sm.g); });
     const s4 = makeSnowman(1.0, false); this.snowmen.push(s4); R.add(s4.g);
     for (let i = 0; i < 18; i++) {
-      const s = i % 2 ? 1 : -1, z = 24 - i * 4.6 - (s > 0 ? 2 : 0);
+      const s = i % 2 ? 1 : -1, z = 25 - i * 3.4 - (s > 0 ? 1.7 : 0);
       const c = makeSnowman(0.82 + 0.22 * hh(i + 11), false).g;
       c.position.set(s * (5.4 + 0.8 * hh(i + 4)), 0, z); c.rotation.y = -s * Math.PI / 2 + 0.3 * (hh(i) - 0.5);
       this.crowd.push(c); R.add(c);

@@ -55,13 +55,13 @@ const c = (pos: V3, look: V3, fov = 40): Cam => ({ pos, look, fov });
 export const SHOTS: ShotDef[] = [
   // 1 HOOK: low over the road, a long line of faceless snowmen in every yard; slow push up the street
   { id: "hook", from: "hook1", light: "noon", snow: "down", stage: "crowd",
-    cams: [c([2.3, 1.0, 26], [-0.6, 1.15, 0], 42), c([1.8, 1.2, 20], [-0.6, 1.3, -8], 40)] },
+    cams: [c([-3.6, 1.25, 20], [-5.9, 1.05, 2], 50), c([-3.7, 1.35, 17.6], [-5.9, 1.2, -6], 46)] },
   // 2 THE CARD: June on her porch with the card (the rules card overlay takes the screen)
   { id: "card", from: "card", light: "noon", snow: "down", stage: "june_card",
     cams: [c([2.2, 1.5, -0.4], [7.0, 2.3, -0.9], 38), c([3.3, 1.45, -0.6], [7.0, 2.2, -0.9], 34)] },
   // 3 THE KIDS: the four of them in the road, camera tracks across
   { id: "kids", from: "kids1", light: "noon", snow: "down", stage: "kids",
-    cams: [c([-1.0, 1.25, 10.5], [-0.6, 0.95, 2.3], 36), c([1.0, 1.2, 10.0], [0.4, 0.95, 2.3], 36)] },
+    cams: [c([-0.5, 1.25, 10.8], [-0.3, 0.95, 2.3], 38), c([0.5, 1.2, 10.3], [0.2, 0.95, 2.3], 38)] },
   // 4 NOON: the street, three snowmen, kids small
   { id: "noon", from: "noon1", light: "noon", snow: "down", stage: "noon",
     cams: [c([1.6, 2.4, 25], [-5.0, 0.9, 0], 40), c([1.4, 2.1, 22.5], [-5.0, 0.9, 0], 40)] },
