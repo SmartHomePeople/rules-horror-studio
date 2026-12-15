@@ -88,7 +88,8 @@ const WindowFrame: React.FC<{ t: number }> = ({ t }) => {
 
 const Caption: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const w = WORDS.find((x, i) => t >= x.s - 0.03 && t < (WORDS[i + 1] && WORDS[i + 1].s - x.e < 0.35 ? WORDS[i + 1].s - 0.03 : x.e + 0.12));
-  if (!w || w.line === "n10") return null; // the vote card already shows the question: no captions on top of it
+  // nothing on top of the banner he is reading out, and nothing on top of the vote card
+  if (!w || w.line === "readtext" || w.line === "n10a" || w.line === "n10b") return null;
   const age = f - Math.round((w.s - 0.03) * FPS), pop = interpolate(age, [0, 3], [0.82, 1], { extrapolateRight: "clamp" });
   const word = w.w.replace(/[",.?!]/g, "").replace(/\.\.\./g, "");
   const theo = /^t\d/.test(w.line ?? "");
@@ -107,6 +108,9 @@ const Banner: React.FC<{ t: number; id: string; from: string; text: string; big?
   const k = interpolate(t, [t0, t0 + 0.22, t1, t1 + 0.3], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const shake = t - t0 < 0.35 ? Math.sin((t - t0) * 90) * 7 * (1 - (t - t0) / 0.35) : 0;
   const dots = typing && t >= typing[0] && t < typing[1];
+  // whose phone it came from is the point: his name takes the hit the sound design already makes here
+  const rv = id === "theotext" ? ls("reveal") : -99;
+  const nameHit = t >= rv && t < rv + 0.9 ? Math.sin(Math.PI * (t - rv) / 0.9) ** 0.7 : 0;
   return (
     <AbsoluteFill style={{ alignItems: "center", top: 170 }}>
       <div style={{ width: 960, transform: `translate(${shake}px, ${(1 - k) * -260}px) scale(${0.94 + 0.06 * k})`, opacity: Math.min(1, k * 1.4),
@@ -118,7 +122,9 @@ const Banner: React.FC<{ t: number; id: string; from: string; text: string; big?
           <div style={{ display: "flex", justifyContent: "space-between", fontFamily: UI, fontSize: 34, color: "#6d6f7a", letterSpacing: 1 }}>
             <span>MESSAGES</span><span>now</span>
           </div>
-          <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 48, color: "#15161c", marginTop: 4 }}>{from}</div>
+          <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 48, color: "#15161c", marginTop: 4,
+            transform: `scale(${1 + 0.22 * nameHit})`, transformOrigin: "left center",
+            textShadow: nameHit > 0.02 ? `0 0 ${26 * nameHit}px rgba(255,90,90,${0.85 * nameHit})` : undefined }}>{from}</div>
           <div style={{ fontFamily: UI, fontWeight: big ? 800 : 500, fontSize: big ? 52 : 46, lineHeight: 1.18, color: "#15161c", marginTop: 6 }}>{text}</div>
           {dots && (
             <div style={{ display: "inline-flex", gap: 12, background: "#e4e5ea", borderRadius: 30, padding: "16px 24px", marginTop: 14 }}>
@@ -135,19 +141,31 @@ const VoteCard: React.FC<{ t: number }> = ({ t }) => {
   const t0 = ls("vote");
   if (t < t0) return null;
   const k = (d: number) => interpolate(t, [t0 + d, t0 + d + 0.3], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const box = (col: string, d: number): React.CSSProperties => ({ display: "flex", alignItems: "center", gap: 28, background: col, borderRadius: 26, padding: "24px 34px",
-    border: "5px solid #fff", boxShadow: "0 18px 40px rgba(0,0,0,0.45)", transform: `scale(${0.7 + 0.3 * k(d)})`, opacity: k(d), margin: "22px 0" });
+  // each option lights up while the narrator is naming it, so there is no doubt which is which
+  const pulse = (id: string) => {
+    const a = ls(id) - 0.12, b = le(id) + 0.25;
+    if (t < a || t > b) return 0;
+    const env = Math.min(1, (t - a) / 0.14) * Math.min(1, (b - t) / 0.22);
+    return env * (0.5 + 0.5 * Math.sin((t - a) * Math.PI * 2 * 3.1));
+  };
+  const fa = pulse("n10a"), fb = pulse("n10b");
+  const box = (col: string, d: number, fl: number): React.CSSProperties => ({ display: "flex", alignItems: "center", gap: 28, background: col, borderRadius: 26, padding: "24px 34px",
+    border: `5px solid ${fl > 0.02 ? "#ffe680" : "#fff"}`, margin: "22px 0", filter: `brightness(${1 + 0.4 * fl})`,
+    boxShadow: `0 18px 40px rgba(0,0,0,0.45)${fl > 0.02 ? `, 0 0 ${34 + 60 * fl}px ${10 * fl}px rgba(255,214,90,${0.85 * fl})` : ""}`,
+    transform: `scale(${0.7 + 0.3 * k(d) + 0.05 * fl})`, opacity: k(d) });
   const letter: React.CSSProperties = { fontFamily: FONT, fontSize: 110, color: "#fff", textShadow: outline(5), width: 110, textAlign: "center" };
   const txt: React.CSSProperties = { fontFamily: FONT, fontSize: 60, color: "#fff", lineHeight: 1.05, textShadow: outline(4) };
   const sub: React.CSSProperties = { fontFamily: UI, fontWeight: 700, fontSize: 40, color: "#fff", opacity: 0.92, marginTop: 6, textShadow: outline(2) };
+  const you = Math.max(fa, fb);
   return (
     <AbsoluteFill style={{ alignItems: "center", top: 250 }}>
       <div style={{ width: 900 }}>
         <div style={{ fontFamily: FONT, fontSize: 70, color: "#fff", textAlign: "center", textShadow: outline(6), opacity: k(0) }}>WHAT SHOULD JUNE DO?</div>
-        <div style={box("#c0353a", 0.5)}><div style={letter}>A</div><div><div style={txt}>OPEN THE DOOR</div><div style={sub}>Let Theo in</div></div></div>
-        <div style={box("#2f5fb5", 1.3)}><div style={letter}>B</div><div><div style={txt}>KEEP IT LOCKED</div><div style={sub}>Leave him out there</div></div></div>
-        <div style={{ fontFamily: FONT, fontSize: 52, color: "#ffd95a", textAlign: "center", textShadow: outline(5), opacity: k(2.4), marginTop: 26 }}>COMMENT A OR B</div>
-        <div style={{ fontFamily: FONT, fontSize: 38, color: "#fff", textAlign: "center", textShadow: outline(4), opacity: k(2.8), marginTop: 8 }}>THE MAJORITY DECIDES</div>
+        <div style={box("#c0353a", 0.25, fa)}><div style={letter}>A</div><div><div style={txt}>OPEN THE DOOR</div><div style={sub}>Let Theo in</div></div></div>
+        <div style={box("#2f5fb5", 0.5, fb)}><div style={letter}>B</div><div><div style={txt}>KEEP IT LOCKED</div><div style={sub}>Leave him out there</div></div></div>
+        <div style={{ fontFamily: FONT, fontSize: 56, color: "#ffd95a", textAlign: "center", textShadow: outline(5), opacity: k(0.9),
+          transform: `scale(${1 + 0.04 * you})` }}>YOU DECIDE THEIR FATE</div>
+        <div style={{ fontFamily: FONT, fontSize: 38, color: "#fff", textAlign: "center", textShadow: outline(4), opacity: k(1.3), marginTop: 10 }}>COMMENT A OR B</div>
       </div>
     </AbsoluteFill>
   );

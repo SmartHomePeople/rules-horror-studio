@@ -55,7 +55,10 @@ export const PHONE_AT: V3 = [1.42, 0.012, -10.62];  // his phone, face up in the
 /** where June holds her phone, and where she stands to read it */
 export const PHONE_HELD: V3 = [JUNE_YARD[0] - 0.12, 1.02, JUNE_YARD[2] - 0.34];
 /** the hallway inside June's house is built off-street (a closed room); local +z points into the room, the door is at z = 0 */
-export const HALL: V3 = [150, 0, 150];
+// The hallway sits off in its own corner of the world. Its y is 0.6, not 0: the snow ground is a single quad
+// from -300 to 300 at y = 0, which runs straight under the hall and z-fought with its floor, so the floorboards
+// flickered white one frame in two.
+export const HALL: V3 = [150, 0.6, 150];
 export const hall = (x: number, y: number, z: number): V3 => [HALL[0] + x, HALL[1] + y, HALL[2] + z];
 
 // ---------------- shots ----------------

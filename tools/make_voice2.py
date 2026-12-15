@@ -36,6 +36,7 @@ for ev in tl["events"]:
         af = []
         if v.get("pitch"): af.append(f"rubberband=pitch={2 ** (v['pitch'] / 12):.5f}")
         if ev.get("door"): af.append("highpass=f=170,lowpass=f=3000,aecho=0.8:0.55:19|31:0.22|0.14,volume=0.92")
+        if ev.get("tempo"): af.append(f"atempo={float(ev['tempo']):.4f}")   # a line that has to move faster than the reference read
         cmd = ["ffmpeg", "-y", "-loglevel", "error", "-i", str(raw)] + (["-af", ",".join(af)] if af else []) + ["-ar", str(SR), "-ac", "1", str(dst)]
         r = subprocess.run(cmd)
         if r.returncode and v.get("pitch"):  # no rubberband in this ffmpeg: resample-based shift keeping the tempo

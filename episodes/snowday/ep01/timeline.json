@@ -220,7 +220,7 @@
     0.55
    ],
    "voice": "narrator",
-   "text": "She counted them again."
+   "text": "She counted the snowmen again."
   },
   {
    "id": "count",
@@ -322,14 +322,25 @@
     "s",
     1.9
    ],
-   "dur": 4.0
+   "dur": 6.2
+  },
+  {
+   "id": "readtext",
+   "ref": [
+    "theotext",
+    "s",
+    0.55
+   ],
+   "voice": "narrator",
+   "text": "June. Don't open the door. The real Theo is still outside.",
+   "exaggeration": 0.5
   },
   {
    "id": "reveal",
    "ref": [
-    "theotext",
-    "s",
-    2.5
+    "readtext",
+    "e",
+    0.35
    ]
   },
   {
@@ -337,7 +348,7 @@
    "ref": [
     "reveal",
     "s",
-    0.95
+    0.5
    ],
    "voice": "narrator",
    "text": "So who knocked?"
@@ -345,36 +356,52 @@
   {
    "id": "vote",
    "ref": [
-    "reveal",
-    "s",
-    2.6
+    "n9c",
+    "e",
+    0.3
    ]
   },
   {
-   "id": "n10",
+   "id": "n10a",
    "ref": [
     "vote",
     "s",
-    0.25
+    0.35
    ],
    "voice": "narrator",
-   "text": "Open it, or keep it locked? Comment A or B."
+   "text": "Comment A to open the door and let Theo in.",
+   "exaggeration": 0.75,
+   "cfg": 0.3,
+   "tempo": 1.15
+  },
+  {
+   "id": "n10b",
+   "ref": [
+    "n10a",
+    "e",
+    0.1
+   ],
+   "voice": "narrator",
+   "text": "Or comment B to keep it locked. You decide their fate.",
+   "exaggeration": 0.8,
+   "cfg": 0.3,
+   "tempo": 1.15
   },
   {
    "id": "headturn",
    "ref": [
-    "n10",
-    "e",
-    0.1
+    "n10b",
+    "s",
+    0.5
    ],
    "dur": 1.2
   },
   {
    "id": "black",
    "ref": [
-    "n10",
+    "n10b",
     "e",
-    1.2
+    0.8
    ]
   }
  ]

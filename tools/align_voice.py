@@ -40,7 +40,7 @@ for ev in tl["events"]:
     res = [(p, score(ev["text"], p)) for p in cands]
     # dead air allowed where the script asks for it ("...", the count)
     allow = 0.9 if "..." in ev["text"] else 0.55
-    target = len(ev["text"].split()) / WPS.get(ev["voice"], 2.8) + 0.45 * ev["text"].count("...")
+    target = (len(ev["text"].split()) / WPS.get(ev["voice"], 2.8) + 0.45 * ev["text"].count("...")) / float(ev.get("tempo", 1.0))
     best = min(res, key=lambda x: (round(x[1]["err"], 1), x[1]["dead"] > allow, abs(x[1]["dur"] - target)))
     chosen[ev["id"]] = best[1]; durs[ev["id"]] = best[1]["dur"]
     picks[ev["id"]] = {"take": best[0].name, "all": {p.name: {k: r[k] for k in ("err", "dead", "dur")} for p, r in res}}
