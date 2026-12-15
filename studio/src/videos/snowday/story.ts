@@ -77,6 +77,36 @@ const S = (id: string, t0: number, light: ShotDef["light"], stage: string, snow:
 const WIN_EYE: V3 = [7.9, 1.55, 0.45];  // June's front window, where she counts them
 const sm = (i: number, y = 1.05): V3 => [SNOWMEN[i].p[0], y, SNOWMEN[i].p[2]];
 
+const lerp3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
+export type Walk = { pts: V3[]; t0: number; speed: number };
+const segLen = (p: V3[]) => p.slice(1).map((q, i) => Math.hypot(q[0] - p[i][0], q[2] - p[i][2]));
+export const pathLen = (w: Walk) => segLen(w.pts).reduce((a, b) => a + b, 0);
+/** position, heading (unit x,z) and distance travelled at time t; clamps at the ends */
+export const walkAt = (w: Walk, t: number) => {
+  const L = segLen(w.pts), total = L.reduce((a, b) => a + b, 0);
+  let d = Math.max(0, Math.min(total, (t - w.t0) * w.speed));
+  const dist = d;
+  for (let i = 0; i < L.length; i++) {
+    if (d <= L[i] || i === L.length - 1) {
+      const a = w.pts[i], b = w.pts[i + 1], u = L[i] > 0 ? Math.min(1, d / L[i]) : 0;
+      return { p: lerp3(a, b, u), dir: [(b[0] - a[0]) / (L[i] || 1), (b[2] - a[2]) / (L[i] || 1)] as [number, number], dist, moving: t > w.t0 && dist < total, done: dist >= total };
+    }
+    d -= L[i];
+  }
+  return { p: w.pts[w.pts.length - 1], dir: [0, -1] as [number, number], dist: total, moving: false, done: true };
+};
+/** Theo walks over to the snowman, then runs on down the road and stops dead at 'gone' */
+export const THEO_TO_SNOWMAN: Walk = { pts: TO_SNOWMAN, t0: ls("n3") - 0.15, speed: 1.5 };
+export const THEO_RUN: Walk = (() => { const w = { pts: RUN, t0: 0, speed: 4.0 }; w.t0 = ls("gone") - pathLen(w) / w.speed; return w; })();
+/** June runs straight for her own door and gets there */
+export const JUNE_RUN: Walk = (() => { const w = { pts: JUNE_HOME, t0: ls("run") + 0.1, speed: 0 }; w.speed = pathLen(w) / Math.max(0.5, ls("n5") + 0.45 - w.t0); return w; })();
+/** June crosses the hall from the stairs to the door */
+export const JUNE_WALK: Walk = { pts: [hall(-0.75, 0, 3.15), hall(-0.2, 0, 1.6), hall(0.05, 0, 0.75)], t0: ls("walk") + 0.15, speed: 1.35 };
+/** a camera point tied to June as she runs: her position plus an offset */
+const jAt = (t: number, dx: number, y: number, dz: number): V3 => {
+  const q = walkAt(JUNE_RUN, t).p; return [q[0] + dx, y, q[2] + dz];
+};
+
 export const SHOTS: ShotDef[] = [
   // 1 HOOK: the three faceless snowmen across the untouched yard
   S("hook", 0, "noon", "yard", "down", 5,
@@ -86,10 +116,11 @@ export const SHOTS: ShotDef[] = [
     [wordAt("n2", "no") - 0.25, c([-2.4, 0.16, 3.1], [-5.0, 0.12, 0.8], 40)], [ls("mom1") - 0.45, c([-3.6, 0.32, 1.7], [-5.0, 1.15, 0.6], 44)]),
   // 3 MUM'S RULE: close on June, the phone lit in her hands, her head down, reading it
   S("phone1", ls("mom1") - 0.45, "noon", "talk", "down", 12,
-    [ls("mom1") - 0.45, c([4.15, 1.3, 9.5], [2.55, 1.05, 7.4], 38)], [ls("j1") - 0.25, c([3.85, 1.27, 9.1], [2.55, 1.02, 7.4], 34)]),
+    [ls("mom1") - 0.45, c([4.15, 1.3, 9.5], [2.55, 1.05, 7.4], 38)], [ls("j1") - 0.25, c([3.85, 1.27, 9.1], [2.55, 1.05, 7.4], 34)],
+    [ls("j1") + 1.15, c([4.05, 1.33, 9.45], [2.55, 1.12, 7.4], 37)]),
   // 4 SHE WARNS HIM: past June across the road to Theo at the snowmen
-  S("warn", ls("j1") - 0.25, "noon", "talk", "down", 8,
-    [ls("j1") - 0.25, c([4.3, 1.5, 8.4], [-3.0, 1.1, 8.5], 42)], [ls("t1") - 0.15, c([3.7, 1.47, 8.45], [-3.0, 1.1, 8.5], 40)]),
+  S("warn", ls("j1") + 1.15, "noon", "talk", "down", 8,
+    [ls("j1") + 1.15, c([4.3, 1.5, 8.4], [-3.0, 1.1, 8.5], 42)], [ls("t1") - 0.15, c([3.7, 1.47, 8.45], [-3.0, 1.1, 8.5], 40)]),
   // 5 "YEAH, YEAH": Theo close, already not listening
   S("reply", ls("t1") - 0.15, "noon", "talk", "down", 11,
     [ls("t1") - 0.15, c([-0.7, 1.22, 9.5], [-3.0, 1.1, 8.5], 36)], [ls("n3") - 0.1, c([-1.1, 1.22, 9.35], [-3.1, 1.1, 8.5], 34)]),
@@ -107,17 +138,20 @@ export const SHOTS: ShotDef[] = [
     [ls("mom2") - 0.35, c([3.95, 1.28, 9.3], [2.55, 1.02, 7.4], 34)], [ls("j2") - 0.2, c([3.6, 1.26, 8.95], [2.55, 1.0, 7.4], 31)]),
   // 10 SHE SHOUTS ACROSS THE ROAD
   S("tellhim", ls("j2") - 0.2, "noon", "coal", "down", 9,
-    [ls("j2") - 0.2, c([2.2, 1.55, 11.2], [-2.0, 1.1, 8.1], 44)], [ls("run"), c([1.7, 1.52, 10.7], [-2.5, 1.1, 8.1], 44)]),
-  // 11 THEY RUN: both of them, down the street, the light going
+    [ls("j2") - 0.2, c([-0.4, 1.6, 10.0], [2.6, 1.15, 7.45], 42)], [ls("run"), c([0.15, 1.55, 9.6], [2.6, 1.12, 7.45], 39)]),
+  // 11 THEY RUN: a wide from down the road, both of them bolting away from the snowmen
   S("runwide", ls("run"), ["noon", "dusk"], "run", "none", 6,
-    [ls("run"), c([5.6, 2.3, 11.2], [0.3, 1.0, 4.0], 46)], [ls("n5") - 0.6, c([6.0, 2.05, 7.2], [1.3, 1.0, -1.0], 46)]),
-  // 12 BOOTS: low and fast, the snow breaking under them
-  S("runclose", ls("n5") - 0.6, "dusk", "run", "none", 9,
-    [ls("n5") - 0.6, c([3.3, 0.4, 2.6], [5.4, 0.3, 0.6], 42)], [ls("n5") + 0.75, c([4.2, 0.45, 1.6], [6.5, 0.35, -0.6], 42)]),
-  // 13 HER DOOR: June reaches the porch and turns round
-  S("doorstep", ls("n5") + 0.75, "dusk", "run", "none", 10,
-    [ls("n5") + 0.75, c([4.3, 1.45, -1.9], [6.95, 1.2, -1.0], 40)], [ls("gone"), c([4.6, 1.42, -1.6], [6.95, 1.2, -1.0], 37)]),
-  // 14 THE EMPTY STREET: what she sees behind her is nothing at all
+    [ls("run"), c([0.4, 3.0, -8.5], [0.1, 1.0, 5.0], 54)], [ls("run") + 0.9, c([0.5, 2.8, -7.3], [0.2, 1.0, 4.3], 52)]),
+  // 12 JUNE RUNS: chasing her from behind, her own house coming up fast, and she turns at the door
+  S("runjune", ls("run") + 0.9, "dusk", "run", "none", 9,
+    [ls("run") + 0.9,  c(jAt(ls("run") + 0.9,  -2.2, 1.5, 3.4), jAt(ls("run") + 0.9,  0, 1.0, 0), 42)],
+    [ls("run") + 1.7,  c(jAt(ls("run") + 1.7,  -2.2, 1.5, 3.4), jAt(ls("run") + 1.7,  0, 1.0, 0), 42)],
+    [ls("n5") + 0.1,   c(jAt(ls("n5") + 0.1,   -2.2, 1.5, 3.4), jAt(ls("n5") + 0.1,   0, 1.0, 0), 42)],
+    [ls("gone") - 1.15, c(jAt(ls("gone") - 1.15, -2.0, 1.45, 3.1), jAt(ls("gone") - 1.15, 0, 1.05, 0), 39)]),
+  // 13 DOWN THE STREET: past her porch, Theo small and still running - and then not
+  S("street", ls("gone") - 1.15, "dusk", "run", "none", 8,
+    [ls("gone") - 1.15, c([6.4, 1.55, -0.6], [0.2, 1.15, -7.0], 44)], [ls("gone"), c([6.2, 1.5, -1.2], [0.9, 1.1, -9.0], 42)]),
+  // 14 THE EMPTY STREET: the same shot, carrying on, with nobody in it
   S("empty", ls("gone"), ["dusk", "night"], "gone", "none", 6,
     [ls("gone"), c([6.2, 1.5, -1.2], [0.9, 1.1, -9.0], 42)], [ls("buzz1") - 0.9, c([5.6, 1.5, -1.6], [1.1, 0.8, -10.0], 42)]),
   // 15 THE PRINTS STOP: down at snow level to where the trail ends, his phone buzzing in the last print
@@ -161,7 +195,6 @@ export const shotSpan = (i: number): [number, number] => [SHOT_START[i], i + 1 <
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 export const smooth = (x: number) => { const t = clamp01(x); return t * t * t * (t * (t * 6 - 15) + 10); };
 export const ease = (x: number) => { const t = clamp01(x); return t * t * (3 - 2 * t); };
-const lerp3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 /** camera for frame f: between the shot's keys with a slow-in / slow-out, plus a tiny handheld drift */
 export const camAt = (f: number): Cam => {
   const s = SHOTS[shotAt(f)], t = f / FPS, K = s.keys;
@@ -207,27 +240,3 @@ export const lampAt = (i: number, t: number) => {
 export const snowDirAt = (f: number) => (SHOTS[shotAt(f)].snow === "none" ? 0 : 1);
 
 // ---------------- walking / running along a path ----------------
-export type Walk = { pts: V3[]; t0: number; speed: number };
-const segLen = (p: V3[]) => p.slice(1).map((q, i) => Math.hypot(q[0] - p[i][0], q[2] - p[i][2]));
-export const pathLen = (w: Walk) => segLen(w.pts).reduce((a, b) => a + b, 0);
-/** position, heading (unit x,z) and distance travelled at time t; clamps at the ends */
-export const walkAt = (w: Walk, t: number) => {
-  const L = segLen(w.pts), total = L.reduce((a, b) => a + b, 0);
-  let d = Math.max(0, Math.min(total, (t - w.t0) * w.speed));
-  const dist = d;
-  for (let i = 0; i < L.length; i++) {
-    if (d <= L[i] || i === L.length - 1) {
-      const a = w.pts[i], b = w.pts[i + 1], u = L[i] > 0 ? Math.min(1, d / L[i]) : 0;
-      return { p: lerp3(a, b, u), dir: [(b[0] - a[0]) / (L[i] || 1), (b[2] - a[2]) / (L[i] || 1)] as [number, number], dist, moving: t > w.t0 && dist < total, done: dist >= total };
-    }
-    d -= L[i];
-  }
-  return { p: w.pts[w.pts.length - 1], dir: [0, -1] as [number, number], dist: total, moving: false, done: true };
-};
-/** Theo walks over to the snowman, then runs on down the road and stops dead at 'gone' */
-export const THEO_TO_SNOWMAN: Walk = { pts: TO_SNOWMAN, t0: ls("n3") - 0.15, speed: 1.5 };
-export const THEO_RUN: Walk = (() => { const w = { pts: RUN, t0: 0, speed: 4.0 }; w.t0 = ls("gone") - pathLen(w) / w.speed; return w; })();
-/** June runs straight for her own door and gets there */
-export const JUNE_RUN: Walk = (() => { const w = { pts: JUNE_HOME, t0: ls("run") + 0.1, speed: 0 }; w.speed = pathLen(w) / Math.max(0.5, ls("n5") + 0.45 - w.t0); return w; })();
-/** June crosses the hall from the stairs to the door */
-export const JUNE_WALK: Walk = { pts: [hall(-0.75, 0, 3.15), hall(-0.2, 0, 1.6), hall(0.05, 0, 0.75)], t0: ls("walk") + 0.15, speed: 1.35 };

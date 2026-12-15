@@ -424,7 +424,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
 // ---------------- bodies ----------------
 export type Arms = [P2[], P2[]];
 /** held prop; for the hammer the number is the strike 0 (raised) .. 1 (struck) */
-export type Prop = null | "icecream" | "shako" | ["hammer", number];
+export type Prop = null | "icecream" | "shako" | "phone" | ["hammer", number];
 
 const BUILD: Record<Build, { a: number; torso: number; legs: number; tw: number }> = {
   adult: { a: 118, torso: 1.1, legs: 1.4, tw: 0.8 },
@@ -522,6 +522,9 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
     } else if (wave !== undefined) {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.1 * T.a + 10 * u + 3 * u * wave, S[1] - 0.22 * HH], [tcx + 1.18 * T.a + 16 * u + 12 * u * wave, S[1] - 0.6 * HH]], front: false });
+    } else if (prop === "phone") {   // held up in front of her, read at chest height
+      const S = sh(1);
+      arms.push({ pts: [S, [tcx + 1.02 * T.a + 2 * u, S[1] + 0.42 * HH], [tcx + 0.3 * T.a, S[1] + 0.26 * HH]], front: true });
     } else if (prop === "icecream") {
       const S = sh(1);
       arms.push({ pts: [S, [tcx + 1.05 * T.a + 4 * u, S[1] + 0.45 * HH], [tcx + 0.5 * T.a, S[1] + 0.4 * HH]], front: true });
@@ -575,7 +578,12 @@ export const bodyFront = (p: Pen, o: Outfit, opts: FrontOpts) => {
   for (const a of arms) if (a.front) {
     drawArm(a);
     const [hx, hy] = a.pts[2];
-    if (prop === "icecream") {
+    if (prop === "phone") {
+      const pw = 13 * u, ph = 26 * u, R = (pts: P2[]) => rotPts(pts, rad(-16), hx, hy);
+      p.poly(R([[hx - pw, hy - ph], [hx + pw, hy - ph], [hx + pw, hy + 5 * u], [hx - pw, hy + 5 * u]]), "#20242e", 2.4 * u);
+      p.poly(R([[hx - pw + 4 * u, hy - ph + 4 * u], [hx + pw - 4 * u, hy - ph + 4 * u], [hx + pw - 4 * u, hy + 1 * u], [hx - pw + 4 * u, hy + 1 * u]]), "#d6e4ff", 1.2 * u);
+      p.dot(hx, hy, 5.5 * u);
+    } else if (prop === "icecream") {
       p.poly([[hx - 8 * u, hy - 12 * u], [hx + 8 * u, hy - 12 * u], [hx, hy + 7 * u]], "#e0a35a", 1.8 * u);
       p.ell(hx, hy - 19 * u, 11 * u, 10 * u, "#f7c6d9", 2.2 * u);
       p.dot(hx, hy, 5.5 * u);

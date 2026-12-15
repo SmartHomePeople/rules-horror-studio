@@ -1,14 +1,15 @@
 # SNOW DAY, Part 1: posting kit (draft, owner approves before anything is posted)
 
-**File:** `episodes/snowday/ep01/final.mp4` (1080x1920, 30 fps, ~60 s, -14 LUFS).
+**File:** `episodes/snowday/ep01/final.mp4` (1080x1920, 30 fps, 55.5 s, -14 LUFS).
 **Review copy:** `out-shared/SnowDayEp1_preview.mp4`.
 
-**Cover:** pick the frame at about 0:56, the porch: Theo from behind, the coal-eyed snowman beside him and the vote card
-on screen. Don't use the first frame.
+**Cover:** pick the frame at about 0:52, the porch: the figure at the door from behind, the coal-eyed snowman beside
+it and the vote card on screen. Don't use the first frame.
 
 **Caption (Instagram / TikTok):**
 > Nobody in Pinewhistle builds the snowmen. ☃️
-> Read Theo's text again before you vote.
+> Mum's rule was one line long. Theo gave it a face anyway.
+> Read the last text again before you vote — look at who sent it.
 > Open the door, or keep it locked? Comment A or B. The majority decides Part 2.
 
 **Hashtags (keep to 5):** #snowday #rules #horrorstory #animation #youdecide

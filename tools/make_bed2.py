@@ -56,7 +56,7 @@ def air(t0, dur, level_db, hi=420, ramp_to=None):
     amb[i:i + len(g)] += np.stack([g, np.roll(g, 900)], 1)
 air(0.6, 4.2, -42)                                   # the empty yard
 air(s("j1") - 0.6, 3.6, -45)                         # under the two of them talking
-air(s("run") - 0.2, s("gone") - s("run") + 0.2, -36, 520, ramp_to=-27)   # it gets up as they run
+air(s("run") - 0.2, s("gone") - s("run") + 0.2, -38, 520, ramp_to=-30)   # it gets up as they run
 air(s("buzz1") - 0.4, 3.0, -48, 300)                 # after he is gone: almost nothing, and low
 air(s("reveal") - 0.1, s("black") - s("reveal") + 1.0, -34, 460)
 mix += amb
@@ -139,10 +139,10 @@ for j, tt0 in enumerate(np.arange(w0 + 0.3 / 1.5, w0 + path_len(TO_SNOWMAN) / 1.
     add(crunch(), tt0, db(-22), 0.15 * (-1) ** j)
 r0 = s("gone") - path_len(RUN) / 4.0                  # Theo, running, left of frame
 for j, tt0 in enumerate(np.arange(max(s("run"), r0 + 0.3 / 4.0), s("gone") - 0.02, 0.85 / 4.0)):
-    add(crunch(0.2, 500, 4500), tt0, db(-19), -0.25 + 0.12 * (-1) ** j)
+    add(crunch(0.2, 500, 4500), tt0, db(-21), -0.25 + 0.12 * (-1) ** j)
 jt0 = s("run") + 0.1; jsp = path_len(JUNE_HOME) / max(0.5, s("n5") + 0.45 - jt0)   # June, nearer the lens
 for j, tt0 in enumerate(np.arange(jt0 + 0.3 / jsp, jt0 + path_len(JUNE_HOME) / jsp, 0.8 / jsp)):
-    add(crunch(0.22, 450, 4800), tt0, db(-14), 0.2 + 0.12 * (-1) ** j)
+    add(crunch(0.22, 450, 4800), tt0, db(-17), 0.2 + 0.12 * (-1) ** j)
 # the coal: two gritty pushes
 for c in ("coal1", "coal2"):
     a_, b_ = crunch(0.28, 300, 3000), crunch(0.12, 2000, 8000); a_[: len(b_)] += 0.5 * b_
@@ -162,7 +162,7 @@ for k, z in enumerate(LAMPZ):
     near = 1 - (z + 11) / 120
     add(cl + hum, tl_, db(-30 + 18 * near ** 2))
 # his phone buzzing in the snow: muffled by the snow, but close, and it will not stop
-for j in range(5): add(lp(buzz(0.5), 1100), s("buzz1") + 0.78 * j, db(-13 + 0.6 * j), 0.15)
+for j in range(5): add(lp(buzz(0.5), 1100), s("buzz1") + 0.78 * j, db(-21 + 1.0 * j), 0.15)
 # inside: clock + fridge hum (room tone), knocks, the handle, June's steps on wood
 tick = lambda f0: bp(rng.standard_normal(int(0.03 * SR)), f0, f0 * 3) * env(int(0.03 * SR), 0.0005, 0.006)
 for j, tc in enumerate(np.arange(s("inside") + 0.2, s("reveal"), 1.0)): add(tick(2200 if j % 2 else 1600), tc, db(-26), 0.4)
@@ -184,7 +184,7 @@ for j, tc in enumerate(np.arange(s("walk") + 0.15 + 0.2, s("walk") + 0.15 + path
 # THE REVEAL: a deep low impact, then the wind
 n = int(4.0 * SR); t_ = np.arange(n) / SR
 imp = np.sin(2 * np.pi * np.cumsum(55 * np.exp(-t_ / 0.5) + 28) / SR) * np.exp(-t_ / 1.1) + 0.5 * lp(rng.standard_normal(n), 400) * np.exp(-t_ / 0.25)
-add(reverb(imp, 3.0, 0.35), s("reveal") - 0.02, db(-6))
+add(reverb(imp, 1.8, 0.3), s("reveal") - 0.02, db(-12))   # the reveal hit, under the line that follows it
 # cut to black: a sharp sting, then nothing
 n = int(2.5 * SR); t_ = np.arange(n) / SR
 sting = np.sin(2 * np.pi * 38 * t_) * np.exp(-t_ / 0.5) + 0.5 * tone(midi(70), 2.5, ((1, 1), (2.76, 0.4), (5.4, 0.2)), 0.001, 0.9) + 0.4 * bp(rng.standard_normal(n), 2000, 9000) * np.exp(-t_ / 0.05)
@@ -194,11 +194,13 @@ pre = mix[: int(s("black") * SR)].copy(); mix[: int(s("black") * SR)] = pre
 
 # ---------------- duck the music under the voice, master, write ----------------
 venv = np.zeros(N)
-for x in T["words"]:
-    a, b = int(x["s"] * SR), int(x["e"] * SR); venv[a:b] = 1
-venv = np.convolve(venv, np.ones(int(0.3 * SR)) / int(0.3 * SR), "same")
-mus *= (1 - (1 - db(-7)) * np.clip(venv, 0, 1))[:, None]
-mix *= (1 - (1 - db(-7)) * np.clip(venv, 0, 1))[:, None]  # effects duck too: every line stays >= 10 dB clear
+for x in T["events"]:                                   # whole spoken lines, not single words
+    if not x.get("text"): continue
+    a, b = int(x["s"] * SR), int(x["e"] * SR); venv[max(0, a):min(N, b)] = 1
+venv = np.convolve(venv, np.ones(int(0.22 * SR)) / int(0.22 * SR), "same")   # 0.22 s in and out
+venv = np.clip(venv * 1.25, 0, 1)                       # full depth across the line, soft at the edges
+mus *= (1 - (1 - db(-13)) * venv)[:, None]              # music well under every word
+mix *= (1 - (1 - db(-11)) * venv)[:, None]               # effects duck too: nothing sits on a line
 mus[int(s("black") * SR):] = 0
 mix += mus
 mix[: int(0.02 * SR)] *= np.linspace(0, 1, int(0.02 * SR))[:, None]
