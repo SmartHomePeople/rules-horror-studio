@@ -1,9 +1,13 @@
-# SNOW DAY, Part 1: posting kit (draft, owner approves before anything is posted)
+# SNOW DAY, Part 1: posting kit
 
-**File:** `episodes/snowday/ep01/final.mp4` (1080x1920, 30 fps, 55.5 s, -14 LUFS).
+**Status: published to @nobodyaskswhy on 2026-12-15.** The cut that went out is the v4 render; the
+shot reframes committed after it (skim, tellhim, hear/shadow, glass) are not in the posted version and
+carry forward to Part 2.
+
+**File:** `episodes/snowday/ep01/final.mp4` (1080x1920, 30 fps, 61.6 s, -14 LUFS).
 **Review copy:** `out-shared/SnowDayEp1_preview.mp4`.
 
-**Cover:** pick the frame at about 0:52, the porch: the figure at the door from behind, the coal-eyed snowman beside
+**Cover:** pick the frame at about 0:58, the porch: the figure at the door from behind, the coal-eyed snowman beside
 it and the vote card on screen. Don't use the first frame.
 
 **Caption (Instagram / TikTok):**

@@ -114,9 +114,9 @@ export const SHOTS: ShotDef[] = [
   // 1 HOOK: the three faceless snowmen across the untouched yard
   S("hook", 0, "noon", "yard", "down", 5,
     [0, c([-6.4, 3.3, 14.5], [-5.1, 0.5, 0.0], 48)], [ls("n2") + 0.3, c([-6.3, 2.7, 12.0], [-5.1, 0.55, -0.5], 46)]),
-  // 2 NO FOOTPRINTS: an inch above the smooth snow, tilting up a snowman's body
-  S("skim", wordAt("n2", "no") - 0.25, "noon", "yard", "down", 10,
-    [wordAt("n2", "no") - 0.25, c([-2.4, 0.16, 3.1], [-5.0, 0.12, 0.8], 40)], [ls("mom1") - 0.45, c([-3.6, 0.32, 1.7], [-5.0, 1.15, 0.6], 44)]),
+  // 2 NO FOOTPRINTS: the unbroken snow all round its base first, then up the body
+  S("skim", wordAt("n2", "no") - 0.25, "noon", "yard", "down", 6,
+    [wordAt("n2", "no") - 0.25, c([-1.6, 1.15, 4.6], [-5.0, 0.3, 0.9], 42)], [ls("mom1") - 0.45, c([-2.6, 0.95, 3.0], [-5.0, 0.95, 0.8], 38)]),
   // 3 MUM'S RULE: close on June, the phone lit in her hands, her head down, reading it
   S("phone1", ls("mom1") - 0.45, "noon", "talk", "down", 12,
     [ls("mom1") - 0.45, c([4.15, 1.3, 9.5], [2.55, 1.05, 7.4], 38)], [ls("j1") - 0.25, c([3.85, 1.27, 9.1], [2.55, 1.05, 7.4], 34)],
@@ -141,7 +141,7 @@ export const SHOTS: ShotDef[] = [
     [ls("mom2") - 0.35, c([3.95, 1.28, 9.3], [2.55, 1.02, 7.4], 34)], [ls("j2") - 0.2, c([3.6, 1.26, 8.95], [2.55, 1.0, 7.4], 31)]),
   // 10 SHE SHOUTS ACROSS THE ROAD
   S("tellhim", ls("j2") - 0.2, "noon", "coal", "down", 9,
-    [ls("j2") - 0.2, c([-0.4, 1.6, 10.0], [2.6, 1.15, 7.45], 42)], [ls("run"), c([0.15, 1.55, 9.6], [2.6, 1.12, 7.45], 39)]),
+    [ls("j2") - 0.2, c([-0.4, 1.6, 10.0], [2.6, 1.15, 7.45], 42)], [ls("run"), c([0.6, 1.48, 9.1], [2.6, 1.1, 7.45], 33)]),
   // 11 THEY RUN: a wide from down the road, both of them bolting away from the snowmen
   S("runwide", ls("run"), ["noon", "dusk"], "run", "none", 6,
     [ls("run"), c([0.4, 3.0, -8.5], [0.1, 1.0, 5.0], 54)], [ls("run") + 0.9, c([0.5, 2.8, -7.3], [0.2, 1.0, 4.3], 52)]),
@@ -178,17 +178,20 @@ export const SHOTS: ShotDef[] = [
     [ls("k1") - 0.35, c(H(0.2, 1.35, 3.6), H(0.55, 1.2, 0), 44)], [ls("t3") - 0.25, c(H(0.33, 1.3, 3.0), H(0.64, 1.2, 0), 41)]),
   // 20 SHE HEARS HIM: June on the stairs while the voice outside says it is Theo
   S("hear", ls("t3") - 0.25, "hall", "hall", "none", 9,
-    [ls("t3") - 0.25, c(H(0.75, 1.2, 2.7), H(-1.25, 0.92, 4.45), 40)], [ls("walk"), c(H(0.73, 1.19, 2.9), H(-1.26, 0.94, 4.45), 36)]),
-  // 20 SHE GOES TO IT: June crosses the hall toward the lock
+    [ls("t3") - 0.25, c(H(0.75, 1.2, 2.7), H(-1.25, 0.92, 4.45), 40)], [ls("t3") + 1.75, c(H(0.73, 1.19, 2.9), H(-1.26, 0.94, 4.45), 34)]),
+  // 21 THE SHADOW: it is still standing there while it asks to be let in
+  S("shadow", ls("t3") + 1.75, "hall", "hall", "none", 12,
+    [ls("t3") + 1.75, c(H(0.46, 1.3, 2.2), H(0.73, 1.25, 0), 30)], [ls("walk"), c(H(0.5, 1.27, 1.95), H(0.75, 1.22, 0), 27)]),
+  // 22 SHE GOES TO IT: June crosses the hall toward the lock
   S("walk", ls("walk"), "hall", "hall", "none", 10,
     [ls("walk"), c(H(1.45, 1.3, 3.9), H(-0.5, 1.0, 1.4), 44)], [ls("walk") + 1.9, c(H(1.35, 1.3, 3.5), H(-0.3, 1.0, 1.1), 42)]),
-  // 21 AT THE LOCK: her hand going up, the shadow still there, and the text lands
+  // 23 AT THE LOCK: her hand going up, the shadow still there, and the text lands
   S("lock", ls("walk") + 1.9, "hall", "hall", "none", 8,
     [ls("walk") + 1.9, c(H(-0.6, 1.35, 2.9), H(0.45, 1.1, 0.4), 42)], [ls("readtext") + 1.9, c(H(-0.45, 1.32, 2.5), H(0.45, 1.12, 0.4), 38)]),
-  // 22 THE GLASS: while he reads "the real Theo is still outside", the shadow is still standing in it
+  // 24 THE GLASS: while he reads "the real Theo is still outside", the shadow is still standing in it
   S("glass", ls("readtext") + 1.9, "hall", "hall", "none", 11,
-    [ls("readtext") + 1.9, c(H(0.42, 1.3, 2.4), H(0.68, 1.2, 0), 34)], [ls("reveal"), c(H(0.5, 1.28, 1.95), H(0.7, 1.2, 0), 30)]),
-  // 23 THE PORCH, then the vote over it: the figure at the door and the coal-eyed snowman beside it
+    [ls("readtext") + 1.9, c(H(0.52, 1.28, 1.8), H(0.76, 1.24, 0), 25)], [ls("reveal"), c(H(0.55, 1.26, 1.6), H(0.78, 1.22, 0), 22)]),
+  // 25 THE PORCH, then the vote over it: the figure at the door and the coal-eyed snowman beside it
   S("porch", ls("reveal"), "night", "porch", "down", 10,
     [ls("reveal"), c([1.6, 1.25, -2.9], [7.4, 1.0, 0.2], 40)], [ls("vote"), c([2.3, 1.3, -2.6], [7.3, 1.6, 0.45], 42)],
     [END_T, c([2.6, 1.35, -2.35], [7.3, 1.8, 0.48], 42)]),
