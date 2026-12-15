@@ -13,7 +13,8 @@ START=$(date +%s)
 npx remotion render src/index.ts "$COMP" "out/$COMP.mp4" --gl=angle --props='{"audio":true}' --crf=18 --concurrency=6 $EXTRA
 echo "render took $(( $(date +%s) - START )) s"
 cd "$ROOT"
-cp "studio/out/$COMP.mp4" "$EP/final.mp4"
+# loudness for Reels/Shorts: -14 LUFS integrated, -1.5 dBTP; video stream copied untouched
+ffmpeg -y -loglevel error -i "studio/out/$COMP.mp4" -c:v copy -af loudnorm=I=-14:TP=-1.5:LRA=11 -ar 48000 -c:a aac -b:a 192k -movflags +faststart "$EP/final.mp4"
 # review copies: 540p preview + one frame every 3 s as a contact sheet
 ffmpeg -y -loglevel error -i "$EP/final.mp4" -vf scale=540:-2 -c:v libx264 -crf 30 -preset veryfast -c:a aac -b:a 64k "out-shared/${COMP}_preview.mp4"
 ffmpeg -y -loglevel error -i "$EP/final.mp4" -vf "fps=1/3,scale=270:-2,tile=8x4" -frames:v 1 "out-shared/${COMP}_sheet.jpg"
