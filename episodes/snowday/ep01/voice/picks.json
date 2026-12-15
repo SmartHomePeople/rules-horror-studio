@@ -220,22 +220,22 @@
   }
  },
  "n8": {
-  "take": "n8_2.wav",
+  "take": "n8_0.wav",
   "all": {
    "n8_0.wav": {
     "err": 0.0,
     "dead": 0.0,
-    "dur": 1.24
+    "dur": 1.83
    },
    "n8_1.wav": {
     "err": 0.0,
     "dead": 0.0,
-    "dur": 1.2
+    "dur": 1.73
    },
    "n8_2.wav": {
     "err": 0.0,
     "dead": 0.0,
-    "dur": 1.34
+    "dur": 1.72
    }
   }
  },
@@ -319,6 +319,26 @@
    }
   }
  },
+ "readtext": {
+  "take": "readtext_1.wav",
+  "all": {
+   "readtext_0.wav": {
+    "err": 0.0,
+    "dead": 0.66,
+    "dur": 4.46
+   },
+   "readtext_1.wav": {
+    "err": 0.0,
+    "dead": 0.54,
+    "dur": 4.64
+   },
+   "readtext_2.wav": {
+    "err": 0.0,
+    "dead": 0.72,
+    "dur": 4.93
+   }
+  }
+ },
  "n9c": {
   "take": "n9c_2.wav",
   "all": {
@@ -339,23 +359,43 @@
    }
   }
  },
- "n10": {
-  "take": "n10_1.wav",
+ "n10a": {
+  "take": "n10a_1.wav",
   "all": {
-   "n10_0.wav": {
+   "n10a_0.wav": {
     "err": 0.0,
-    "dead": 0.88,
-    "dur": 3.73
+    "dead": 0.0,
+    "dur": 2.85
    },
-   "n10_1.wav": {
+   "n10a_1.wav": {
     "err": 0.0,
-    "dead": 0.52,
-    "dur": 3.14
+    "dead": 0.0,
+    "dur": 2.92
    },
-   "n10_2.wav": {
+   "n10a_2.wav": {
     "err": 0.0,
-    "dead": 0.72,
-    "dur": 3.34
+    "dead": 0.0,
+    "dur": 2.85
+   }
+  }
+ },
+ "n10b": {
+  "take": "n10b_1.wav",
+  "all": {
+   "n10b_0.wav": {
+    "err": 0.0,
+    "dead": 0.56,
+    "dur": 4.02
+   },
+   "n10b_1.wav": {
+    "err": 0.0,
+    "dead": 0.42,
+    "dur": 3.44
+   },
+   "n10b_2.wav": {
+    "err": 0.0,
+    "dead": 0.4,
+    "dur": 3.08
    }
   }
  }

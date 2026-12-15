@@ -79,50 +79,64 @@
  {
   "id": "n8",
   "s": 31.92,
-  "e": 33.26,
+  "e": 33.75,
   "voice": "narrator",
-  "text": "She counted them again."
+  "text": "She counted the snowmen again."
  },
  {
   "id": "count",
-  "s": 33.56,
-  "e": 35.4,
+  "s": 34.05,
+  "e": 35.89,
   "voice": "narrator",
   "text": "One... two... three."
  },
  {
   "id": "n9",
-  "s": 36.55,
-  "e": 37.16,
+  "s": 37.04,
+  "e": 37.65,
   "voice": "narrator",
   "text": "Four."
  },
  {
   "id": "t3",
-  "s": 40.16,
-  "e": 43.65,
+  "s": 40.65,
+  "e": 44.14,
   "voice": "theo",
   "text": "June, it's me, Theo. I'm freezing. Please let me in."
  },
  {
   "id": "n9b",
-  "s": 43.95,
-  "e": 45.44,
+  "s": 44.44,
+  "e": 45.93,
   "voice": "narrator",
   "text": "She knew that voice."
  },
  {
+  "id": "readtext",
+  "s": 46.59,
+  "e": 51.23,
+  "voice": "narrator",
+  "text": "June. Don't open the door. The real Theo is still outside."
+ },
+ {
   "id": "n9c",
-  "s": 49.0,
-  "e": 49.93,
+  "s": 52.08,
+  "e": 53.01,
   "voice": "narrator",
   "text": "So who knocked?"
  },
  {
-  "id": "n10",
-  "s": 50.9,
-  "e": 54.04,
+  "id": "n10a",
+  "s": 53.66,
+  "e": 56.58,
   "voice": "narrator",
-  "text": "Open it, or keep it locked? Comment A or B."
+  "text": "Comment A to open the door and let Theo in."
+ },
+ {
+  "id": "n10b",
+  "s": 56.68,
+  "e": 60.12,
+  "voice": "narrator",
+  "text": "Or comment B to keep it locked. You decide their fate."
  }
 ]
