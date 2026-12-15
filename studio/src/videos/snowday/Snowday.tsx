@@ -74,7 +74,7 @@ const RED = /^(three|footprints|never|face|four|home|freezing|door|locked)$/i;
 
 const Caption: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const w = WORDS.find((x, i) => t >= x.s - 0.03 && t < (WORDS[i + 1] && WORDS[i + 1].s - x.e < 0.35 ? WORDS[i + 1].s - 0.03 : x.e + 0.12));
-  if (!w) return null;
+  if (!w || w.line === "n7") return null; // the vote card already shows the question: no captions on top of it
   const age = f - Math.round((w.s - 0.03) * FPS), pop = interpolate(age, [0, 3], [0.82, 1], { extrapolateRight: "clamp" });
   const word = w.w.replace(/[",.?!]/g, "").replace(/\.\.\./g, "");
   const theo = /^t\d/.test(w.line ?? "");

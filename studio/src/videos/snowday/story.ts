@@ -113,22 +113,27 @@ export const SHOTS: ShotDef[] = [
     [ls("run"), c([2.3, 1.35, -18.5], [0.3, 1.3, 0.0], 44)], [ls("gone"), c([2.2, 1.4, -17.6], [0.8, 1.6, -4.0], 46)]),
   // 14 THE FOOTPRINTS STOP: at snow level along the trail to where it ends; his phone in the last print
   S("prints", ls("gone"), "night", "gone", "none", 12,
-    [ls("gone"), c([2.9, 0.75, -14.6], [0.9, 0.1, -6.5], 40)], [ls("night"), c([2.0, 0.42, -12.4], [1.3, 0.05, -9.6], 42)]),
+    [ls("gone"), c([2.9, 0.75, -14.6], [0.9, 0.1, -6.5], 40)], [ls("buzz1") - 0.3, c([2.2, 0.7, -12.9], [1.3, 0.05, -9.4], 42)],
+    [ls("night"), c([1.85, 0.95, -11.75], [1.42, 0.0, -10.62], 40)]),
   // 15 NIGHT: the street from high up; windows light house by house, Theo's stays dark
   S("night", ls("night"), "night", "night", "down", 0,
     [ls("night"), c([0.4, 7.4, 33], [0.6, 1.6, -8], 54)], [ls("inside"), c([0.4, 7.0, 31], [0.6, 1.6, -8], 54)]),
   // 16 INSIDE: the hallway, June on the stairs, the red door with the frosted window
   S("hall", ls("inside"), "hall", "hall", "none", 8,
-    [ls("inside"), c(H(0.35, 1.45, 5.75), H(-0.1, 1.15, 0), 50)], [ls("k1") - 0.15, c(H(0.35, 1.42, 5.35), H(-0.1, 1.15, 0), 50)]),
+    [ls("inside"), c(H(-1.45, 1.6, 6.25), H(-0.95, 0.95, 1.6), 50)], [ls("k1") - 0.15, c(H(-1.35, 1.55, 5.95), H(-0.9, 0.97, 1.6), 46)]),
   // 16b THE KNOCK: closer on the door and the frosted glass
   S("door", ls("k1") - 0.15, "hall", "hall", "none", 10,
-    [ls("k1") - 0.15, c(H(0.25, 1.35, 3.4), H(0.35, 1.25, 0), 42)], [ls("walk"), c(H(0.25, 1.32, 2.6), H(0.4, 1.25, 0), 40)]),
+    [ls("k1") - 0.15, c(H(0.2, 1.35, 3.6), H(0.55, 1.2, 0), 44)], [ls("walk"), c(H(0.35, 1.3, 2.9), H(0.66, 1.2, 0), 40)]),
   // 17 THEO'S TEXT: June walks to the door and reaches for the lock
   S("walk", ls("walk"), "hall", "hall", "none", 10,
-    [ls("walk"), c(H(1.45, 1.3, 3.9), H(-0.5, 1.0, 1.4), 44)], [ls("reveal"), c(H(1.35, 1.3, 3.3), H(-0.2, 1.05, 0.9), 40)]),
+    [ls("walk"), c(H(1.45, 1.3, 3.9), H(-0.5, 1.0, 1.4), 44)], [ls("walk") + 2.0, c(H(1.35, 1.3, 3.5), H(-0.3, 1.0, 1.1), 42)]),
+  // 17b AT THE LOCK: June in profile at the door, the shadow still in the frosted glass beside her; the text lands
+  S("lock", ls("walk") + 2.0, "hall", "hall", "none", 8,
+    [ls("walk") + 2.0, c(H(-0.6, 1.35, 2.9), H(0.45, 1.1, 0.4), 42)], [ls("reveal"), c(H(-0.45, 1.32, 2.5), H(0.45, 1.12, 0.4), 38)]),
   // 18-19 THE PORCH, then the vote over it: the figure at the door, the snowman behind it, untouched snow on the steps
   S("porch", ls("reveal"), "night", "porch", "down", 10,
-    [ls("reveal"), c([1.6, 1.25, -2.9], [7.4, 1.0, 0.2], 40)], [END_T, c([3.1, 1.25, -2.0], [7.45, 1.05, 0.25], 34)]),
+    [ls("reveal"), c([1.6, 1.25, -2.9], [7.4, 1.0, 0.2], 40)], [ls("vote"), c([2.3, 1.3, -2.6], [7.3, 1.6, 0.45], 42)],
+    [END_T, c([2.6, 1.35, -2.35], [7.3, 1.8, 0.48], 42)]),  // figure + snowman sit below the vote card, the head turn stays in view
 ];
 export const SHOT_START = SHOTS.map((s, i) => (i === 0 ? 0 : Math.round(s.t0 * FPS)));
 export const shotAt = (f: number) => {

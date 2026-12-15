@@ -1,26 +1,53 @@
-# SNOW DAY, Episode 2: both branches (pick by the Ep1 majority vote)
+# SNOW DAY, Part 2: both branches (made after the Part 1 vote)
 
-Hook rule: the first line is a paradox, said at frame 0 over a striking image. Same cast, same street, same look.
+Format: same as Part 1 v2.
+- 50–60 s, with the hook in the first 2 s.
+- Rules arrive as texts.
+- No counters or badges. End on the A/B card.
 
-## If A wins: June opens the door for Theo  (counter goes 4/4 -> 3/4)
-- **Hook:** "June opened the door, and Theo walked in. But Theo's boots left no prints in the snow."
-- Theo is cold, quiet and smiling too much. He never takes his hat off. Pip won't stand next to him.
-- June checks the porch: the snowman is gone. Only a ring of flattened snow and two lumps of coal.
-- Theo's mum calls: "Is Theo with you? He's been asleep upstairs all evening."
-- June turns around. The kitchen is empty, the back door is open, and the snow on the floor is falling up.
-- Pip is gone. **3/4 HOME.**
-- **Vote:** A: follow the prints-that-aren't-there into the yard. B: read rule six, the torn-off one, that Mo found.
+## The truth (canon: never stated outright, and every clue must agree with it)
+- The fourth snowman built itself. At dusk it took Theo's place, and Theo became a snowman.
+- The coal-eyed snowman beside June's door **is Theo**. Its head turns toward the lens at the end of Part 1 because
+  Theo is trying to look at June.
+- The thing at the door wears Theo's voice. Theo's phone lies in the street where his prints stop. The text "THE REAL
+  THEO IS STILL OUTSIDE" was typed by Theo, inside the snowman, before he lost his hands.
+- So the clue leans B, keep it locked, and it is right. The snowman everyone feared is the victim.
+- Mom's unfinished rule ends: "If anyone knocks after dark, count the snowmen first."
 
-## If B wins: June takes Pip to the basement  (counter stays 4/4, but Theo is still outside)
-- **Hook:** "The basement in June's house has one window. In the morning, something had drawn a face on it."
-- They hide until the snow stops rising. Knocking upstairs, then footsteps, then nothing.
-- Dawn: the street is quiet. Every snowman on Maple Street has been turned to face June's house.
-- Theo is found sitting in his own front yard, frozen solid and smiling, with coal where his eyes were. He doesn't
-  remember the night. He keeps asking for a carrot.
-- Mo knocks: their blank card has new writing on it overnight. Rule seven.
-- **Vote:** A: read Mo's rule seven aloud. B: burn Mo's card in the fireplace.
+## Hook options (frame 0)
+- A won: a front door swinging open onto falling snow, and "She opened it."
+- B won: the porch at dawn, with prints leading away from the door for the first time, and "In the morning, the
+  knocking had stopped."
+
+## If A wins: June opens the door
+1. The door opens. Theo stands there, smiling and snow-dusted. "Thanks, June." The voice is perfect.
+2. Snow on his shoulders doesn't melt indoors. He never blinks. **Show it; don't say it.**
+3. June glances past him. The porch snowman's head is turned toward her, and one coal eye is pressed into the snow like
+   a tear.
+4. Her phone buzzes. It is Mom, finishing the rule: "If anyone knocks after dark, count the snowmen first."
+5. Through the window: two snowmen in the yard, the fourth at the driveway, and one on the porch. That is four.
+   One is missing, and the one missing is the one standing in her hall.
+6. "Theo" closes the door behind himself. Click.
+7. **Vote:**
+   - A: run out to the porch snowman.
+   - B: lock herself in the bathroom and call Mom.
+
+## If B wins: June keeps it locked
+1. The knocks stop. Silence. The shadow in the frosted glass doesn't leave; it just stops moving.
+2. The phone buzzes. It is Mom, finishing the rule: "If anyone knocks after dark, count the snowmen first."
+3. June counts from the window: one, two, three, and the one at the end of the drive. The fourth is gone.
+4. The shadow in the glass is gone too. On the porch only the coal-eyed snowman is left, and under its stick arm hangs
+   Theo's blue cap.
+5. Dawn: prints lead from the porch down the street to Theo's house. His bedroom light is on.
+6. **Vote:**
+   - A: dig the porch snowman out.
+   - B: go to Theo's house and see who's home.
 
 ## Production notes
-- Reuse world.ts unchanged; new stages: `basement` (one window, warm bulb), `kitchen` (cutaway set, no full interior).
-- New faces for Theo: `grin` with closed lids (frozen), plus coal-eye stickers drawn on the card.
-- Keep 85-95 s; end on the vote card; the counter animates if anyone is lost.
+- Reuse world.ts, the hall set, the porch stage and the phone banner.
+- New stages and props:
+  - `porch_open` (the door swung in, cold light);
+  - `dawn` (the noon preset, desaturated);
+  - Theo's cap prop on S1.
+- The new face for "Theo" at the door is a `grin` that never blinks: set blink off in the card options.
+- Sound: carry over the Part 1 bed; the knocks and drone are motifs.

@@ -332,7 +332,7 @@ const castFor = (stage: string, shot: string, t: number): Pose[] => {
     }
     case "run": return t < ls("gone") ? [walker("theo", THEO_RUN, t, 0.85, "shock")] : [];
     case "hall": {
-      if (shot === "walk") {
+      if (shot === "walk" || shot === "lock") {
         const a = walkAt(JUNE_WALK, t);
         if (!a.done) return [walker("june", JUNE_WALK, t, 0.5, "nervous")];
         const reach = smooth((t - (JUNE_WALK.t0 + 1.9)) / 0.5) * (1 - smooth((t - ls("theotext") - 0.1) / 0.25));
