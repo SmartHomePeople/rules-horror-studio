@@ -27,7 +27,7 @@ const { renderStill, selectComposition } = await import("@remotion/renderer");
 const t0 = Date.now();
 const serveUrl = await bundle({ entryPoint: entry, publicDir: path.join(root, "public") });
 console.log(`bundled in ${((Date.now() - t0) / 1000).toFixed(1)} s`);
-const chromiumOptions = { gl: "angle" };
+const chromiumOptions = { gl: process.env.STILLS_GL || "angle" };
 const composition = await selectComposition({ serveUrl, id: compId, chromiumOptions });
 fs.mkdirSync(path.dirname(path.resolve(root, outPrefix)), { recursive: true });
 try {
