@@ -334,10 +334,13 @@ seconds, and the porch reveal lands while they're still deciding.
   - Narrators: Onyx (deepest, about 90 Hz after -1.5 st) read too fast (3.45 words/s, sentence gaps of only 0.28 s).
     George, Lewis and Fenrir paced naturally (about 2.8–2.9 words/s, sentence gaps of 0.4–0.55 s).
   - Theo: all three candidates sat at 139–155 Hz, which is adult. A kid is about 230–300 Hz.
-- **Voice lab, round 2:**
-  - Narrator: Onyx low, read slower and calmer (lower cfg), against Lewis at -2 st.
-  - Theo: bright female references with a kid-style read, shifted up 4–5 st. Formants rise too, which reads as a
-    smaller, younger voice.
+- **Voice lab, round 2 (measured) and the picks:**
+  - **Narrator: Lewis, -2 st, slow read (cfg 0.3).** A low male voice (median 110 Hz) with the widest pitch range,
+    a natural 2.7 words/s and a real 0.6 s breath between sentences: calm, deliberate and a little menacing. Onyx
+    stayed rushed (3.45 words/s) even with the slower setting.
+  - **Theo: Sky, +5 st.** Median 225 Hz, which is a boy's pitch (Heart and Bella at +4 st landed at 270–290 Hz and
+    read as a girl), and the smoothest flow (3.1 words/s with no stray gaps; the others were choppy at 2.1 words/s).
+  - Samples are in `out-shared/voice_lab/`, so you can overrule by ear.
 
 ## Production checklist
 
