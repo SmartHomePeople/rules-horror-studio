@@ -438,7 +438,7 @@ export class SnowWorld {
     this.theoGlass.color.set("#5b6f96").lerp(new THREE.Color("#2a3150"), lamps); // Theo's house stays dark
     this.pools.opacity = 0.75 * lamps;
     // ---- snowmen by stage ----
-    const st = s.stage, noonOn = !["june_card", "kids", "crowd"].includes(st), dusky = ["dusk", "night", "porch", "night_porch"].includes(st);
+    const st = s.stage, noonOn = !["june_card", "kids", "crowd", "street"].includes(st), dusky = ["dusk", "night", "porch", "night_porch"].includes(st);
     this.snowmen[0].g.visible = noonOn || st === "crowd";
     this.snowmen[1].g.visible = this.snowmen[2].g.visible = noonOn || st === "crowd";
     this.snowmen[0].g.rotation.y = dusky ? S1_TURNED_YAW : SNOWMEN[0].yaw;

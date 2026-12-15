@@ -25,7 +25,7 @@ const makeBloom = () => {
   return b;
 };
 /** depth of field per shot: blur-disc radius in px at infinity (1080x1920) */
-const DOF: Record<string, number> = { hook: 4, card: 14, kids: 12, noon: 6, coal: 14, count: 8, fourth: 14, turned: 12, lights: 6, knock: 12, porch: 14, up: 8, vote: 0 };
+const DOF: Record<string, number> = { hook: 4, card: 14, rule_face: 12, rule_house: 8, card_end: 14, kids: 12, noon: 6, coal: 14, count: 8, fourth: 14, turned: 12, lights: 6, knock: 12, porch: 14, up: 8, vote: 0 };
 const fwd = new THREE.Vector3(), fpt = new THREE.Vector3();
 
 const Inner: React.FC = () => {

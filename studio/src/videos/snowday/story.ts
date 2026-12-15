@@ -59,6 +59,15 @@ export const SHOTS: ShotDef[] = [
   // 2 THE CARD: June on her porch with the card (the rules card overlay takes the screen)
   { id: "card", from: "card", light: "noon", snow: "down", stage: "june_card",
     cams: [c([2.2, 1.5, -0.4], [7.0, 2.3, -0.9], 38), c([3.3, 1.45, -0.6], [7.0, 2.2, -0.9], 34)] },
+  // 2b RULE 2: a blank snowman face, low in frame under the card (slow push)
+  { id: "rule_face", from: "r2", light: "noon", snow: "down", stage: "crowd",
+    cams: [c([-2.9, 1.5, 7.7], [-5.4, 1.95, 7.5], 36), c([-3.5, 1.5, 7.6], [-5.4, 1.95, 7.5], 32)] },
+  // 2c RULES 4-5: June's house from the road, the driveway empty (for now)
+  { id: "rule_house", from: "r4", light: "noon", snow: "down", stage: "street",
+    cams: [c([0.6, 1.5, -8.5], [8.0, 2.9, -1.5], 38), c([1.4, 1.5, -7.6], [8.0, 2.9, -1.5], 36)] },
+  // 2d RULE 6: back on June, closer
+  { id: "card_end", from: "r6", light: "noon", snow: "down", stage: "june_card",
+    cams: [c([3.4, 1.45, -0.7], [7.0, 1.95, -0.9], 34), c([4.0, 1.42, -0.75], [7.0, 1.9, -0.9], 32)] },
   // 3 THE KIDS: the four of them in the road, camera tracks across
   { id: "kids", from: "kids1", light: "noon", snow: "down", stage: "kids",
     cams: [c([-0.5, 1.25, 10.8], [-0.3, 0.95, 2.3], 38), c([0.5, 1.2, 10.3], [0.2, 0.95, 2.3], 38)] },
