@@ -73,12 +73,13 @@ const outline = (px: number, col = "#000") => {
 };
 
 const Caption: React.FC<{ t: number; f: number }> = ({ t, f }) => {
+  const cardOn = t > ls("card") + 0.4 && t < le("r6") + 0.9; // keep clear of the rules card
   const w = WORDS.find((x, i) => t >= x.s - 0.03 && t < (WORDS[i + 1] && WORDS[i + 1].s - x.e < 0.35 ? WORDS[i + 1].s - 0.03 : x.e + 0.12));
   if (!w) return null;
   const age = f - Math.round((w.s - 0.03) * FPS), pop = interpolate(age, [0, 3], [0.82, 1], { extrapolateRight: "clamp" });
   const red = /^(never|face|four|up|basement|outside|closer)/i.test(w.w.replace(/[^a-z]/gi, ""));
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1180 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: cardOn ? 1330 : 1180 }}>
       <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, color: red ? "#ff5a5a" : "#ffffff", textShadow: outline(6), transform: `scale(${pop})`,
         letterSpacing: 1, textTransform: "uppercase" }}>{w.w.replace(/[",]/g, "")}</div>
     </AbsoluteFill>
