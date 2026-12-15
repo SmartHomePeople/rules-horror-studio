@@ -1,0 +1,8 @@
+node_modules/
+.venv/
+.remotion-tmp/
+out/
+*.mp4
+*.wav
+references/
+.DS_Store
