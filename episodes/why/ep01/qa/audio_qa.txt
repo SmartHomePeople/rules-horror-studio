@@ -1,0 +1,42 @@
+AUDIO QA final.mp4
+DECODED 63.51 s mono @ 48000 Hz
+
+== LEVEL ==
+INTEGRATED -14.1 LUFS   (target -14.0 LUFS)
+RANGE      1.7 LU
+TRUE PEAK  -2.4 dBFS   (ceiling -1.0 dBTP)
+VERDICT loudness is 0.1 LU under target  (ok)
+SAMPLE PEAK +0.54 dBFS
+CLIPPED SAMPLES 1156  <-- FIX
+  NOTE a low-bitrate preview copy can overshoot on decode even when the master is clean.
+  Check the deliverable itself before treating this as a mix defect.
+
+== SILENCE ==
+DIGITAL-SILENCE runs >=0.2 s below -60 dB: 0
+NEAR-SILENCE runs >=0.2 s below -45 dB: 0
+
+== NOISE FLOOR ==
+quietest 10% of the file: 60-340 Hz +28.0 dB, 2-20 kHz +0.4 dB
+HISS MARGIN low band is +27.7 dB above the high band
+  (ok) the quiet passages are low-frequency room, not hiss.
+
+== VOICE AGAINST THE BED ==
+measured from stems: voice.wav against bed.wav
+  n6          22.05s margin  +2.6 dB  <-- FIX
+  n13         56.79s margin  +5.0 dB  <-- FIX
+  n11         48.63s margin  +5.6 dB  <-- FIX
+  n7          29.07s margin  +5.7 dB  <-- FIX
+  n12         54.53s margin  +5.8 dB  <-- FIX
+  n9          35.43s margin  +6.0 dB  <-- FIX
+  n10         45.74s margin  +6.4 dB  <-- thin
+  n8          33.31s margin  +7.6 dB  <-- thin
+  n5          18.76s margin  +8.9 dB  <-- thin
+  n1           0.00s margin  +9.3 dB
+  n4          14.09s margin  +9.6 dB
+  n3          11.65s margin +10.2 dB
+  n2           3.48s margin +10.6 dB
+WORST LINE n6 at +2.6 dB over the bed; median +6.4 dB
+  guide: under +6 dB the bed competes with the words; +9 dB and up is comfortable.
+
+SPEECH COVERAGE 96% of the running time
+DEAD AIR 4%

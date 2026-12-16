@@ -87,7 +87,7 @@ const GROUPS: Grp[] = (() => {
   return out;
 })();
 const Caption: React.FC<{ t: number }> = ({ t }) => {
-  const g = GROUPS.find((x, i) => t >= x.s - 0.04 && t < (GROUPS[i + 1] && GROUPS[i + 1].s - x.e < 0.3 ? GROUPS[i + 1].s - 0.04 : x.e + 0.1));
+  const g = GROUPS.find((x, i) => { const nx = GROUPS[i + 1], end = Math.max(x.e + 0.1, x.s + 0.3); return t >= x.s - 0.04 && t < (nx ? Math.min(end, nx.s - 0.04) : end); });
   if (!g) return null;
   return (
     <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1560 }}>
@@ -103,12 +103,13 @@ export const WhyShort: React.FC = () => {
   const dark = f >= TOTAL - BLACK;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ filter: blur > 0.02 ? `blur(${(blur * 26).toFixed(1)}px)` : undefined }}>
+      <AbsoluteFill style={{ filter: blur > 0.02 ? `blur(${(blur * 70).toFixed(1)}px) brightness(${(1 + 0.5 * blur).toFixed(2)})` : undefined }}>
         <ThreeCanvas width={1080} height={1920} {...(dpr ? { dpr } : {})} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
           camera={{ fov: 40, near: 0.05, far: 1500 }}>
           <Inner />
         </ThreeCanvas>
       </AbsoluteFill>
+      {blur > 0.02 && <AbsoluteFill style={{ background: `rgba(244,240,232,${(0.8 * blur).toFixed(2)})`, pointerEvents: "none" }} />}
       {P.overlays !== false && !dark && <Caption t={t} />}
       {dark && <AbsoluteFill style={{ background: "#000" }} />}
       {P.audio && <Audio src={staticFile("why/voice.wav")} />}

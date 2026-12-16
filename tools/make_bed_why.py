@@ -45,7 +45,7 @@ mus += np.stack([room, np.roll(room, 1700)], 1)
 # ---- score: a low tense drone that rises slowly and never resolves, plus a sparse sub pulse ----
 n = N; t_ = tt; u = t_ / END
 drone = (np.sin(2 * np.pi * 55 * t_) + 0.5 * np.sin(2 * np.pi * 82.4 * t_ + 0.3 * np.sin(2 * np.pi * 0.17 * t_)) + 0.22 * lp(rng.standard_normal(n), 300)) * np.clip(t_ / 2.5, 0, 1) * (0.55 + 0.7 * u)
-mus += (drone / rms(drone) * db(-31))[:, None]
+mus += (drone / rms(drone) * db(-34))[:, None]
 def thud(f=70, dur=0.5, r=0.09):
     k = int(dur * SR); x = np.arange(k) / SR; return np.sin(2 * np.pi * f * x) * np.exp(-x / r) + 0.3 * lp(rng.standard_normal(k), 500) * np.exp(-x / 0.02)
 def mixs(*xs):
@@ -68,7 +68,7 @@ seams = [ev["s"] - 0.02 for ev in T["events"] if ev["id"] in ("n2", "n3", "n4", 
 seams += [T["cut1"]] if "cut1" in T else [0.8]
 for sm in seams: put(sfx, whoosh(), sm - 0.14, db(-21), 0.0)
 th = wt("n6", "stops")
-put(sfx, mixs(thud(48, 1.4, 0.3), crunch(0.5, 500, 5000, 0.08)), th - 0.02, db(-5))               # the rigid stop: sudden, short, hard
+put(sfx, mixs(thud(48, 1.4, 0.3), crunch(0.5, 500, 5000, 0.08)), th - 0.02, db(-9))               # the rigid stop: sudden, short, hard
 tk = E["n7"]["s"] + 0.5
 put(sfx, crunch(1.9, 200, 3000, 0.8), tk, db(-12))                                         # the long stop: a slower, softer crumple
 put(sfx, thud(40, 1.8, 0.5), tk, db(-18))
@@ -89,7 +89,7 @@ for ev in T["events"]:
     if "voice" in ev:
         a, b = int((ev["s"] - 0.12) * SR), int((ev["e"] + 0.25) * SR); voice[max(0, a):b] = 0.0
 k = int(0.12 * SR); voice = np.convolve(voice, np.ones(k) / k, "same")
-mus_g = db(-4) + (1 - db(-4)) * voice; sfx_g = db(-8) + (1 - db(-8)) * voice
+mus_g = db(-7) + (1 - db(-7)) * voice; sfx_g = db(-15) + (1 - db(-15)) * voice
 mix = mus * mus_g[:, None] + sfx * sfx_g[:, None]
 pk = np.abs(mix).max(); mix = mix * min(1.0, db(-3) / pk)
 pcm = (np.clip(mix, -1, 1) * 32767).astype("<i2")

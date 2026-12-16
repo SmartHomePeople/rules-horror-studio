@@ -1,4 +1,142 @@
 {
- "facts": {},
- "events": []
+ "facts": {
+  "crash_nose_crushes": "crash_nose_crushes",
+  "strong_is_safe_1952": "strong_is_safe_1952",
+  "cage_and_crush": "cage_and_crush",
+  "sounds_backwards": "sounds_backwards",
+  "body_keeps_moving": "body_keeps_moving",
+  "stop_speed_hurts": "stop_speed_hurts",
+  "longer_stop_less_force": "longer_stop_less_force",
+  "worked_example": "worked_example",
+  "w111_1959": "w111_1959"
+ },
+ "events": [
+  {
+   "id": "hook",
+   "actor": "narrator",
+   "requires": [],
+   "delivers": [
+    "crash_nose_crushes"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "era",
+   "actor": "narrator",
+   "requires": [],
+   "delivers": [
+    "strong_is_safe_1952"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "opp",
+   "actor": "narrator",
+   "requires": [
+    "strong_is_safe_1952"
+   ],
+   "delivers": [
+    "cage_and_crush"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "back",
+   "actor": "narrator",
+   "requires": [
+    "cage_and_crush"
+   ],
+   "delivers": [
+    "sounds_backwards"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "phys",
+   "actor": "narrator",
+   "requires": [
+    "cage_and_crush"
+   ],
+   "delivers": [
+    "body_keeps_moving"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "hurt",
+   "actor": "narrator",
+   "requires": [
+    "body_keeps_moving"
+   ],
+   "delivers": [
+    "stop_speed_hurts"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "room",
+   "actor": "narrator",
+   "requires": [
+    "stop_speed_hurts",
+    "cage_and_crush"
+   ],
+   "delivers": [
+    "longer_stop_less_force"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "nums",
+   "actor": "narrator",
+   "requires": [
+    "longer_stop_less_force"
+   ],
+   "delivers": [
+    "worked_example"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "w111",
+   "actor": "narrator",
+   "requires": [
+    "longer_stop_less_force",
+    "worked_example"
+   ],
+   "delivers": [
+    "w111_1959"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "end",
+   "actor": "narrator",
+   "requires": [
+    "w111_1959",
+    "stop_speed_hurts"
+   ],
+   "delivers": [],
+   "to": [
+    "*"
+   ]
+  }
+ ]
 }
