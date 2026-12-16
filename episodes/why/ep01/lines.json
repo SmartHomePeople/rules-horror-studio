@@ -1,0 +1,71 @@
+{
+ "speed": 1.06,
+ "default_voice": "af_heart",
+ "lines": [
+  {
+   "id": "n1",
+   "text": "He designed a car with a nose built to crush like a drinks can.",
+   "pause": 0.12
+  },
+  {
+   "id": "n2",
+   "text": "You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend.",
+   "pause": 0.14
+  },
+  {
+   "id": "n3",
+   "text": "But one engineer did the exact opposite.",
+   "pause": 0.1
+  },
+  {
+   "id": "n4",
+   "text": "He wanted the middle of the car to stay strong, while the front and back were designed to crush.",
+   "pause": 0.14
+  },
+  {
+   "id": "n5",
+   "text": "It sounds backwards. Half a car designed to fall apart.",
+   "pause": 0.14
+  },
+  {
+   "id": "n6",
+   "text": "When a car hits a wall, the car stops. You don't. Your body keeps flying forward until something inside the car stops it.",
+   "pause": 0.14
+  },
+  {
+   "id": "n7",
+   "text": "So he gave the front room to crush, stretching the stop over a longer distance.",
+   "pause": 0.1
+  },
+  {
+   "id": "n8",
+   "text": "The faster you stop, the harder the hit.",
+   "pause": 0.12
+  },
+  {
+   "id": "n9",
+   "text": "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight.",
+   "pause": 0.14
+  },
+  {
+   "id": "n10",
+   "text": "Ten times the distance, one-tenth the force.",
+   "pause": 0.14
+  },
+  {
+   "id": "n11",
+   "text": "In 1959, Mercedes introduced the W111, built around this very idea.",
+   "pause": 0.1
+  },
+  {
+   "id": "n12",
+   "text": "The engineer was Béla Barényi.",
+   "pause": 0.12
+  },
+  {
+   "id": "n13",
+   "text": "He didn't make cars safer by making them impossible to break. He made them safer by deciding exactly how they should",
+   "pause": 0.0
+  }
+ ]
+}
