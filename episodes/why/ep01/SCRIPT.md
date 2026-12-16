@@ -7,7 +7,7 @@ Status: **SCRIPT FOR APPROVAL. Nothing rendered.**
 
 ## Narration v2 (191 words, target ~3 w/s = ~64 s). Owner's rewrite, trimmed for length and fact
 
-One narrator voice only. No other character speaks; the boss is a picture, never a voice.
+One narrator voice only. No other character speaks. The boss is a picture; the narrator says "The boss says," (n5) then the line (n5b, louder and sharper, same voice) while the boss's mouth opens once per word. The boss scene is dramatised and unsourced.
 
 | id | text | words |
 |---|---|---|
@@ -19,7 +19,7 @@ One narrator voice only. No other character speaks; the boss is a picture, never
 | n6 | When a car hits a wall, the car stops. You don't. Your body keeps flying forward until something inside the car stops it. | 24 |
 | n7 | So he gave the front room to crush, stretching the stop over a longer distance. | 15 |
 | n8 | The faster you stop, the harder the hit. | 8 |
-| n9 | At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight. | 30 |
+| n9 | At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you, about 200 times your body weight. Give it 50 centimetres, and that drops to around 20 times your body weight. | 30 |
 | n10 | Ten times the distance, one-tenth the force. | 7 |
 | n11 | In 1959, Mercedes introduced the W111, built around this very idea. | 11 |
 | n12 | The engineer was Béla Barényi. | 5 |
@@ -115,3 +115,9 @@ Captions 1-3 words, small, bottom-centre, white, thin dark outline. Face-card sw
 2. Two cars + a cross-section + a street = a lot of world to build in code for one journey. Props stay blocky.
 3. n7 is the densest line (39 words, two numbers). If it does not land at speed it gets trimmed to the relation and
    one example.
+
+
+## v5 additions
+- n5 `The boss says,` and n5b `It sounds backwards! Half a car designed to fall apart!` (owner request). Boss scene is dramatised, not sourced.
+- n9 now states `about 200 times your body weight` (197 g from 13.9 m/s over 5 cm; 3 elephants about 15 t vs 75 kg = 200x), so the unit does not change between 3 elephants and 20x.
+- Scenes: factory assembly line, workshop build and barricade crash, boss office, test facility, forecourt with the W111. Length about 63.6 s.

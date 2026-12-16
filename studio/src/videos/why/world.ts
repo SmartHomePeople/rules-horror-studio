@@ -33,7 +33,7 @@ export const LIGHTS: Record<LightName, Preset> = {
     sky: ["#e6d4b6", "#dac6a8", "#c4b2a6", "#a89cac", "#8e88a8"], skyE: SKYE, fog: "#d9c6aa", fogNear: 60, fogFar: 300, sunCol: "#ffdcb0", sunI: 2.8, sat: 0.92, grade: GRADE_GOLDEN2 },
   overcast: { az: 85, el: 55, lit: [1.18, 1.2, 1.26], shade: [0.44, 0.47, 0.66], lift: [0.05, 0.055, 0.1], lambert: 0.2, sideK: 0.9, term: 0.3,
     sky: ["#cfd5de", "#bcc5d4", "#a6b2c6", "#8f9db6", "#7c8dab"], skyE: SKYE, fog: "#cdd3dc", fogNear: 80, fogFar: 380, sunCol: "#f0f2fc", sunI: 2.0, sat: 0.9, grade: GRADE_DAY2 },
-  gold: { az: 110, el: 22, lit: [1.54, 1.22, 0.92], shade: [0.48, 0.4, 0.5], lift: [0.06, 0.05, 0.09], lambert: 0.3, sideK: 0.84, term: 0.12,
+  gold: { az: 110, el: 22, lit: [1.54, 1.22, 0.92], shade: [0.6, 0.47, 0.46], lift: [0.07, 0.05, 0.06], lambert: 0.3, sideK: 0.84, term: 0.12,
     sky: ["#f2dcc0", "#ecd0b4", "#d8bcb8", "#b4a8c0", "#8a92bc"], skyE: [0, 4, 10, 20, 42], fog: "#e8d2b8", fogNear: 70, fogFar: 340, sunCol: "#ffc490", sunI: 3.6, sat: 0.96, grade: GRADE_GOLDEN2 },
 };
 
@@ -362,25 +362,28 @@ export class WhyWorld {
     // ---- crash-test facility: a proper test centre: asphalt apron, concrete lanes, the reinforced wall with load cells, halls, fences, gantries ----
     flr(TEST.x0, TEST.x1 + 12, -34, 34, 0.025, MT("asphT", asphaltTex()), 40, 20);
     for (const z of [TEST.laneA, TEST.laneB]) flr(TEST.x0 + 4, TEST.wall, z - 1.5, z + 1.5, 0.03, MT("laneC", concreteTex()), 30, 1);
-    const wallMat = MT("wallBig", concreteTex());
-    bx(TEST.wall, 0, -15.4, TEST.wall + 7, 6.4, 12.4, wallMat);
-    b.add(quad(V(TEST.wall - 0.02, 0, 12.4), V(TEST.wall - 0.02, 0, -15.4), V(TEST.wall - 0.02, 6.4, -15.4), V(TEST.wall - 0.02, 6.4, 12.4), 9, 3), wallMat);
-    bx(TEST.wall - 1.0, 0, -15.4, TEST.wall, 0.45, 12.4, MT("plinth", concreteTex()));
+    const wallMat = M("wallW", "#cdb894");
+    bx(TEST.wall, 0, -15.4, TEST.wall + 7, 4.6, 12.4, wallMat);
+    bx(TEST.wall - 0.4, 0, -15.4, TEST.wall, 4.6, 12.4, wallMat);
+    bx(TEST.wall - 1.0, 0, -15.4, TEST.wall, 0.45, 12.4, M("plinth", "#8a8478"));
+    for (let z = -15.4; z <= 12.4; z += 2.8) bx(TEST.wall - 0.43, 0.45, z, TEST.wall - 0.38, 4.6, z + 0.07, M("seamW", "#6f6558"));
+    for (const y of [1.6, 3.4]) bx(TEST.wall - 0.43, y, -15.4, TEST.wall - 0.38, y + 0.07, 12.4, M("seamW", "#6f6558"));
+    b.add(quad(V(TEST.wall - 0.44, 2.4, 12.4), V(TEST.wall - 0.44, 2.4, -15.4), V(TEST.wall - 0.44, 3.0, -15.4), V(TEST.wall - 0.44, 3.0, 12.4), 46, 1), MT("hazW", hazardTex()));
     const cell = M("loadcell", "#3a3f4c");
-    for (const y of [1.2]) for (let z = -13.4; z < 11; z += 3.2) { bx(TEST.wall - 0.16, y, z, TEST.wall, y + 0.9, z + 1.7, cell); bx(TEST.wall - 0.18, y + 0.35, z + 0.6, TEST.wall - 0.14, y + 0.55, z + 1.1, M("cellL", "#e8c040")); }
-    bx(TEST.wall - 0.1, 6.0, -15.4, TEST.wall, 6.4, 12.4, MT("hazT", hazardTex()));
-    bx(TEST.wall - 16, 0, -16.3, TEST.wall + 7, 3.6, -15.4, wallMat);    // wing wall (north only: the cameras live on the south side)
+    for (let z = -13.4; z < 11; z += 5.6) { bx(TEST.wall - 0.6, 0.75, z, TEST.wall - 0.4, 1.65, z + 1.5, cell); bx(TEST.wall - 0.62, 1.05, z + 0.5, TEST.wall - 0.58, 1.25, z + 1.0, M("cellL", "#e8c040")); }
+    bx(TEST.wall - 0.5, 4.6, -15.4, TEST.wall, 4.75, 12.4, M("wallCap", "#7f7668"));
+    bx(TEST.wall - 16, 0, -16.3, TEST.wall + 7, 3.6, -15.4, M("wallW", "#cdb894"));    // wing wall (north only: the cameras live on the south side)
     for (let i = 0; i < 14; i++) bx(TEST.wall - 12 + 0.5 * i, 0.03, (i % 2 ? 1 : -4.8), TEST.wall - 11.8 + 0.5 * i + hh(i) * 2, 0.05, (i % 2 ? 1.2 : -4.6) + hh(i + 3) * 0.2, M("skid", "#26272e"));
     for (const z of [TEST.laneA, TEST.laneB]) { bx(TEST.x0 + 5, 0.035, z - 1.3, TEST.wall, 0.05, z - 1.2, M("laneY", "#e9d26a")); bx(TEST.x0 + 5, 0.035, z + 1.2, TEST.wall, 0.05, z + 1.3, M("laneY", "#e9d26a")); bx(TEST.x0 + 5, 0.035, z - 0.04, TEST.wall, 0.05, z + 0.04, dk); }
     for (let x = TEST.x0 + 20; x < TEST.wall - 6; x += 10) for (const z of [TEST.laneA, TEST.laneB]) bx(x, 0.035, z - 0.7, x + 0.3, 0.05, z + 0.7, M("mark", "#e8e4d6"));
     // halls with windows and lit rooms behind them, on both sides, plus a tall observation hut and a tower
     for (let x = TEST.x0 + 8, k = 0; x < TEST.wall - 6; x += 8.3, k++) { bldg(x, 8.3, -1, -26, -38, (k * 3) % nV, 7.5); bldg(x, 8.3, 1, 30, 42, (k * 3 + 2) % nV, 7.5); }
     const lit = M("winLit", "#efca84");
-    bx(TEST.x0 + 80, 0, 22, TEST.x0 + 88, 3.4, 28, M("hut", "#c9b79a")); for (const x of [TEST.x0 + 81, TEST.x0 + 85]) { bx(x, 1.4, 21.94, x + 1.4, 2.6, 22.0, lit); bx(x + 0.65, 1.4, 21.9, x + 0.75, 2.6, 22.02, dk); }
-    bx(TEST.x0 + 78, 3.4, 21, TEST.x0 + 90, 3.7, 29, roofM);
+    bx(TEST.x0 + 30, 0, 22, TEST.x0 + 38, 3.4, 28, M("hut", "#c9b79a")); for (const x of [TEST.x0 + 31, TEST.x0 + 35]) { bx(x, 1.4, 21.94, x + 1.4, 2.6, 22.0, lit); bx(x + 0.65, 1.4, 21.9, x + 0.75, 2.6, 22.02, dk); }
+    bx(TEST.x0 + 28, 3.4, 21, TEST.x0 + 40, 3.7, 29, roofM);
     bx(TEST.x0 + 60, 0, -22, TEST.x0 + 64, 12, -18, M("tower", "#9aa0ac")); bx(TEST.x0 + 59, 12, -23, TEST.x0 + 65, 14.6, -17, M("towerTop", "#c9b79a")); bx(TEST.x0 + 58.8, 12.6, -17.1, TEST.x0 + 65.2, 13.9, -17.0, lit);
-    for (let x = TEST.x0 + 20; x < TEST.wall - 8; x += 12) for (const z of [-9, 5.5]) { bx(x, 0.02, z, x + 0.5, 0.55, z + 0.5, M("cone", "#ff7a1a")); bx(x - 0.05, 0.02, z - 0.05, x + 0.55, 0.06, z + 0.55, M("coneb", "#2a2a30")); }
-    for (let x = TEST.x0 + 14; x < TEST.wall; x += 26) for (const z of [-11, 8]) { bx(x, 0.1, z, x + 0.16, 6.5, z + 0.16, poleM); b.add(new THREE.SphereGeometry(0.4, 10, 8).translate(x + 0.08, 6.5, z + 0.08), M("lampT", "#f6ebb8")); }
+    for (let x = TEST.x0 + 20; x < TEST.wall - 8; x += 12) for (const z of [-9, 5.5]) { if (x > 392 && z > 0) continue; bx(x, 0.02, z, x + 0.5, 0.55, z + 0.5, M("cone", "#ff7a1a")); bx(x - 0.05, 0.02, z - 0.05, x + 0.55, 0.06, z + 0.55, M("coneb", "#2a2a30")); }
+    for (let x = TEST.x0 + 14; x < TEST.wall; x += 26) for (const z of [-11, 8]) { if (x > 390 && z > 0) continue; bx(x, 0.1, z, x + 0.16, 6.5, z + 0.16, poleM); b.add(new THREE.SphereGeometry(0.4, 10, 8).translate(x + 0.08, 6.5, z + 0.08), M("lampT", "#f6ebb8")); }
     for (const gx of [TEST.wall - 40, TEST.wall - 75]) { for (const z of [-10, 8]) bx(gx, 0.04, z, gx + 0.35, 7.4, z + 0.35, dk); bx(gx - 0.2, 7.2, -10.2, gx + 0.55, 7.6, 8.4, M("gantry", "#c08a2a")); for (const z of [-5, 2]) b.add(new THREE.SphereGeometry(0.35, 8, 6).translate(gx + 0.15, 6.9, z), M("lampT", "#f6ebb8")); }
     for (const [cx2, cz] of [[TEST.wall - 28, 9.5], [TEST.wall - 16, -10]]) { for (const a of [0, 2.1, 4.2]) bx(cx2 + Math.cos(a) * 0.4 - 0.03, 0.03, cz + Math.sin(a) * 0.4 - 0.03, cx2 + Math.cos(a) * 0.4 + 0.03, 1.3, cz + Math.sin(a) * 0.4 + 0.03, dk); bx(cx2 - 0.3, 1.3, cz - 0.2, cx2 + 0.3, 1.7, cz + 0.2, M("hsCam", "#c8cdd6")); bx(cx2 + 0.3, 1.38, cz - 0.1, cx2 + 0.55, 1.62, cz + 0.1, dk); }
     for (let x = TEST.x0 + 4; x < TEST.wall + 6; x += 3) for (const z of [-27.5, 27.5]) { bx(x, 0.03, z, x + 0.1, 1.9, z + 0.1, dk); }
@@ -390,19 +393,28 @@ export class WhyWorld {
     const bw = MT("brickMerc", brickWallTex());
     bx(MERC.x0, 0, -34, MERC.x1, 12, -18, wallC); b.add(quad(V(MERC.x0, 0, -17.98), V(MERC.x1, 0, -17.98), V(MERC.x1, 12, -17.98), V(MERC.x0, 12, -17.98), 22, 3), bw);
     bx(MERC.x0 - 0.2, 12, -34.2, MERC.x1 + 0.2, 12.6, -17.7, roofM);
-    for (let x = MERC.x0 + 5; x < MERC.x1 - 6; x += 12) { if (Math.abs(x + 1.5 - MERC.gate) < 6) continue; bx(x - 0.15, 2.05, -18.04, x + 3.15, 9.15, -17.94, M("silC", "#cfc8b8")); bx(x, 2.2, -18.08, x + 3.0, 9.0, -17.96, lit); for (let k = 1; k < 4; k++) bx(x + k * 0.75 - 0.04, 2.2, -18.12, x + k * 0.75 + 0.04, 9.0, -17.98, dk); for (let k = 1; k < 4; k++) bx(x, 2.2 + k * 1.7 - 0.04, -18.12, x + 3.0, 2.2 + k * 1.7 + 0.04, -17.98, dk); }
+    for (let x = MERC.x0 + 5; x < MERC.x1 - 6; x += 12) {
+      if (Math.abs(x + 1.5 - MERC.gate) < 6) continue;
+      const zA = -17.97, zB = -17.88, fr = M("silC", "#cfc8b8");
+      bx(x, 2.2, zA, x + 3.0, 9.0, zB - 0.02, M("winRoom", "#b8844c"));                                   // the room beyond the glass
+      for (const yy of [3.0, 5.7]) { bx(x + 0.2, yy, zB - 0.02, x + 1.3, yy + 1.1, zB, M("winShelf", "#5a3a28")); bx(x + 1.7, yy + 0.4, zB - 0.02, x + 2.8, yy + 1.4, zB, M("winPic", "#3f6a8a")); bx(x + 1.9, yy + 0.2, zB - 0.02, x + 2.3, yy + 0.35, zB, lit); }
+      bx(x, 2.2, zB - 0.02, x + 0.5, 9.0, zB, M("winCurt", "#9a4a42")); bx(x + 2.5, 2.2, zB - 0.02, x + 3.0, 9.0, zB, M("winCurt", "#9a4a42"));
+      bx(x - 0.15, 2.05, zA, x + 3.15, 2.25, zB + 0.04, fr); bx(x - 0.15, 8.95, zA, x + 3.15, 9.15, zB + 0.04, fr); bx(x - 0.15, 2.05, zA, x + 0.0, 9.15, zB + 0.04, fr); bx(x + 3.0, 2.05, zA, x + 3.15, 9.15, zB + 0.04, fr);
+      for (let k = 1; k < 4; k++) bx(x + k * 0.75 - 0.04, 2.2, zB, x + k * 0.75 + 0.04, 9.0, zB + 0.05, dk);
+      for (let k = 1; k < 4; k++) bx(x, 2.2 + k * 1.7 - 0.04, zB, x + 3.0, 2.2 + k * 1.7 + 0.04, zB + 0.05, dk);
+    }
     bx(MERC.gate - 5, 0, -18.1, MERC.gate + 5, 6.4, -17.9, M("gateD", "#3e4a56")); bx(MERC.gate - 5.4, 0, -18.4, MERC.gate - 4.6, 7.0, -17.5, stone); bx(MERC.gate + 4.6, 0, -18.4, MERC.gate + 5.4, 7.0, -17.5, stone); bx(MERC.gate - 5.4, 6.4, -18.4, MERC.gate + 5.4, 7.0, -17.5, stone);
     for (let k = -4; k <= 4; k++) bx(MERC.gate + k * 1.1 - 0.05, 0.05, -17.95, MERC.gate + k * 1.1 + 0.05, 6.4, -17.88, M("gateBar", "#5a6674"));
     bx(MERC.gate - 5, 3.0, -17.97, MERC.gate + 5, 3.08, -17.9, M("gateBar", "#5a6674"));
     for (let i = 0; i < 3; i++) { const fx2 = MERC.gate - 12 + i * 12; bx(fx2, 0.04, -15.2, fx2 + 0.16, 10.5, -15.04, poleM); bx(fx2 + 0.16, 8.6, -15.14, fx2 + 2.2, 10.4, -15.1, M("flag" + i, ["#b4443a", "#efe6d2", "#2f5f8f"][i])); }
     for (const [x, z] of [[MERC.x0 + 14, -8], [MERC.x1 - 12, -8], [MERC.gate - 14, -12], [MERC.gate + 14, -12]]) { bx(x, 0.04, z, x + 1.8, 0.5, z + 0.5, M("bench", "#7a5a3a")); bx(x, 0.5, z + 0.4, x + 1.8, 1.0, z + 0.5, M("bench", "#7a5a3a")); }
     b.add(new THREE.CylinderGeometry(3.0, 3.2, 0.7, 24).translate(MERC.gate, 0.35, -4), M("fountainB", "#cfc8b8")); b.add(new THREE.CylinderGeometry(2.5, 2.5, 0.72, 24).translate(MERC.gate, 0.36, -4), M("water", "#8fc0d8")); b.add(new THREE.CylinderGeometry(0.4, 0.5, 2.2, 10).translate(MERC.gate, 1.4, -4), M("fountainB", "#cfc8b8"));
-    flr(MERC.x0, MERC.x1, 9, 22, 0.03, MT("lawn", grassTex()), 24, 4);
-    for (let x = MERC.x0 + 2; x < MERC.x1 - 2; x += 3.5) bx(x, 0.03, 9.2, x + 3.3, 0.9, 10.2, M("hedge", "#4f7a48"));
+    flr(MERC.x0, MERC.x1, 13, 24, 0.03, MT("lawn", grassTex()), 24, 4);
+    for (let x = MERC.x0 + 2; x < MERC.x1 - 2; x += 3.5) bx(x, 0.03, 14.5, x + 3.3, 0.9, 15.5, M("hedge", "#4f7a48"));
     for (let x = MERC.x0 + 6; x < MERC.x1; x += 14) { b.add(new THREE.SphereGeometry(2.4, 10, 8).translate(x, 5.4, 14), M("leaf2", "#7ea064")); bx(x - 0.2, 0.04, 13.8, x + 0.2, 3.4, 14.2, M("trunk", "#6a4a34")); }
     for (let x = 466, k = 0; x < 640; x += 8.3, k++) { if (x < MERC.x1 + 2 && x > MERC.x0 - 8) { if (x > MERC.x0 - 8) continue; } }
     for (const [xa, xb, sd, zf] of [[566, 640, 1, 13], [566, 640, -1, 18]] as number[][]) for (let k = 0, x = xa; x < xb; x += 8.3, k++) bldg(x, 8.3, sd, sd * zf, sd * (zf + 12), (k * 5 + 2) % nV, 9 + (k % 3));
-    for (const [xa, xb] of [[MERC.x0 - 80, MERC.x0 - 6]]) for (let k = 0, x = xa; x < xb; x += 8.3, k++) bldg(x, 8.3, 1, 13, 25, (k * 5 + 3) % nV, 9 + (k % 3));
+    for (const [xa, xb] of [] as number[][]) for (let k = 0, x = xa; x < xb; x += 8.3, k++) bldg(x, 8.3, 1, 13, 25, (k * 5 + 3) % nV, 9 + (k % 3));
     bx(MERC.x0 + 6, 0.1, 6, MERC.x0 + 6.2, 11, 6.2, poleM); bx(MERC.x1 - 14, 0.1, 8, MERC.x1 - 13.8, 9, 8.2, poleM);
     for (let x = MERC.x0 + 10; x < MERC.x1; x += 20) { bx(x, 0.1, 8, x + 0.14, 4.6, 8.14, poleM); b.add(new THREE.SphereGeometry(0.28, 10, 8).translate(x, 4.4, 8.07), M("lampG", "#f6e8b4")); }
     // test-facility backdrop hills and the far city
@@ -690,7 +702,7 @@ export class WhyWorld {
       walker("crew", TEST.x0 + 8, TEST.wall - 18, 7.5, 0.8, 0.2); walker("crew", TEST.x0 + 20, TEST.wall - 10, -9.5, -0.7, 0.5, { item: "paper" });
       person("crew", 396, 6.4, { face: t > T_HIT_A - 0.2 && t < T_HIT_A + 1.0 ? "shock" : "neutral", pose: { la: 0.3, ra: t < T_HIT_A ? 1.6 : 0.4 } });
       person("crew", 399, -9, { face: "neutral", pose: { la: 1.2, ra: 0.3, item: "paper" } });
-      person("crew", 402, 4.5, { face: "neutral", pose: { la: 0.3, ra: 0.3 }, flip: true }); person("super", TEST.x0 + 82, 22.3, { face: "neutral", pose: { la: 0.3, ra: 1.0, item: "paper" } });
+      person("crew", 402, 4.5, { face: "neutral", pose: { la: 0.3, ra: 0.3 }, flip: true }); person("super", TEST.x0 + 32, 22.3, { face: "neutral", pose: { la: 0.3, ra: 1.0, item: "paper" } });
       car("tst0", TEST.x0 + 48, 12, 0).pose(0, 0, 0, 0);
     }
     // ---------------------------------------------------------------- n11-n13: 1959, the maker's forecourt
@@ -708,7 +720,7 @@ export class WhyWorld {
       person("bela", 512.0, 1.6, { face: t < ls("n12") ? "neutral" : "smile", pose: { la: 0.25, ra: t > ls("n12") && t < le("n12") ? 1.4 : 0.25 }, h: 1.78, tilt: swayB * 0.3 });
       // staff: suits and caps walking the forecourt, two at the gate, one opening the gate doors
       walker("ped1", MERC.x0 + 4, MERC.x1 - 4, -12.5, 0.9, 0.1); walker("ped4", MERC.x0 + 4, MERC.x1 - 4, -9.5, -1.1, 0.6); walker("worker", MERC.x0 + 6, MERC.x1 - 6, -4.2, 1.0, 0.4);
-      walker("ped2", MERC.x0 + 6, MERC.x1 - 6, 6, -0.8, 0.8); walker("ped3", MERC.x0 + 6, MERC.x1 - 6, 7.2, 0.7, 0.3); walker("ped5", MERC.x0 + 4, MERC.x1 - 4, -14, 0.8, 0.9);
+      walker("ped2", MERC.x0 + 6, MERC.x1 - 6, -6.2, -0.8, 0.8); walker("ped3", MERC.x0 + 6, MERC.x1 - 6, -7.6, 0.7, 0.3); walker("ped5", MERC.x0 + 4, MERC.x1 - 4, -14, 0.8, 0.9);
       person("super", MERC.gate - 4.6, -16, { face: "smile", pose: { la: 0.3, ra: t > ls("n11") ? 1.5 : 0.3 } }); person("worker2", 524, 3.4, { face: "neutral", pose: { la: 0.3, ra: 1.2 }, flip: true });
     }
     // ---------------------------------------------------------------- emitters

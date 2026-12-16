@@ -2,98 +2,98 @@
  {
   "id": "n1",
   "s": 0.0,
-  "e": 3.142,
+  "e": 3.144,
   "voice": "af_heart",
   "text": "He designed a car with a nose built to crush like a drinks can."
  },
  {
   "id": "n2",
-  "s": 3.262,
-  "e": 10.868,
+  "s": 3.264,
+  "e": 10.871,
   "voice": "af_heart",
   "text": "You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend."
  },
  {
   "id": "n3",
-  "s": 11.208,
-  "e": 13.387,
+  "s": 11.211,
+  "e": 13.39,
   "voice": "af_heart",
   "text": "But one engineer did the exact opposite."
  },
  {
   "id": "n4",
-  "s": 13.487,
-  "e": 17.875,
+  "s": 13.49,
+  "e": 17.877,
   "voice": "af_heart",
   "text": "He wanted the middle of the car to stay strong, while the front and back were designed to crush."
  },
  {
   "id": "n5",
-  "s": 18.015,
-  "e": 18.788,
+  "s": 18.017,
+  "e": 18.789,
   "voice": "af_heart",
   "text": "The boss says,"
  },
  {
   "id": "n5b",
-  "s": 18.938,
-  "e": 21.488,
+  "s": 18.939,
+  "e": 21.49,
   "voice": "af_heart",
   "text": "It sounds backwards! Half a car designed to fall apart!"
  },
  {
   "id": "n6",
-  "s": 21.888,
-  "e": 28.458,
+  "s": 21.89,
+  "e": 28.461,
   "voice": "af_heart",
   "text": "When a car hits a wall, the car stops. You don't. Your body keeps flying forward until something inside the car stops it."
  },
  {
   "id": "n7",
-  "s": 28.778,
-  "e": 32.687,
+  "s": 28.781,
+  "e": 32.691,
   "voice": "af_heart",
   "text": "So he gave the front room to crush, stretching the stop over a longer distance."
  },
  {
   "id": "n8",
-  "s": 32.787,
-  "e": 34.705,
+  "s": 32.791,
+  "e": 34.709,
   "voice": "af_heart",
   "text": "The faster you stop, the harder the hit."
  },
  {
   "id": "n9",
-  "s": 34.825,
-  "e": 44.531,
+  "s": 34.829,
+  "e": 46.491,
   "voice": "af_heart",
-  "text": "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
+  "text": "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you, about 200 times your body weight. Give it 50 centimetres, and that drops to around 20 times your body weight."
  },
  {
   "id": "n10",
-  "s": 44.671,
-  "e": 46.923,
+  "s": 46.631,
+  "e": 48.886,
   "voice": "af_heart",
   "text": "Ten times the distance, one-tenth the force."
  },
  {
   "id": "n11",
-  "s": 47.373,
-  "e": 52.995,
+  "s": 49.336,
+  "e": 54.958,
   "voice": "af_heart",
   "text": "In 1959, [Mercedes](/m\u025as\u02c8e\u026adiz/) introduced the W111, built around this very idea."
  },
  {
   "id": "n12",
-  "s": 53.095,
-  "e": 54.854,
+  "s": 55.058,
+  "e": 56.816,
   "voice": "af_heart",
   "text": "The engineer was B\u00e9la Bar\u00e9nyi."
  },
  {
   "id": "n13",
-  "s": 55.304,
-  "e": 61.519,
+  "s": 57.266,
+  "e": 63.481,
   "voice": "af_heart",
   "text": "He didn't make cars safer by making them impossible to break. He made them safer by deciding exactly how they should"
  }
