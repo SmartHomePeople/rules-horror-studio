@@ -1,13 +1,13 @@
 AUDIO QA final.mp4
-DECODED 85.12 s mono @ 48000 Hz
+DECODED 84.84 s mono @ 48000 Hz
 
 == LEVEL ==
 INTEGRATED -14.3 LUFS   (target -14.0 LUFS)
-RANGE      4.1 LU
+RANGE      4.0 LU
 TRUE PEAK  -2.4 dBFS   (ceiling -1.0 dBTP)
 VERDICT loudness is 0.3 LU under target  (ok)
-SAMPLE PEAK +0.59 dBFS
-CLIPPED SAMPLES 1575  <-- FIX
+SAMPLE PEAK +0.55 dBFS
+CLIPPED SAMPLES 1531  <-- FIX
   NOTE a low-bitrate preview copy can overshoot on decode even when the master is clean.
   Check the deliverable itself before treating this as a mix defect.
 
@@ -16,50 +16,48 @@ DIGITAL-SILENCE runs >=0.2 s below -60 dB: 0
 NEAR-SILENCE runs >=0.2 s below -45 dB: 0
 
 == NOISE FLOOR ==
-quietest 10% of the file: 60-340 Hz +20.3 dB, 2-20 kHz -14.6 dB
-HISS MARGIN low band is +34.9 dB above the high band
+quietest 10% of the file: 60-340 Hz +19.6 dB, 2-20 kHz -14.0 dB
+HISS MARGIN low band is +33.6 dB above the high band
   (ok) the quiet passages are low-frequency room, not hiss.
 
 == VOICE AGAINST THE BED ==
 measured from stems: voice.wav against bed.wav
-  cta         80.40s margin +13.0 dB
-  easton2     32.57s margin +13.1 dB
-  bc8         54.23s margin +13.1 dB
-  nell_12     70.56s margin +13.9 dB
-  opt_b2      77.48s margin +13.9 dB
-  opt_b1      76.35s margin +14.1 dB
-  opt_a2      74.29s margin +14.7 dB
-  opt_a1      73.13s margin +14.7 dB
-  bc7         37.01s margin +15.1 dB
-  nell_11     69.03s margin +15.2 dB
-  nell_7      57.81s margin +15.3 dB
-  easton3     35.12s margin +15.3 dB
-  nell_10     65.77s margin +15.3 dB
-  bc4         14.83s margin +15.3 dB
-  dad_d2      60.16s margin +15.8 dB
-  nell_9      62.89s margin +16.6 dB
-  easton1     26.15s margin +16.8 dB
-  bc5         16.88s margin +17.2 dB
-  nell_5      45.67s margin +17.2 dB
-  nell_6      51.33s margin +17.4 dB
-  bc2          9.27s margin +18.2 dB
-  bc3         12.89s margin +18.3 dB
-  nell_4      42.84s margin +19.1 dB
-  nell_3      30.03s margin +19.8 dB
-  dad_d1      21.93s margin +20.1 dB
-  nell_d1     20.08s margin +21.5 dB
-  bc1          5.88s margin +22.0 dB
-  nell_h1      0.30s margin +22.1 dB
-WORST LINE cta at +13.0 dB over the bed; median +15.6 dB
+  cta         81.05s margin +12.8 dB
+  easton2     32.89s margin +13.0 dB
+  bc8         54.55s margin +13.2 dB
+  opt_b2      78.13s margin +13.5 dB
+  nell_12     70.89s margin +14.0 dB
+  opt_b1      76.85s margin +14.1 dB
+  opt_a1      73.45s margin +14.2 dB
+  opt_a2      74.79s margin +14.3 dB
+  nell_11     69.35s margin +15.1 dB
+  bc7         37.34s margin +15.1 dB
+  nell_10     66.10s margin +15.3 dB
+  bc4         15.15s margin +15.3 dB
+  nell_7      58.13s margin +15.4 dB
+  dad_d2      60.48s margin +15.8 dB
+  easton3     35.44s margin +16.0 dB
+  nell_9      63.21s margin +16.6 dB
+  easton1     26.47s margin +16.8 dB
+  nell_5      46.00s margin +17.0 dB
+  bc5         17.20s margin +17.2 dB
+  nell_6      51.65s margin +17.5 dB
+  bc2          9.59s margin +18.2 dB
+  bc3         13.21s margin +18.4 dB
+  nell_4      43.17s margin +19.2 dB
+  nell_3      30.35s margin +19.8 dB
+  dad_d1      22.25s margin +20.1 dB
+  nell_d1     20.40s margin +21.6 dB
+  nell_h1      0.30s margin +22.0 dB
+  bc1          6.20s margin +22.1 dB
+WORST LINE cta at +12.8 dB over the bed; median +15.9 dB
   guide: under +6 dB the bed competes with the words; +9 dB and up is comfortable.
 
-SPEECH COVERAGE 75% of the running time
-DEAD AIR 25%
-  gap  24.45- 26.15 s (1.70 s) <-- long enough to lose a viewer
-  gap  44.37- 45.67 s (1.30 s) <-- long enough to lose a viewer
-  gap  47.93- 51.33 s (3.40 s) <-- long enough to lose a viewer
-  gap  64.17- 65.77 s (1.60 s) <-- long enough to lose a viewer
-  gap  71.93- 73.13 s (1.20 s) <-- long enough to lose a viewer
-  gap  83.44- 85.12 s (1.68 s) <-- long enough to lose a viewer
+SPEECH COVERAGE 76% of the running time
+DEAD AIR 24%
+  gap  24.77- 26.47 s (1.70 s) <-- long enough to lose a viewer
+  gap  44.70- 46.00 s (1.30 s) <-- long enough to lose a viewer
+  gap  48.25- 51.65 s (3.40 s) <-- long enough to lose a viewer
+  gap  64.50- 66.10 s (1.60 s) <-- long enough to lose a viewer
 
 -> episodes/broadcast/ep01/qa/audio/audio_qa.txt

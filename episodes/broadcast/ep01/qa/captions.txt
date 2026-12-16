@@ -1,5 +1,5 @@
 CAPTION QA
-204 caption words across 28 lines
+207 caption words across 28 lines
 suppressed on purpose (not checked for coverage): bc1, bc5, bc7, bc8, cta, opt_a1, opt_a2, opt_b1, opt_b2
 
 no caption defects found

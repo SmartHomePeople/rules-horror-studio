@@ -73,7 +73,6 @@ const wallTex = () => ctex("bcWall", 512, 512, (g, r) => {
   // smooth plaster: a flat base with a few very soft blotches. No hard-edged specks or stripes: this wall fills the frame in the
   // close shots, and anything with an edge in it reads as blocky "glitching" once it is magnified (owner feedback).
   g.fillStyle = "#8f98ab"; g.fillRect(0, 0, 512, 512);
-  const lg = g.createLinearGradient(0, 0, 0, 512); lg.addColorStop(0, "rgba(255,255,255,0.04)"); lg.addColorStop(1, "rgba(30,40,80,0.05)"); g.fillStyle = lg; g.fillRect(0, 0, 512, 512);
 });
 const lawnTex = () => ctex("bcLawn", 512, 512, (g, r) => {
   g.fillStyle = "#3d5a52"; g.fillRect(0, 0, 512, 512);
@@ -317,9 +316,10 @@ export class BroadcastWorld {
     // the wall's outer skin, so the outside of the house is not paper-thin from the step
     const outer = lam("bcouter", () => ({ color: "#7c8fb0", side: THREE.DoubleSide }));
     const ow = (za: number, zb: number, ya: number, yb: number) => b.add(boxGeo(V(x0 - 0.12, ya, za), V(x0 - 0.015, yb, zb)), outer);
-    ow(z0 - 0.2, WINDOW.z0, 0, h + 0.4); ow(WINDOW.z1, DOOR.z0, 0, h + 0.4); ow(WINDOW.z0, WINDOW.z1, 0, WINDOW.y0); ow(WINDOW.z0, WINDOW.z1, WINDOW.y1, h + 0.4);
-    ow(DOOR.z1, z1 + 0.2, 0, h + 0.4); ow(DOOR.z0, DOOR.z1, DOOR.h, h + 0.4);
-    ow(DOOR.z0, DOOR.z1, 0, 0.02);
+    // every edge that meets a window/door reveal is inset by 2 cm, inside the trim boxes' volume: no two faces share a plane
+    const e = 0.02;
+    ow(z0 - 0.2, WINDOW.z0 - e, 0, h + 0.4); ow(WINDOW.z1 + e, DOOR.z0 - e, 0, h + 0.4); ow(WINDOW.z0 - e, WINDOW.z1 + e, 0, WINDOW.y0 - e); ow(WINDOW.z0 - e, WINDOW.z1 + e, WINDOW.y1 + e, h + 0.4);
+    ow(DOOR.z1 + e, z1 + 0.2, 0, h + 0.4); ow(DOOR.z0 - e, DOOR.z1 + e, DOOR.h + e, h + 0.4);
     // window frame + mullions
     for (const [za, zb, ya, yb] of [[WINDOW.z0 - 0.06, WINDOW.z1 + 0.06, WINDOW.y1, WINDOW.y1 + 0.08], [WINDOW.z0 - 0.06, WINDOW.z1 + 0.06, WINDOW.y0 - 0.08, WINDOW.y0], [WINDOW.z0 - 0.06, WINDOW.z0, WINDOW.y0, WINDOW.y1], [WINDOW.z1, WINDOW.z1 + 0.06, WINDOW.y0, WINDOW.y1]])
       b.add(boxGeo(V(x0 - 0.1, ya, za), V(x0 + 0.06, yb, zb)), trim);
