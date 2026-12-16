@@ -1,0 +1,23 @@
+CONTINUITY MAP
+UNPLACED (no time found, not checked): hook, era, opp, back, phys, hurt, room, nums, w111, end
+0 placed events, 9 declared facts
+
+== TIMELINE ==
+
+== SETUP AND PAYOFF ==
+  [HIGH]   'body_keeps_moving' is declared but never delivered on screen: body_keeps_moving
+  [HIGH]   'cage_and_crush' is declared but never delivered on screen: cage_and_crush
+  [HIGH]   'crash_nose_crushes' is declared but never delivered on screen: crash_nose_crushes
+  [HIGH]   'longer_stop_less_force' is declared but never delivered on screen: longer_stop_less_force
+  [HIGH]   'sounds_backwards' is declared but never delivered on screen: sounds_backwards
+  [HIGH]   'stop_speed_hurts' is declared but never delivered on screen: stop_speed_hurts
+  [HIGH]   'strong_is_safe_1952' is declared but never delivered on screen: strong_is_safe_1952
+  [HIGH]   'w111_1959' is declared but never delivered on screen: w111_1959
+  [HIGH]   'worked_example' is declared but never delivered on screen: worked_example
+
+== ORDERING PROBLEMS ==
+  none: every event acts only on information that has already reached it
+
+== PACING ==
+
+SUMMARY critical 0, high 0, medium 0
