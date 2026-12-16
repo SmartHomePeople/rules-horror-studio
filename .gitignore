@@ -18,3 +18,6 @@ __pycache__/
 
 # packaged skill: a build artifact, rebuilt from skills/ on demand
 out-shared/*.zip
+
+# reference videos and extracted frames: another creator's work, private study only
+refs/
