@@ -201,7 +201,7 @@ export class BroadcastWorld {
   private sun: THREE.DirectionalLight; private hemi: THREE.HemisphereLight;
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial;
   private fog = new THREE.Fog("#1f2c58", 25, 150);
-  private t12 = { upper: new THREE.MeshBasicMaterial(), lower: new THREE.MeshBasicMaterial(), entry: new THREE.MeshBasicMaterial(), glow: new THREE.MeshBasicMaterial(), leaf: new THREE.Group() as THREE.Group, rect: new THREE.Mesh() as THREE.Mesh, pool: new THREE.Mesh() as THREE.Mesh };
+  private t12 = { upper: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), lower: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide }), entry: new THREE.MeshBasicMaterial(), glow: new THREE.MeshBasicMaterial(), leaf: new THREE.Group() as THREE.Group, rect: new THREE.Mesh() as THREE.Mesh, pool: new THREE.Mesh() as THREE.Mesh };
   private nbr: THREE.MeshBasicMaterial[] = [];
   private lantern = new THREE.MeshBasicMaterial(); private lanternGlow!: THREE.MeshBasicMaterial; private lanternHalo!: THREE.Mesh;
   private bolt = new THREE.Group(); private gapLight = new THREE.MeshBasicMaterial(); private feet: THREE.Mesh[] = [];
@@ -259,7 +259,7 @@ export class BroadcastWorld {
     b.add(boxGeo(V(3.9, 2.35, 2.2), V(4.6, 2.42, 3.6)), lam("bccanopy", () => ({ color: "#5a5f78" })));
     b.add(boxGeo(V(3.96, 2.2, 2.42), V(4.04, 2.35, 2.48)), lam("bciron", () => ({ color: "#222633" })));
     // neighbours: +x side then -x side. Number twelve is built separately (its own glass per floor, door that opens)
-    const glassDim = () => { const m = new THREE.MeshBasicMaterial({ color: "#1b2748" }); this.nbr.push(m); return m; };
+    const glassDim = () => { const m = new THREE.MeshBasicMaterial({ color: "#1b2748", side: THREE.DoubleSide }); this.nbr.push(m); return m; };
     const plus = [-30, -17, -5.0 - 6.5, 12, 24, 36], minus = [-30, -17, -8, 15, 27, 39];
     plus.forEach((z, i) => { if (Math.abs(z - 0) > 4.5) buildHouse(b, 4.6, z, 1, 9, 2, HOUSES[i % 4], [glassDim(), glassDim()]); });
     minus.forEach((z, i) => buildHouse(b, -4.9, z, -1, 9, i % 2 ? 2 : 1, HOUSES[(i + 1) % 4], [glassDim(), glassDim()]));

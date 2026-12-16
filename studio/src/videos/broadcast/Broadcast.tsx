@@ -120,9 +120,9 @@ const TvScreen: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, f
           <rect x={522} y={190} width={36} height={150} rx={14} fill={tone.bar} /><circle cx={540} cy={394} r={22} fill={tone.bar} />
         </svg>
         {/* the banner */}
-        <div style={{ position: "absolute", left: 0, right: 0, top: 960, opacity: k, transform: `translateY(${(1 - k) * 60}px)` }}>
+        <div style={{ position: "absolute", left: 0, right: 0, top: all.length > 9 ? 880 : 960, opacity: k, transform: `translateY(${(1 - k) * 60}px)` }}>
           <div style={{ background: tone.bar, color: tone.ink, fontFamily: FONT, fontSize: 78, letterSpacing: 4, padding: "26px 54px", boxShadow: `0 0 120px 20px ${tone.glow}` }}>{sc.head}</div>
-          <div style={{ background: "#f4f4f4", color: "#0a0c14", fontFamily: UI, fontWeight: 900, fontSize: 82, lineHeight: 1.1, padding: "40px 54px 46px", minHeight: 330, letterSpacing: 1 }}>
+          <div style={{ background: "#f4f4f4", color: "#0a0c14", fontFamily: UI, fontWeight: 900, fontSize: all.length > 9 ? 64 : 82, lineHeight: 1.1, padding: "34px 54px 40px", minHeight: all.length > 9 ? 440 : 330, letterSpacing: 1 }}>
             <div>{first.join(" ").toUpperCase()}</div>
             {second.length > 0 && <div style={{ color: "#c4202c", marginTop: 14 }}>{second.join(" ").toUpperCase()}</div>}
           </div>
@@ -170,7 +170,7 @@ const FeedScene: React.FC<{ t: number; f: number; man: number }> = ({ t, f, man 
           <path d="M-150 20 Q0 -140 150 20 Q150 -10 120 -60 Q0 -150 -120 -60 Q-150 -10 -150 20Z" fill="#2c6b43" stroke="#06140c" strokeWidth={9} />
           <ellipse cx={-52} cy={52} rx={22} ry={30} fill="#eafff0" stroke="#06140c" strokeWidth={7} /><ellipse cx={52} cy={52} rx={22} ry={30} fill="#eafff0" stroke="#06140c" strokeWidth={7} />
           <circle cx={-52} cy={44} r={11} fill="#06140c" /><circle cx={52} cy={44} r={11} fill="#06140c" />
-          <path d="M-60 118 Q0 160 60 118" fill="none" stroke="#06140c" strokeWidth={11} strokeLinecap="round" />
+          <path d="M-46 128 L46 128" fill="none" stroke="#06140c" strokeWidth={11} strokeLinecap="round" /><path d="M-52 104 Q-26 90 0 100 Q26 90 52 104 Q26 116 0 108 Q-26 116 -52 104Z" fill="#244a33" stroke="#06140c" strokeWidth={6} />
           <path d="M-80 -4 L-26 -16 M26 -16 L80 -4" stroke="#06140c" strokeWidth={11} strokeLinecap="round" />
           <path d="M-70 106 Q0 90 70 106" fill="none" stroke="#2c6b43" strokeWidth={14} strokeLinecap="round" />
         </g>
@@ -236,7 +236,7 @@ const Caption: React.FC<{ t: number; f: number }> = ({ t, f }) => {
   const word = w.w.replace(/[",.?!]/g, "").toUpperCase();
   const machine = BC.test(w.line ?? "");
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1400 }}>
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1300 }}>
       <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 104, color: machine ? "#dbe8ff" : "#ffffff", textShadow: outline(5), transform: `scale(${pop})`, letterSpacing: 1 }}>{word}</div>
     </AbsoluteFill>
   );
@@ -256,7 +256,7 @@ const VoteCard: React.FC<{ t: number }> = ({ t }) => {
     </div>
   );
   return (
-    <AbsoluteFill style={{ alignItems: "center", top: 250 }}>
+    <AbsoluteFill style={{ alignItems: "center", top: 330 }}>
       <div style={{ width: 1000, transform: `scale(${1 + 0.035 * clamp((t - t0) / 8)}) translateY(${-14 * clamp((t - t0) / 8)}px)`, transformOrigin: "50% 40%" }}>
         <div style={{ fontFamily: FONT, fontSize: 82, color: "#fff", textAlign: "center", textShadow: outline(6), opacity: k(0), marginBottom: 56 }}>WHAT SHOULD THEY DO?</div>
         <div style={{ display: "flex", justifyContent: "space-between" }}>

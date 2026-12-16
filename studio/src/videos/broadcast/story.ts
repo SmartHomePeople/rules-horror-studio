@@ -64,7 +64,7 @@ const lerp3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] +
 const A = ls;
 export const SHOTS: ShotDef[] = [
   S(1, "ceiling", 0, "film", "room", 8, "tv light on the dark ceiling, slow push in",
-    [0, c([9.0, 0.95, 0.6], [9.0, 2.7, -2.4], 52)], [A("nell_h2") - 0.15, c([9.0, 1.15, -0.5], [9.0, 2.7, -2.9], 44)]),
+    [0, c([9.0, 0.95, 0.6], [9.0, 1.55, -4.3], 54)], [A("nell_h2") - 0.15, c([9.0, 1.15, -0.5], [9.0, 2.7, -2.9], 44)]),
   S(2, "family", A("nell_h2") - 0.15, "film", "room", 7, "wide: the three of them on the sofa, lit by the film",
     [A("nell_h2") - 0.15, c([9.15, 1.45, -4.1], [9.15, 0.95, 0.3], 58)], [A("bc1") - 0.05, c([9.15, 1.4, -3.7], [9.15, 0.98, 0.3], 52)]),
   S(3, "screen_bc1", A("bc1") - 0.05, "alert", "screen", 0, "hard cut: the screen fills the frame, banner bar",
