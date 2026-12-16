@@ -9,7 +9,7 @@
 | 3 | screen_bc1 | 182-282 | 3.33 | screen | alert | 0 | hard cut: the screen fills the frame, banner bar |
 | 4 | faces | 282-389 | 3.57 | room | alert | 7 | Nell and Dad in the harder light |
 | 5 | lock | 389-449 | 2.00 | hall | dim | 5 | the deadbolt turns: camera on the lock, a hand |
-| 6 | porchlight | 449-511 | 2.07 | out | night | 5 | through the sidelight: the porch light, then out |
+| 6 | porchlight | 449-511 | 2.07 | out | night | 5 | through the door's glass: the porch lantern, then out |
 | 7 | screen_bc5 | 511-606 | 3.17 | screen | alert | 0 | back to the screen, hold |
 | 8 | screen_bc6 | 606-739 | 4.43 | screen | alert | 0 | tighter on the screen: persons known to you |
 | 9 | window | 739-798 | 1.97 | room | alert | 7 | Nell at the dark window, her reflection in it (clue 2) |
