@@ -7,8 +7,8 @@
 | 1 | ceiling | 0-56 | 1.87 | room | film | 8 | tv light on the dark ceiling, slow push in |
 | 2 | family | 56-133 | 2.57 | room | film | 7 | wide: the three of them on the sofa, lit by the film |
 | 3 | screen_bc1 | 133-233 | 3.33 | screen | alert | 0 | hard cut: the screen fills the frame, banner bar |
-| 4 | faces | 233-341 | 3.60 | room | alert | 7 | Nell and Dad in the harder light |
-| 5 | lock | 341-400 | 1.97 | hall | dim | 5 | the deadbolt turns: camera on the lock, a hand |
+| 4 | faces | 233-340 | 3.57 | room | alert | 7 | Nell and Dad in the harder light |
+| 5 | lock | 340-400 | 2.00 | hall | dim | 5 | the deadbolt turns: camera on the lock, a hand |
 | 6 | porchlight | 400-462 | 2.07 | out | night | 5 | through the door's glass: the porch lantern, then out |
 | 7 | screen_bc5 | 462-553 | 3.03 | screen | alert | 0 | back to the screen, hold |
 | 8 | window | 553-612 | 1.97 | room | alert | 7 | Nell at the dark window, her reflection in it (clue 2) |
@@ -29,7 +29,7 @@
 | 23 | dad_certain | 1759-1833 | 2.47 | room | alert | 6 | Dad in profile, certain |
 | 24 | dark_house | 1833-1887 | 1.80 | out | night | 7 | hold on the dark house; it creeps; nothing happens to it |
 | 25 | bell | 1887-1930 | 1.43 | hall | dim | 5 | hard cut to the hall: the bell, sound only; the phone lights |
-| 26 | feed_empty | 1930-2014 | 2.80 | phone | dim | 0 | the doorbell camera: their own front step, empty |
-| 27 | feed_again | 2014-2074 | 2.00 | phone | dim | 0 | the bell again, over the empty feed |
+| 26 | feed_empty | 1930-1999 | 2.30 | phone | dim | 0 | the doorbell camera: their own front step, empty |
+| 27 | feed_again | 1999-2074 | 2.50 | phone | dim | 0 | the bell again, over the empty feed |
 | 28 | reveal | 2074-2149 | 2.50 | phone | dim | 0 | the same feed; Easton is on it, looking up into the lens; push in to grain |
 | 29 | vote | 2149-2389 | 8.00 | vote | dim | 0 | the A/B card, equal weight, A on the left |

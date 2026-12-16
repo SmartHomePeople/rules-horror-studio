@@ -39,3 +39,14 @@ Also LOW and untouched: five similar banner holds (R1, R5), a 3.4 s silence whil
 - qa_audio crashed in stem mode (`gaps` undefined). I patched `skills/animated-short-studio/scripts/qa_audio.py`.
 - continuity_map must be run with `studio/src/videos/broadcast/timing.json` (it includes the cue times). Run with lines only, it reports two false CRITICALs.
 - qa_video: frozen runs 0, one-frame anomalies 0, hard cuts 6 (all deliberate except the midknock swap), luma flicker 33 small frames.
+
+---
+# Round 2: owner edits (render now 79.7 s)
+Owner-ordered changes: removed the "do not admit any person... including persons known to you" rule (script, voice, scenes); intro is now "We were watching TV when the screen changed to an emergency broadcast." (the "ten minutes early" clue and "Nobody else on Halloway Road had it yet" are gone); the family now sit ON the sofa; Easton's mouth is a straight line from "stopped" through his turn; the doorbell is a synthesized two-note ding-dong; the vote is narrated fast (speed 1.5, Nell's voice) and each card appears as it is spoken (card sublines: "Let him in." / "Follow the broadcast.").
+
+Re-review: three fresh Sonnet subagents (storyline, visual, audio), no blocks.
+- R2 Storyline 7/10: nothing refers to the removed rule; imitation advisory still lands; vote still fair. MEDIUM: bc8 "violated the safety protocol" now points at no stated "admit" rule (inversion still works via the lights-out and "nothing came"). MEDIUM: clue 1 (early broadcast) lost, no replacement. LOW: hook lands softly.
+- R3 Visual 8/10: sofa PASS (low), screen shots PASS, Easton flat mouth PASS (44.7-46.2 s), vote card equal PASS. MEDIUM: bc7 banner text touched the panel edge (fixed after the review: smaller text, wider margins, smaller push-in; verified on the final frame at 40.9 s).
+- R4 Audio 8.5/10: doorbell measured as a clear E5 then C5 chime, +12.7 / +9.3 dB over the bed; A/B narration is about 1.5x Nell's normal speed, stem margins +14 dB; -14.4 LUFS; clipping flag is a false positive again. Their LOW: A and B ran on with a 0.1 s gap (fixed after the review: now 0.25 s).
+Unverified by anyone (needs a human ear): how "A" and "B" are pronounced (forced to /eɪ/ and /biː/, whisper hears them as "I" and "Be"); whether the new doorbell "feels" like one.
+Still open from round 1: midknock card swap pop at ~46.6 s; Nell's window reflection is only a sheen; 2D overlay shots read "dead camera" in qa_video; the vote tail has no extra sting.

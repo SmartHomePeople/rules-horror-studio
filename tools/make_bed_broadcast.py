@@ -103,12 +103,12 @@ def bellnote(f, dur=1.3):
     x = sum(g * np.sin(2 * np.pi * f * k * t_ + 0.3 * k) * np.exp(-t_ / (r * dur / 1.6)) for k, g, r in parts)
     x += 0.5 * np.sin(2 * np.pi * f * 1.004 * t_) * np.exp(-t_ / 0.35)                                          # a slow beat in the ring
     return x * np.clip(t_ / 0.002, 0, 1) + 0.25 * lp(rng.standard_normal(n), 6000) * np.exp(-t_ / 0.012)           # and the strike
-def doorbell():   # a plain two-note ding-dong: E5 then C5 (a falling major sixth is the classic chime)
-    d = np.zeros(int(2.4 * SR)); a = bellnote(659.3, 1.3); b = bellnote(523.3, 1.6)
+def doorbell(tail=1.6):   # a plain two-note ding-dong: E5 then C5 (a falling major sixth is the classic chime)
+    d = np.zeros(int(2.4 * SR)); a = bellnote(659.3, 1.3); b = bellnote(523.3, tail)
     d[: len(a)] += a; d[int(0.55 * SR): int(0.55 * SR) + len(b)] += 0.9 * b
     return reverb(d, 0.7, 0.18)
 put(sfx, doorbell(), s("bell1"), db(-9), 0.3)
-put(sfx, doorbell(), s("bell2"), db(-9), 0.3)
+put(sfx, doorbell(1.0), s("bell2"), db(-11), 0.3)
 # the reveal: a hard low hit, grain noise swelling to the vote
 ap = s("appear"); n = int(3.0 * SR); t_ = np.arange(n) / SR
 imp = np.sin(2 * np.pi * np.cumsum(52 * np.exp(-t_ / 0.5) + 30) / SR) * np.exp(-t_ / 1.0) + 0.5 * lp(rng.standard_normal(n), 400) * np.exp(-t_ / 0.25)

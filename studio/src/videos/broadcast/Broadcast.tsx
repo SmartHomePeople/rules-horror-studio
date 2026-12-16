@@ -98,7 +98,7 @@ const TvScreen: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, f
   const t0 = S.t0, age = t - t0, tone = sc.tone === "red" ? { bar: "#c4202c", ink: "#fff", glow: "rgba(255,60,70,0.35)" } : { bar: "#e9a416", ink: "#1a1204", glow: "rgba(255,190,60,0.3)" };
   const words = spoken(sc.line, t), all = lineText(sc.line);
   const k = interpolate(age, [0, 0.18], [0, 1], { extrapolateRight: "clamp" });
-  const creep = 1 + 0.1 * clamp(age / Math.max(1.5, le(sc.line) - t0 + 0.8));
+  const creep = 1 + 0.06 * clamp(age / Math.max(1.5, le(sc.line) - t0 + 0.8));
   const glitch = 6 * Math.sin(t * 1.3);
   const whip = age < 0.13 ? (1 - age / 0.13) : 0;
   // the text, split so the emphasised phrase can take its own line
@@ -121,7 +121,7 @@ const TvScreen: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, f
         {/* the banner */}
         <div style={{ position: "absolute", left: 0, right: 0, top: all.length > 9 ? 880 : 960, opacity: k, transform: `translateY(${(1 - k) * 60}px)` }}>
           <div style={{ background: tone.bar, color: tone.ink, fontFamily: FONT, fontSize: 78, letterSpacing: 4, padding: "26px 54px", boxShadow: `0 0 120px 20px ${tone.glow}` }}>{sc.head}</div>
-          <div style={{ background: "#f4f4f4", color: "#0a0c14", fontFamily: UI, fontWeight: 900, fontSize: all.length > 9 ? 64 : 82, lineHeight: 1.1, padding: "34px 54px 40px", minHeight: all.length > 9 ? 440 : 330, letterSpacing: 1 }}>
+          <div style={{ background: "#f4f4f4", color: "#0a0c14", fontFamily: UI, fontWeight: 900, fontSize: all.length > 10 ? 56 : all.length > 9 ? 64 : 82, lineHeight: 1.1, padding: "34px 80px 40px", minHeight: all.length > 9 ? 440 : 330, letterSpacing: 1 }}>
             <div>{first.join(" ").toUpperCase()}</div>
             {second.length > 0 && <div style={{ color: "#c4202c", marginTop: 14 }}>{second.join(" ").toUpperCase()}</div>}
           </div>

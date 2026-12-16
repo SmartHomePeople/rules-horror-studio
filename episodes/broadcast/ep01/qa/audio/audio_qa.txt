@@ -1,13 +1,13 @@
 AUDIO QA final.mp4
-DECODED 86.08 s mono @ 48000 Hz
+DECODED 79.68 s mono @ 48000 Hz
 
 == LEVEL ==
-INTEGRATED -14.6 LUFS   (target -14.0 LUFS)
-RANGE      6.6 LU
-TRUE PEAK  -1.5 dBFS   (ceiling -1.0 dBTP)
-VERDICT loudness is 0.6 LU under target  (ok)
-SAMPLE PEAK +1.41 dBFS
-CLIPPED SAMPLES 1723  <-- FIX
+INTEGRATED -14.4 LUFS   (target -14.0 LUFS)
+RANGE      4.4 LU
+TRUE PEAK  -2.1 dBFS   (ceiling -1.0 dBTP)
+VERDICT loudness is 0.4 LU under target  (ok)
+SAMPLE PEAK +0.87 dBFS
+CLIPPED SAMPLES 1616  <-- FIX
   NOTE a low-bitrate preview copy can overshoot on decode even when the master is clean.
   Check the deliverable itself before treating this as a mix defect.
 
@@ -16,44 +16,45 @@ DIGITAL-SILENCE runs >=0.2 s below -60 dB: 0
 NEAR-SILENCE runs >=0.2 s below -45 dB: 0
 
 == NOISE FLOOR ==
-quietest 10% of the file: 60-340 Hz +20.6 dB, 2-20 kHz -24.5 dB
-HISS MARGIN low band is +45.1 dB above the high band
+quietest 10% of the file: 60-340 Hz +20.1 dB, 2-20 kHz -15.2 dB
+HISS MARGIN low band is +35.3 dB above the high band
   (ok) the quiet passages are low-frequency room, not hiss.
 
 == VOICE AGAINST THE BED ==
 measured from stems: voice.wav against bed.wav
-  bc8         59.02s margin +12.6 dB
-  easton2     37.37s margin +12.6 dB
-  nell_12     75.36s margin +13.1 dB
-  nell_7      62.60s margin +14.3 dB
-  bc7         41.81s margin +14.5 dB
-  bc4         15.06s margin +15.0 dB
-  nell_10     70.57s margin +15.2 dB
-  dad_d2      64.96s margin +15.3 dB
-  nell_11     73.82s margin +15.3 dB
-  easton3     39.92s margin +15.4 dB
-  nell_9      67.69s margin +16.1 dB
-  easton1     30.94s margin +16.2 dB
-  nell_5      50.47s margin +16.7 dB
-  bc6         20.32s margin +16.8 dB
-  nell_6      56.12s margin +16.9 dB
-  bc5         17.12s margin +17.1 dB
-  bc3         13.13s margin +18.1 dB
-  bc2          9.51s margin +18.1 dB
-  nell_4      47.64s margin +18.5 dB
-  nell_3      34.83s margin +19.1 dB
-  dad_d1      26.72s margin +19.4 dB
-  nell_d1     24.87s margin +20.9 dB
-  nell_h1      0.30s margin +21.8 dB
-  bc1          6.12s margin +22.0 dB
-  nell_h2      3.43s margin +22.8 dB
-WORST LINE bc8 at +12.6 dB over the bed; median +16.7 dB
+  easton2     31.18s margin +12.7 dB
+  bc8         52.84s margin +12.7 dB
+  nell_12     69.17s margin +13.7 dB
+  opt_a       71.73s margin +13.8 dB
+  opt_b       73.16s margin +14.1 dB
+  nell_7      56.42s margin +14.5 dB
+  bc7         35.62s margin +14.8 dB
+  nell_10     64.38s margin +14.9 dB
+  nell_11     67.63s margin +15.0 dB
+  easton3     33.73s margin +15.0 dB
+  bc4         13.43s margin +15.0 dB
+  dad_d2      58.77s margin +15.4 dB
+  nell_9      61.50s margin +16.2 dB
+  easton1     24.76s margin +16.6 dB
+  bc5         15.49s margin +17.0 dB
+  nell_6      49.94s margin +17.1 dB
+  nell_5      44.28s margin +17.1 dB
+  bc2          7.88s margin +18.1 dB
+  bc3         11.50s margin +18.2 dB
+  nell_4      41.45s margin +18.8 dB
+  nell_3      28.64s margin +19.5 dB
+  dad_d1      20.53s margin +19.8 dB
+  nell_d1     18.68s margin +21.4 dB
+  bc1          4.49s margin +21.9 dB
+  nell_h1      0.30s margin +22.0 dB
+WORST LINE easton2 at +12.7 dB over the bed; median +16.2 dB
   guide: under +6 dB the bed competes with the words; +9 dB and up is comfortable.
 
-SPEECH COVERAGE 70% of the running time
-DEAD AIR 30%
-  gap  29.24- 30.94 s (1.70 s) <-- long enough to lose a viewer
-  gap  49.17- 50.47 s (1.30 s) <-- long enough to lose a viewer
-  gap  52.73- 56.12 s (3.40 s) <-- long enough to lose a viewer
-  gap  68.97- 70.57 s (1.60 s) <-- long enough to lose a viewer
-  gap  76.72- 86.08 s (9.36 s) <-- long enough to lose a viewer
+SPEECH COVERAGE 72% of the running time
+DEAD AIR 28%
+  gap  23.06- 24.76 s (1.70 s) <-- long enough to lose a viewer
+  gap  42.98- 44.28 s (1.30 s) <-- long enough to lose a viewer
+  gap  46.54- 49.94 s (3.40 s) <-- long enough to lose a viewer
+  gap  62.78- 64.38 s (1.60 s) <-- long enough to lose a viewer
+  gap  70.53- 71.73 s (1.20 s) <-- long enough to lose a viewer
+  gap  74.82- 79.68 s (4.86 s) <-- long enough to lose a viewer

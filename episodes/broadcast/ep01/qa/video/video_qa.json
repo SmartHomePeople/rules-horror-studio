@@ -3,8 +3,8 @@
   "w": 1080,
   "h": 1920,
   "fps": 30.0,
-  "nb_frames": "2581",
-  "dur": 86.1,
+  "nb_frames": "2389",
+  "dur": 79.7,
   "audio": [
    {
     "codec": "aac",
@@ -14,25 +14,26 @@
   ]
  },
  "motion_mix": {
-  "still": 1549,
-  "drift": 656,
-  "glide": 250,
-  "snap": 72,
-  "fast": 24,
+  "still": 1392,
+  "drift": 646,
+  "glide": 234,
+  "snap": 69,
+  "fast": 18,
   "cut": 29
  },
  "one_frame_anomalies": [],
  "frozen_runs": [],
  "unplanned_cuts": [
-  1583,
-  1587,
-  2201,
-  2237,
-  2275,
-  2281
+  339,
+  1398,
+  1401,
+  2000,
+  2036,
+  2089,
+  2095
  ],
- "luma_mean": 0.22926616668701172,
- "sat_mean": 0.4969695210456848,
- "cam_median_px_per_f": 0.05162585067914348,
- "moving_pct": 38.83720930232558
+ "luma_mean": 0.22029156982898712,
+ "sat_mean": 0.5087129473686218,
+ "cam_median_px_per_f": 0.05088142946136551,
+ "moving_pct": 40.494137353433835
 }
