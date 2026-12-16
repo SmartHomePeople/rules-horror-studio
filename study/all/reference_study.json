@@ -1,0 +1,229 @@
+{
+ "per_video": {
+  "v1": {
+   "file": "v1.mp4",
+   "duration_s": 65.17,
+   "fps": 30.0,
+   "frames": 1955,
+   "resolution": "720x1280",
+   "aspect": 0.5625,
+   "cuts": 3,
+   "cuts_per_min": 2.76,
+   "shot_len_s": {
+    "median": 11.95,
+    "min": 0.97,
+    "max": 40.3
+   },
+   "motion_pct": {
+    "still": 13.5,
+    "drift": 27.2,
+    "glide": 28.2,
+    "snap": 30.7,
+    "fast": 0.3,
+    "cut": 0.2
+   },
+   "moving_pct": 86.5,
+   "cam_px_per_f": {
+    "median": 1.068,
+    "p90": 8.575,
+    "max": 52.25
+   },
+   "pan_vs_zoom": {
+    "pan_median": 0.068,
+    "zoom_median_px_edge": 0.649,
+    "zoom_only_frames": 709
+   },
+   "luma": {
+    "mean": 0.443,
+    "p2": 0.13,
+    "p98": 0.863,
+    "contrast_std": 0.201
+   },
+   "saturation_mean": 0.487,
+   "shadow_crush_pct": 0.0,
+   "highlight_clip_pct": 0.15,
+   "ink_coverage_mean": 0.0167,
+   "palette_top": [
+    [
+     "0-30deg",
+     42.2
+    ],
+    [
+     "30-60deg",
+     4.6
+    ],
+    [
+     "210-240deg",
+     23.2
+    ],
+    [
+     "240-270deg",
+     6.8
+    ],
+    [
+     "300-330deg",
+     4.2
+    ],
+    [
+     "330-360deg",
+     14.5
+    ]
+   ]
+  },
+  "v2": {
+   "file": "v2.mp4",
+   "duration_s": 64.85,
+   "fps": 30.0,
+   "frames": 1945,
+   "resolution": "720x1280",
+   "aspect": 0.5625,
+   "cuts": 4,
+   "cuts_per_min": 3.7,
+   "shot_len_s": {
+    "median": 3.03,
+    "min": 0.17,
+    "max": 44.9
+   },
+   "motion_pct": {
+    "still": 14.0,
+    "drift": 35.4,
+    "glide": 33.4,
+    "snap": 16.8,
+    "fast": 0.2,
+    "cut": 0.2
+   },
+   "moving_pct": 86.0,
+   "cam_px_per_f": {
+    "median": 0.619,
+    "p90": 4.039,
+    "max": 33.24
+   },
+   "pan_vs_zoom": {
+    "pan_median": 0.087,
+    "zoom_median_px_edge": 0.234,
+    "zoom_only_frames": 517
+   },
+   "luma": {
+    "mean": 0.431,
+    "p2": 0.145,
+    "p98": 0.863,
+    "contrast_std": 0.18
+   },
+   "saturation_mean": 0.415,
+   "shadow_crush_pct": 0.0,
+   "highlight_clip_pct": 0.0,
+   "ink_coverage_mean": 0.0162,
+   "palette_top": [
+    [
+     "0-30deg",
+     39.0
+    ],
+    [
+     "30-60deg",
+     16.7
+    ],
+    [
+     "210-240deg",
+     18.9
+    ],
+    [
+     "240-270deg",
+     8.8
+    ],
+    [
+     "270-300deg",
+     3.7
+    ],
+    [
+     "330-360deg",
+     6.6
+    ]
+   ]
+  },
+  "v3": {
+   "file": "v3.mp4",
+   "duration_s": 63.17,
+   "fps": 30.0,
+   "frames": 1895,
+   "resolution": "720x1280",
+   "aspect": 0.5625,
+   "cuts": 1,
+   "cuts_per_min": 0.95,
+   "shot_len_s": {
+    "median": 31.58,
+    "min": 20.97,
+    "max": 42.2
+   },
+   "motion_pct": {
+    "still": 14.3,
+    "drift": 17.4,
+    "glide": 38.4,
+    "snap": 29.8,
+    "fast": 0.0,
+    "cut": 0.1
+   },
+   "moving_pct": 85.7,
+   "cam_px_per_f": {
+    "median": 1.548,
+    "p90": 6.143,
+    "max": 45.81
+   },
+   "pan_vs_zoom": {
+    "pan_median": 0.143,
+    "zoom_median_px_edge": 0.662,
+    "zoom_only_frames": 420
+   },
+   "luma": {
+    "mean": 0.409,
+    "p2": 0.102,
+    "p98": 0.85,
+    "contrast_std": 0.182
+   },
+   "saturation_mean": 0.485,
+   "shadow_crush_pct": 0.0,
+   "highlight_clip_pct": 0.32,
+   "ink_coverage_mean": 0.0287,
+   "palette_top": [
+    [
+     "0-30deg",
+     9.8
+    ],
+    [
+     "90-120deg",
+     12.1
+    ],
+    [
+     "120-150deg",
+     8.1
+    ],
+    [
+     "180-210deg",
+     8.5
+    ],
+    [
+     "210-240deg",
+     45.7
+    ],
+    [
+     "330-360deg",
+     4.4
+    ]
+   ]
+  }
+ },
+ "rulebook": {
+  "n_references": 3,
+  "shot_len_s_median": 11.95,
+  "cuts_per_min_median": 2.76,
+  "moving_pct_median": 86.0,
+  "cam_px_per_f_median": 1.068,
+  "zoom_only_frames_median": 517.0,
+  "luma_mean_median": 0.431,
+  "luma_p2_median": 0.13,
+  "contrast_std_median": 0.182,
+  "saturation_median": 0.485,
+  "ink_coverage_median": 0.017,
+  "_measured_at_width": 240,
+  "_caution": "Cross-check against the frames. A single metric that disagrees with your eyes is the metric's fault until proven otherwise."
+ }
+}

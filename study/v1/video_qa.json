@@ -1,0 +1,35 @@
+{
+ "specs": {
+  "w": 720,
+  "h": 1280,
+  "fps": 30.0,
+  "nb_frames": "1955",
+  "dur": 65.174,
+  "audio": [
+   {
+    "codec": "opus",
+    "sr": 48000,
+    "ch": 2
+   }
+  ]
+ },
+ "motion_mix": {
+  "still": 270,
+  "drift": 573,
+  "glide": 566,
+  "snap": 536,
+  "fast": 6,
+  "cut": 3
+ },
+ "one_frame_anomalies": [],
+ "frozen_runs": [],
+ "unplanned_cuts": [
+  111,
+  1320,
+  1926
+ ],
+ "luma_mean": 0.44297492504119873,
+ "sat_mean": 0.4862717390060425,
+ "cam_median_px_per_f": 0.9644912328955167,
+ "moving_pct": 86.02865916069601
+}

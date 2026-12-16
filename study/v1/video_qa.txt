@@ -1,0 +1,82 @@
+VIDEO v1.mp4
+SPECS 720x1280 @ 30.000 fps, 65.17 s, 1955 frames declared
+AUDIO opus 48000 Hz 2ch
+DECODED 1955 frames at 200x356 (65.17 s of frames)
+
+== STRUCTURE ==
+HARD CUTS (unplanned) 3: 0:03.73(f112), 0:44.03(f1321), 1:04.23(f1927)
+FAST/TRANSITION RUNS (decorrelated >2 f -- crossfade, flash or whip, NOT cuts) 2
+  0:44.40-0:44.50 (3 f)
+  0:57.83-0:57.93 (3 f)
+FROZEN RUNS (>=12 f with no change) 0
+ONE-FRAME ANOMALIES 0
+
+== IMAGE ==
+LUMA mean 0.443 (min 0.176 @0:08.37, max 0.889 @1:04.33)
+CONTRAST (std) mean 0.200; p2 0.132; p98 0.860
+SATURATION mean 0.486 (min 0.174, max 0.754)
+NEAR-BLACK frames 0
+BLOWN frames 0
+SHADOW CRUSH (>25% of frame under 2% luma) 0 frames
+HIGHLIGHT CLIP (>12% of frame over 98% luma) 3 frames, first 1:04.30
+LUMA FLICKER (sign-reversing frame to frame) 16 frames
+  0:02.60 (f78) amplitude 0.0043
+  0:03.70 (f111) amplitude 0.0535
+  0:09.87 (f296) amplitude 0.0113
+  0:09.97 (f299) amplitude 0.0472
+  0:10.20 (f306) amplitude 0.0090
+  0:10.27 (f308) amplitude 0.0066
+  0:10.50 (f315) amplitude 0.0068
+  0:21.50 (f645) amplitude 0.0058
+  0:24.17 (f725) amplitude 0.0041
+  0:26.33 (f790) amplitude 0.0250
+  0:26.37 (f791) amplitude 0.0148
+  0:44.40 (f1332) amplitude 0.0050
+  0:47.37 (f1421) amplitude 0.0044
+  0:53.17 (f1595) amplitude 0.0052
+  0:57.77 (f1733) amplitude 0.0076
+  1:04.33 (f1930) amplitude 0.0130
+
+== CAMERA ==
+MOTION MIX still 270 (14%), drift 573 (29%), glide 566 (29%), snap 536 (27%), fast 6 (0%), cut 3 (0%)
+  measured at 200 px wide; 1 px here = 3.6 px at output
+  camera is moving in 86% of frame gaps
+  NOTE: a mean-difference metric reports most of 'drift' as still. Trust this split, not that one.
+SPEED median 0.964 px/f, p90 7.266, max 44.47 @0:57.97
+  of which PAN median 0.064 px/f, ZOOM median 0.518 px/f at the frame edge
+  zoom-only frames (pan < 0.08 but zoom >= 0.08): 727 -- these are push-ins a translation-only metric would call 'still'
+STATIC HOLDS (>=8 f with a dead camera) 11
+  0:08.10 for 0.33 s
+  0:08.63 for 0.30 s
+  0:24.07 for 0.27 s
+  0:28.03 for 0.50 s
+  0:38.53 for 0.47 s
+  0:41.20 for 0.57 s
+  0:42.50 for 0.50 s
+  0:43.53 for 0.47 s
+  0:51.23 for 0.33 s
+  0:57.20 for 0.50 s
+  0:58.40 for 0.27 s
+CAMERA JUMPS (>12 px/f, no cut) 85
+  0:02.70 20.4 px/f
+  0:02.73 12.9 px/f
+  0:03.33 12.1 px/f
+  0:03.47 12.8 px/f
+  0:04.40 12.0 px/f
+  0:08.47 33.1 px/f
+  0:08.63 15.1 px/f
+  0:08.97 24.5 px/f
+  0:09.80 26.5 px/f
+  0:14.13 16.3 px/f
+  0:14.17 16.8 px/f
+  0:14.20 20.8 px/f
+  0:16.90 12.3 px/f
+  0:16.93 12.0 px/f
+  0:16.97 12.2 px/f
+  0:17.00 12.2 px/f
+  0:17.03 12.2 px/f
+  0:17.07 12.2 px/f
+  0:17.10 12.1 px/f
+  0:21.17 14.4 px/f
+
+CONTACT SHEETS 33 written to study/v1/sheet_*.jpg (60 frames each, frame + timestamp burned in)
