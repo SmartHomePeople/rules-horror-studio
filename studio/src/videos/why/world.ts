@@ -201,7 +201,7 @@ export class WhyWorld {
     // the rest of the city: south-side blocks beside the offices, the forecourt road and the test road
     for (const [xa, xb, sd] of [[196, 330, 1], [446, 580, 1], [276, 330, -1], [446, MERC.x0 - 6, -1], [-1000, -1000, 1]] as number[][]) {
       for (let k = 0, x = xa; x < xb; x += 8.3, k++) {
-        const v = (k * 5 + (sd > 0 ? 1 : 4)) % nV, mat = MT("fac" + v, facadeTex(v)), H = 9 + (k % 3) * 1.1, zf = sd * 8.5, zb = sd * 18;
+        const v = (k * 5 + (sd > 0 ? 1 : 4)) % nV, mat = MT("fac" + v, facadeTex(v)), H = 9 + (k % 3) * 1.1, zf = sd * (sd > 0 ? 13 : 8.5), zb = sd * 22;
         bx(x, 0, Math.min(zf, zb), x + 8.3, H, Math.max(zf, zb), wallC);
         if (sd < 0) fN(x, x + 8.3, 0, 10, zf + 0.03, mat); else fS(x, x + 8.3, 0, 10, zf - 0.03, mat);
         bx(x - 0.1, H, Math.min(zf, zb) - 0.1, x + 8.4, H + 0.5, Math.max(zf, zb) + 0.1, roofM);
@@ -289,8 +289,8 @@ export class WhyWorld {
     bx(TEST.wall - 0.1, 0, -14, TEST.wall, 0.16, 11, M("yline", "#ffd24a"));
     for (const z of [TEST.laneA, TEST.laneB]) { bx(TEST.x0 + 5, 0.02, z - 1.25, TEST.wall, 0.035, z - 1.15, M("laneY", "#e9d26a")); bx(TEST.x0 + 5, 0.02, z + 1.15, TEST.wall, 0.035, z + 1.25, M("laneY", "#e9d26a")); }
     bx(TEST.x0 + 40, 0, 18, TEST.x0 + 70, 5, 28, M("shed", "#7e8794")); bx(TEST.x0 + 40, 5, 17.8, TEST.x0 + 70, 5.5, 28.2, roofM);
-    bx(TEST.x0 + 80, 0, 14, TEST.x0 + 88, 3.4, 20, M("hut", "#c9b79a")); for (const x of [TEST.x0 + 81, TEST.x0 + 85]) bx(x, 1.4, 13.95, x + 1.4, 2.6, 14.02, wglass);
-    bx(TEST.x0 + 78, 3.4, 13, TEST.x0 + 90, 3.7, 21, roofM);
+    bx(TEST.x0 + 80, 0, 24, TEST.x0 + 88, 3.4, 30, M("hut", "#c9b79a")); for (const x of [TEST.x0 + 81, TEST.x0 + 85]) bx(x, 1.4, 23.95, x + 1.4, 2.6, 24.02, wglass);
+    bx(TEST.x0 + 78, 3.4, 23, TEST.x0 + 90, 3.7, 31, roofM);
     bx(TEST.x0 + 10, 0, -26, TEST.x0 + 60, 6, -18, M("shed2", "#9aa0ac")); bx(TEST.x0 + 10, 6, -26.2, TEST.x0 + 60, 6.4, -17.8, roofM);
     for (let x = TEST.x0 + 20; x < TEST.wall - 8; x += 12) for (const z of [-9, 5.5]) { bx(x, 0.02, z, x + 0.5, 0.55, z + 0.5, M("cone", "#ff7a1a")); bx(x - 0.05, 0.02, z - 0.05, x + 0.55, 0.06, z + 0.55, M("coneb", "#2a2a30")); }
     for (let x = TEST.x0 + 14; x < TEST.wall; x += 26) for (const z of [-11, 8]) { bx(x, 0.1, z, x + 0.16, 6.5, z + 0.16, poleM); b.add(new THREE.SphereGeometry(0.4, 10, 8).translate(x + 0.08, 6.5, z + 0.08), M("lampT", "#f6ebb8")); }
@@ -322,7 +322,7 @@ export class WhyWorld {
     mk("fin1", { color: "#5a7a9a", fin: true }); mk("fin2", { color: "#a85a4a", heavy: true });
     mk("proto", { color: "#e8d9a8", cut: true, fin: true, skin: true });
     mk("A", { color: "#a3adc0", heavy: true }); mk("B", { color: "#e1d6a8", cut: true, fin: true });
-    mk("w111", { color: "#5f8aa6", cut: true, fin: true, skin: true });
+    mk("w111", { color: "#d9d2bc", cut: true, fin: true, skin: true });
     mk("mp0", { color: "#7a5a4a", heavy: true }); mk("mp1", { color: "#86886a" });
     mk("tst0", { color: "#b4443a", heavy: true });
     this.people = new CardPool(R, 150);
@@ -558,8 +558,8 @@ export class WhyWorld {
       // the elephants (three, dropped onto the rigid car's cabin on "three"), twenty little dummies onto the crumple car's on "twenty"
       for (let k = 0; k < 3; k++) {
         const age = t - T_ELE - k * 0.16;
-        if (age > 0 && t < T_ELE_OFF + 0.2) { const y = lerp(7 + k * 2.2, 1.55 + k * 1.22, ease(age / 0.34)); const dir = t > T_ELE_OFF ? ease((t - T_ELE_OFF) / 0.2) : 0;
-          this.people.put(elephantTex(), [xW + 0.2 + (k % 2 ? 0.25 : -0.2), y + dir * 6, zA], cam, 1.2, 0.69, { flip: true }); }
+        if (age > 0 && t < T_ELE_OFF + 0.2) { const y = lerp(9 + k * 3, 1.55 + k * 2.5, ease(age / 0.34)); const dir = t > T_ELE_OFF ? ease((t - T_ELE_OFF) / 0.2) : 0;
+          this.people.put(elephantTex(), [xW + 0.2 + (k % 2 ? 0.25 : -0.2), y + dir * 6, zA], cam, 2.6, 0.69, { flip: true }); }
       }
       const nMini = 20;
       for (let k = 0; k < nMini; k++) {
@@ -571,7 +571,7 @@ export class WhyWorld {
       walker("crew", TEST.x0 + 8, TEST.wall - 18, 7.5, 0.8, 0.2); walker("crew", TEST.x0 + 20, TEST.wall - 10, -9.5, -0.7, 0.5, { item: "paper" });
       person("crew", 396, 6.4, { face: t > T_HIT_A - 0.2 && t < T_HIT_A + 1.0 ? "shock" : "neutral", pose: { la: 0.3, ra: t < T_HIT_A ? 1.6 : 0.4 } });
       person("crew", 399, -9, { face: "neutral", pose: { la: 1.2, ra: 0.3, item: "paper" } });
-      person("crew", 402, 4.5, { face: "neutral", pose: { la: 0.3, ra: 0.3 }, flip: true }); person("super", TEST.x0 + 82, 12.3, { face: "neutral", pose: { la: 0.3, ra: 1.0, item: "paper" } });
+      person("crew", 402, 4.5, { face: "neutral", pose: { la: 0.3, ra: 0.3 }, flip: true }); person("super", TEST.x0 + 82, 22.3, { face: "neutral", pose: { la: 0.3, ra: 1.0, item: "paper" } });
       car("tst0", TEST.x0 + 48, 12, 0).pose(0, 0, 0, 0);
     }
     // ---------------------------------------------------------------- n11-n13: 1959, the maker's forecourt

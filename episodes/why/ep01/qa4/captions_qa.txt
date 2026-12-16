@@ -1,0 +1,43 @@
+CAPTION QA
+195 caption words across 13 lines
+
+  [HIGH    ]   3.94s  'nineteen' is on screen but is not in the script line n2: "You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend."
+  [HIGH    ]   4.04s  'fifty' is on screen but is not in the script line n2: "You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend."
+  [HIGH    ]   4.42s  '-two,' is on screen but is not in the script line n2: "You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend."
+  [HIGH    ]  34.20s  'fifty' is on screen but is not in the script line n9: "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
+  [HIGH    ]  36.48s  'five' is on screen but is not in the script line n9: "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
+  [HIGH    ]  40.00s  'fifty' is on screen but is not in the script line n9: "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
+  [HIGH    ]  42.24s  'twenty' is on screen but is not in the script line n9: "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
+  [HIGH    ]  45.22s  'one' is on screen but is not in the script line n10: "Ten times the distance, one-tenth the force."
+  [HIGH    ]  45.32s  'tenth' is on screen but is not in the script line n10: "Ten times the distance, one-tenth the force."
+  [HIGH    ]  48.19s  'Mercedes' is on screen but is not in the script line n11: "In 1959, [Mercedes](/mɚsˈeɪdiz/) introduced the W111, built around this very idea."
+  [MEDIUM  ]   0.00s  'He' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]   1.04s  'a' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]   3.26s  line n2 has 1 scripted word(s) with no caption: 1952
+  [MEDIUM  ]   3.26s  'You' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]   3.94s  'nineteen' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]   8.04s  'Thick' is on screen 60 ms (1.8 frames) -- too brief to read
+  [MEDIUM  ]   8.94s  'heavy' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  11.21s  'But' is on screen 120 ms (3.6 frames) -- too brief to read
+  [MEDIUM  ]  13.49s  'He' is on screen 120 ms (3.6 frames) -- too brief to read
+  [MEDIUM  ]  14.31s  'the' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  18.02s  'It' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  19.34s  'half' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  21.11s  'When' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  21.21s  'a' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  22.37s  'the' is on screen 40 ms (1.2 frames) -- too brief to read
+  [MEDIUM  ]  24.39s  'Your' is on screen 80 ms (2.4 frames) -- too brief to read
+  [MEDIUM  ]  28.01s  'So' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  28.11s  'he' is on screen 80 ms (2.4 frames) -- too brief to read
+  [MEDIUM  ]  32.02s  'The' is on screen 120 ms (3.6 frames) -- too brief to read
+  [MEDIUM  ]  33.16s  'the' is on screen 60 ms (1.8 frames) -- too brief to read
+  [MEDIUM  ]  34.06s  line n9 has 4 scripted word(s) with no caption: 50 5 50 20
+  [MEDIUM  ]  39.76s  'Give' is on screen 80 ms (2.4 frames) -- too brief to read
+  [MEDIUM  ]  43.90s  line n10 has 1 scripted word(s) with no caption: onetenth
+  [MEDIUM  ]  45.22s  'one' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  46.61s  line n11 has 1 scripted word(s) with no caption: mercedesmsediz
+  [MEDIUM  ]  54.54s  'He' is on screen 80 ms (2.4 frames) -- too brief to read
+  [MEDIUM  ]  58.10s  'He' is on screen 80 ms (2.4 frames) -- too brief to read
+  [LOW     ]  54.54s  line n13 ends without punctuation: "ding exactly how they should"
+
+SUMMARY high 10, medium 27, low 1

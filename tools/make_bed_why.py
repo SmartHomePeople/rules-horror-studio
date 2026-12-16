@@ -68,10 +68,14 @@ seams = [ev["s"] - 0.02 for ev in T["events"] if ev["id"] in ("n2", "n3", "n4", 
 seams += [T["cut1"]] if "cut1" in T else [0.8]
 for sm in seams: put(sfx, whoosh(0.34), sm - 0.17, db(-21), 0.0)
 th = wt("n6", "stops")
-put(sfx, mixs(thud(48, 1.4, 0.3), crunch(0.5, 500, 5000, 0.08)), th - 0.02, db(-9))               # the rigid stop: sudden, short, hard
+put(sfx, mixs(thud(48, 1.4, 0.3), crunch(0.5, 500, 5000, 0.08)), th - 0.02, db(-13))               # the rigid stop: sudden, short, hard
 tk = E["n7"]["s"] + 0.5
 put(sfx, crunch(1.9, 200, 3000, 0.8), tk, db(-12))                                         # the long stop: a slower, softer crumple
 put(sfx, thud(40, 1.8, 0.5), tk, db(-18))
+for tr in (E["n8"]["s"] + 0.75, E["n10"]["s"] + 0.85):                                      # the two side-by-side runs: hard stop + soft crumple
+    put(sfx, mixs(thud(48, 1.0, 0.25), crunch(0.4, 500, 5000, 0.08)), tr - 0.02, db(-17))
+    put(sfx, crunch(1.4, 200, 3000, 0.7), tr + 0.02, db(-19))
+for k in range(int((11.0 - 3.58) / 0.9)): put(sfx, mixs(crunch(0.25, 1800, 7000, 0.05), thud(180, 0.25, 0.04)), 3.576 + 0.9 * k, db(-23), -0.2)   # the hammer on steel
 te = wt("n9", "three")
 for k in range(3): put(sfx, thud(64 - 6 * k, 0.5, 0.1), te + k * 0.12, db(-17 - k))         # three elephants landing
 t0 = E["n13"]["s"] + 0.2
@@ -89,7 +93,7 @@ for ev in T["events"]:
     if "voice" in ev:
         a, b = int((ev["s"] - 0.12) * SR), int((ev["e"] + 0.25) * SR); voice[max(0, a):b] = 0.0
 k = int(0.12 * SR); voice = np.convolve(voice, np.ones(k) / k, "same")
-mus_g = db(-9) + (1 - db(-9)) * voice; sfx_g = db(-17) + (1 - db(-17)) * voice
+mus_g = db(-12) + (1 - db(-12)) * voice; sfx_g = db(-23) + (1 - db(-23)) * voice
 mix = mus * mus_g[:, None] + sfx * sfx_g[:, None]
 pk = np.abs(mix).max(); mix = mix * min(1.0, db(-3) / pk)
 pcm = (np.clip(mix, -1, 1) * 32767).astype("<i2")
