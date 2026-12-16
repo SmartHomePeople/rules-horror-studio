@@ -279,7 +279,7 @@ class Car {
     this.nose.position.y = 0.2 * u * (this.o.cut ? 0 : 1);
     this.pleats.forEach((p, i) => { p.scale.y = 1 + 7 * u; p.position.y = (this.o.heavy ? 1.0 : 0.9) + 0.02 * i * u; p.rotation.z = 0.5 * u * (i % 2 ? 1 : -1); });
     const a = 0.03 + 0.16 * u;
-    this.railMesh.forEach((r, i) => { const s = this.nose.scale.x; r.scale.set(0.2 * s * 1.3, 0.05, 0.07); r.position.y = 0.54 + (i % 2 ? a : -a); r.rotation.z = (i % 2 ? 1 : -1) * (0.15 + 1.1 * u); });
+    this.railMesh.forEach((r, i) => { const s = this.nose.scale.x; r.scale.set(0.2 * s * 1.3, 0.08, 0.1); r.position.y = 0.54 + (i % 2 ? a : -a); r.rotation.z = (i % 2 ? 1 : -1) * (0.15 + 1.1 * u); });
     const bodyHex = mixHex(this.base, heatHex(heat), clamp01(heat * 1.2) * 0.9);
     this.bodyMats.forEach((m) => m.color.set(bodyHex));
     this.railMat.color.set(heatHex(rail));
@@ -411,6 +411,8 @@ export class WhyWorld {
     P(T_CRUMPLE_HIT, at("lab", 7.6, 0.8, 0.0), 6, 1.4, 1.0, 0.9);
     P(ls("n13") + 0.3, at("wall", 7.4, 0.9, 2.9), 8, 3.0, 1.8, 1.2);
     P(ls("n13") + 1.6, at("wall", 7.2, 0.9, 2.9), 6, 2.4, 1.6, 1.0);
+    P(ls("n13") + 3.0, at("wall", 7.4, 1.0, 2.9), 6, 2.0, 1.8, 1.1);
+    P(ls("n13") + 4.4, at("wall", 7.4, 1.0, 2.9), 6, 2.0, 1.8, 1.1);
     this.plan.forEach((ev, e) => { for (let k = 0; k < ev.n; k++) this.pu.push({ q: this.puffs[(this.pu.length) % this.puffs.length], ev: e, k }); });
   }
 
@@ -443,7 +445,7 @@ export class WhyWorld {
     const camp = cam as THREE.Camera;
     // ---------------- yard: the hook ----------------
     const u1 = smooth((t - T_CRUSH) / 0.75), heatA = (1 - smooth((t - T_CRUSH - 0.15) / 1.2)) * smooth((t - T_CRUSH + 0.02) / 0.1);
-    this.cars.hero.pose(u1 * 0.9, Math.min(1, heatA * 1.1), 0);
+    this.cars.hero.pose(u1, Math.min(0.55, heatA * 0.6), 0);
     this.can.scale.set(1 + 0.25 * u1, 1 - 0.7 * u1, 1 + 0.25 * u1); this.can.position.y = 0.275 * (1 - 0.7 * u1);
     // ---------------- street: nothing moves but the camera; the steel is still ----------------
     for (const k of ["t1", "t2", "t3"]) this.cars[k].pose(0, 0, 0);
@@ -483,7 +485,7 @@ export class WhyWorld {
     const te = wt("n9", "three", "s");
     this.eles.forEach((el, k) => {
       const age = t - te - k * 0.12, on = age > 0 ? ease(age / 0.18) : 0;
-      el.set(on > 0 ? elephantTex(clamp01((age - 0.2) * 1.2)) : null, at("lab", 12.95 + 0.1 * (k % 2), 2.83 + 0.5 * k - (1 - on) * 2.0, 0.35), camp, 0.5 * (0.6 + 0.4 * on));
+      el.set(on > 0 ? elephantTex(clamp01((age - 0.2) * 1.2)) : null, at("lab", 12.95 + 0.08 * (k % 2), 2.84 + 0.6 * k - (1 - on) * 2.0, 0.06), camp, 0.5 * (0.6 + 0.4 * on));
     });
     // ---------------- show: 1959, the engineer by the car ----------------
     cc.barenyi.set(t > wt("n12", "was", "s") - 0.05 ? personTex("engineer", "smile", 0) : null, at("show", 3.4, 0, 1.4), camp, 1);
@@ -491,7 +493,7 @@ export class WhyWorld {
     // ---------------- wall: the ending ----------------
     const tAfter = ls("n13"), tLook = wt("n13", "made", "s") - 0.2;
     this.cars.endTank.pose(0.04, 0.0, 0, 0);
-    this.cars.endW111.pose(0.95, 0.15, 0.12, 0);
+    this.cars.endW111.pose(1.0, 0.2, 0.12, 0);
     this.crew.forEach((cw, k) => {
       const tk = t - tAfter - k * 0.18, walkU = clamp01(tk / (tLook - tAfter)), run = smooth((t - tLook) / 1.5);
       const xw = 1.8 + 4.4 * walkU - 0.5 * run - k * 0.7 * (1 - 0.6 * run), zw = 0.4 - 2.1 * run + (k - 1) * 0.25;
