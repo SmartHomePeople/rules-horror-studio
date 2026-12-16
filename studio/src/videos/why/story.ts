@@ -50,13 +50,14 @@ export const T_SLIDE_END = wt("n6", "stops", "s", 1);   // "...until something i
 export const T_HIT_B = ls("n7") + 0.45;                 // the crumple car meets the wall
 export const T_CMP1 = ls("n8") + 0.75;                  // side-by-side run 1
 export const T_CMP2 = ls("n10") + 0.85;                 // side-by-side run 2
-export const T_SKIN_OFF = ls("n4") + 1.1;               // the mechanic lifts the body panel
+export const T_HIT_P = wt("n4", "designed", "s") + 0.1;   // the prototype meets the barricade
+export const T_SKIN_OFF = ls("n4") + 1.1;
 export const T_SKIN_FIN = wt("n13", "deciding", "s");   // final cutaway
 
 export type LightName = "day" | "factory" | "office" | "overcast" | "gold";
 /** which light preset each stretch of the film uses (the world looks the same from any direction: the sun is fixed) */
 export const LIGHT_AT: [number, LightName][] = [
-  [0, "day"], [3.2, "factory"], [11.1, "office"], [21.0, "overcast"], [46.4, "gold"],
+  [0, "day"], [3.3, "factory"], [11.1, "office"], [ls("n6") - 0.1, "overcast"], [ls("n11") - 0.2, "gold"],
 ];
 export const lightAt = (t: number): LightName => { let l: LightName = "day"; for (const [s, n] of LIGHT_AT) if (t >= s) l = n; return l; };
 
@@ -69,10 +70,9 @@ export const KEYS: Key[] = [
   K(0.0, [3, 1.5, 6.5], [28, 1.1, 0.8], 44),
   K(T_CUT1 - 0.03, [10, 1.45, 6.5], [31, 1.0, 0.8], 44),
   K(T_CUT1, [30.5, 1.5, 8.4], [38.6, 0.8, 1.2], 46, { cut: true, dof: 4 }),
-  K(2.9, [34.4, 1.2, 6.4], [39.6, 0.7, 1.4], 40, { dof: 3 }),
+  K(2.9, [34.4, 1.2, 5.4], [39.6, 0.7, 1.4], 40, { dof: 3 }),
   // ---- n2: 1952, the motor factory (the road runs through the open gates) ----
-  K(3.3, [96, 2.6, 4.0], [112, 2.4, 9.5], 52, { travel: true }),
-  K(3.55, [107, 3.2, 7.0], [100.5, 3.6, 10.6], 38, { travel: true, dof: 6 }),
+  K(3.5, [106, 3.2, 5.0], [100.5, 3.6, 10.6], 38, { travel: true, dof: 6 }),
   K(4.9, [104.8, 3.4, 8.8], [100.5, 3.6, 10.6], 28),
   K(5.05, [103, 3.0, 12.5], [122, 1.6, 3.5], 52, { travel: true }),
   K(7.3, [116, 2.6, 12.8], [138, 1.3, 3.5], 50),
@@ -82,22 +82,25 @@ export const KEYS: Key[] = [
   K(9.9, [123.6, 1.3, -1.5], [125.2, 1.1, -5.6], 30, { dof: 3 }),
   K(10.0, [133, 1.6, 12.5], [134.5, 1.0, -1.5], 46, { travel: true }),
   K(10.9, [141, 1.6, 12.5], [142.2, 1.0, -1.5], 46),
-  // ---- n3: the engineering office ----
-  K(11.2, [203, 1.6, -1.0], [210, 1.3, -16], 54, { travel: true }),
-  K(12.3, [207, 1.5, -10.5], [211, 1.1, -18], 40),
-  K(13.4, [210.4, 1.45, -14.0], [211.2, 1.2, -18.4], 28, { dof: 3 }),
-  // ---- n4: the workshop, the panel comes off, the cutaway ----
-  K(13.55, [232, 1.8, -3.0], [238, 1.2, -17], 52, { travel: true }),
-  K(15.0, [237, 1.5, -9.5], [238.8, 1.2, -17], 52),
-  K(16.4, [243, 1.3, -10.5], [241, 1.0, -17], 42),
-  K(17.85, [238, 1.7, -4.5], [238, 1.0, -17], 50),
-  // ---- n5: the executive office ----
-  K(18.05, [264, 1.7, -2.5], [264, 1.5, -17.5], 50, { travel: true }),
-  K(19.2, [264.4, 1.45, -9.5], [264.2, 1.4, -18], 38),
-  K(20.9, [263.6, 1.5, -12.0], [264.2, 1.45, -19.0], 26, { dof: 3 }),
+  // ---- n3: the workshop: Béla and the crew build the prototype ----
+  K(11.2, [222, 1.8, -3.2], [237, 1.3, -17], 52, { travel: true }),
+  K(12.3, [236.5, 1.6, -8.0], [239, 1.3, -17], 46),
+  K(13.4, [238.5, 1.5, -9.4], [238.8, 1.3, -17], 38),
+  // ---- n4: the cage holds, then the car is run into the barricade and the nose and tail crush ----
+  K(13.55, [240.0, 1.4, -9.6], [239.4, 1.3, -17], 34),
+  K(15.2, [238.5, 1.6, -8.2], [240.2, 1.2, -17], 46),
+  K(T_HIT_P - 1.2, [240, 1.5, -9], [243.5, 1.1, -17], 46),
+  K(T_HIT_P - 0.1, [243.5, 1.3, -9.4], [246.2, 1.0, -17], 36),
+  K(T_HIT_P + 0.7, [244.5, 1.2, -9.8], [246.0, 0.9, -17], 30),
+  K(le("n4") - 0.05, [241, 1.7, -5.5], [243, 1.0, -17], 50),
+  // ---- n5: the executive office: the boss ----
+  K(ls("n5"), [264, 1.7, -2.5], [264, 1.5, -17.5], 50, { travel: true }),
+  K(ls("n5") + 0.7, [264.4, 1.45, -9.5], [264.2, 1.45, -18], 38),
+  K(ls("n5b") + 0.2, [263.7, 1.55, -12.4], [264.2, 1.5, -19.2], 26, { dof: 3 }),
+  K(le("n5b") - 0.1, [263.0, 1.5, -10.0], [264.2, 1.4, -19], 30),
   // ---- n6: the rigid car, the wall, the driver who keeps going ----
-  K(21.1, [376, 3.5, 12.5], [392, 1.2, 2], 50, { travel: true }),
-  K(21.95, [404, 1.3, 9.5], [410, 1.1, 2], 42),
+  K(ls("n6"), [376, 3.5, 12.5], [392, 1.2, 2], 50, { travel: true }),
+  K(ls("n6") + 0.85, [404, 1.3, 9.5], [410, 1.1, 2], 42),
   K(T_HIT_A - 0.1, [412.8, 1.45, 7.8], [416.5, 1.1, 2], 34),
   K(T_HIT_A + 0.6, [414.3, 1.4, 6.4], [417.3, 1.2, 2], 30),
   K(T_SLIDE_END - 0.6, [414.8, 1.35, 5.4], [416.6, 1.15, 2], 26, { dof: 3 }),

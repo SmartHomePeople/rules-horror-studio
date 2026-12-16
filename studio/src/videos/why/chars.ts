@@ -41,21 +41,35 @@ export const facadeTex = (v: number) => cv("facade" + v, 512, 640, (g, r) => {
     const x0 = 44 + c * 156;
     g.fillStyle = V.shutter; g.fillRect(x0 - 26, y0, 24, 150); g.fillRect(x0 + 92, y0, 24, 150);
     g.fillStyle = V.trim; g.fillRect(x0 - 4, y0 - 6, 100, 166);
-    g.fillStyle = "#4a5d72"; g.fillRect(x0, y0, 92, 154);
-    g.fillStyle = "rgba(190,215,235,.5)"; g.fillRect(x0 + 6, y0 + 6, 36, 60);
+    g.clearRect(x0, y0, 92, 154);
     g.strokeStyle = V.trim; g.lineWidth = 6; g.beginPath(); g.moveTo(x0 + 46, y0); g.lineTo(x0 + 46, y0 + 154); g.moveTo(x0, y0 + 76); g.lineTo(x0 + 92, y0 + 76); g.stroke();
     g.fillStyle = "#8a7e6e"; g.fillRect(x0 - 8, y0 + 158, 108, 12);
-    if (r() > 0.55) { g.fillStyle = "#c8a24a"; g.fillRect(x0 + 6, y0 + 100, 30, 48); }       // a lit lamp behind the glass
   }
   // shop floor: awning, window, door (no signs)
   g.fillStyle = V.awn[0]; g.fillRect(14, 452, 484, 40);
   for (let i = 0; i < 12; i++) { g.fillStyle = V.awn[i % 2]; g.fillRect(14 + i * 40.3, 452, 40.3, 40); }
   g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(14, 452, 484, 40);
-  g.fillStyle = "#b9d0c8"; g.fillRect(34, 502, 270, 120); g.fillStyle = "#e8c88a"; g.fillRect(48, 580, 240, 38);
-  for (let i = 0; i < 7; i++) { g.fillStyle = ["#b4443a", "#2f5f8f", "#c2893a", "#3f7a5a"][i % 4]; g.fillRect(56 + i * 34, 556, 22, 26); }
-  g.strokeStyle = V.trim; g.lineWidth = 8; g.strokeRect(34, 502, 270, 120);
-  g.fillStyle = V.shutter; g.fillRect(344, 498, 120, 142); g.fillStyle = "#c8a24a"; g.beginPath(); g.arc(446, 574, 6, 0, 7); g.fill();
+  g.clearRect(34, 502, 270, 120);
+  g.strokeStyle = V.trim; g.lineWidth = 8; g.strokeRect(34, 502, 270, 120); g.beginPath(); g.moveTo(169, 502); g.lineTo(169, 622); g.stroke();
+  g.fillStyle = V.shutter; g.fillRect(344, 498, 120, 142); g.clearRect(360, 514, 88, 56); g.strokeStyle = V.trim; g.lineWidth = 6; g.strokeRect(360, 514, 88, 56); g.fillStyle = "#c8a24a"; g.beginPath(); g.arc(446, 574, 6, 0, 7); g.fill();
   g.strokeStyle = INK; g.lineWidth = 4; g.strokeRect(344, 498, 120, 142);
+});
+/** what is behind the glass: lit rooms (curtains, lamp, picture, shelves) and the shop (shelves of goods, a counter): same layout as facadeTex, painted on a panel set back behind it */
+export const interiorTex = (v: number) => cv("interior" + v, 512, 640, (g, r) => {
+  g.fillStyle = "#6a5848"; g.fillRect(0, 0, 512, 640);
+  const room = (x0: number, y0: number, w: number, h: number) => {
+    const gr = g.createLinearGradient(0, y0, 0, y0 + h); gr.addColorStop(0, "#e8cf9a"); gr.addColorStop(1, "#b9965c"); g.fillStyle = gr; g.fillRect(x0 - 10, y0 - 10, w + 20, h + 20);
+    g.fillStyle = "#a8423a"; g.fillRect(x0 - 10, y0 - 10, 18, h + 20); g.fillRect(x0 + w - 8, y0 - 10, 18, h + 20);
+    if (r() > 0.4) { g.fillStyle = "#6a4a30"; g.fillRect(x0 + 18, y0 + 56, 34, h - 56); g.fillStyle = "#c8a24a"; for (let i = 0; i < 4; i++) g.fillRect(x0 + 22, y0 + 66 + i * 22, 26, 12); }
+    g.fillStyle = "#4a5a72"; g.fillRect(x0 + w - 56, y0 + 26, 36, 46); g.strokeStyle = "#e8d8a8"; g.lineWidth = 4; g.strokeRect(x0 + w - 56, y0 + 26, 36, 46);
+    g.strokeStyle = "#3a3028"; g.lineWidth = 3; g.beginPath(); g.moveTo(x0 + w / 2, y0 - 10); g.lineTo(x0 + w / 2, y0 + 30); g.stroke(); g.fillStyle = "#fff0b0"; g.beginPath(); g.arc(x0 + w / 2, y0 + 38, 14, 0, 7); g.fill();
+    g.fillStyle = "#8a6a44"; g.fillRect(x0 - 10, y0 + h - 28, w + 20, 38);
+  };
+  for (const y0 of [60, 336]) for (let c = 0; c < 3; c++) room(44 + c * 156, y0, 92, 154);
+  g.fillStyle = "#cdb88c"; g.fillRect(24, 492, 300, 148);
+  for (let i = 0; i < 3; i++) { g.fillStyle = "#7a5a3a"; g.fillRect(34, 520 + i * 36, 280, 8); for (let k = 0; k < 9; k++) { g.fillStyle = ["#b4443a", "#2f5f8f", "#c2893a", "#3f7a5a", "#e8d8a8"][(k + i) % 5]; g.fillRect(40 + k * 30, 494 + i * 36 + (i ? 2 : 0), 20, 26); } }
+  g.fillStyle = "#5a3a28"; g.fillRect(24, 592, 300, 48); g.fillStyle = "#e8c88a"; g.fillRect(40, 580, 70, 12);
+  g.fillStyle = "#5a4a3a"; g.fillRect(340, 492, 140, 148); g.fillStyle = "#cfd8dc"; g.fillRect(352, 506, 80, 50);
 });
 export const factoryWindowsTex = () => cv("factwin", 512, 512, (g, r) => {
   g.fillStyle = "#8d4b3b"; g.fillRect(0, 0, 512, 512);
@@ -114,24 +128,24 @@ export const sketchTex = (state: number, prog: number) => {
 };
 
 // ---------------- people ----------------
-export type Face = "neutral" | "worried" | "frown" | "shock" | "relief" | "smile" | "wince" | "confused" | "calm";
+export type Face = "neutral" | "worried" | "frown" | "shock" | "relief" | "smile" | "wince" | "confused" | "calm" | "talk" | "yell";
 export type Item = "none" | "hammer" | "torch" | "paper" | "pencil" | "panel" | "wrench" | "model" | "crossed";
 export type Pose = { la?: number; ra?: number; item?: Item; stride?: number };
-type Look = { coat: string; pants: string; hair: string; skin: string; hat?: string; hatStyle?: "cap" | "fedora" | "hard"; tie?: string; bald?: boolean; apron?: string; dress?: boolean; dummy?: boolean };
+type Look = { coat: string; pants: string; hair: string; skin: string; hat?: string; hatStyle?: "cap" | "fedora" | "hard" | "bowler" | "cloche"; tie?: string; bald?: boolean; apron?: string; dress?: boolean; dummy?: boolean; stripe?: string; vest?: string; stache?: boolean; glasses?: boolean; pockets?: boolean; buttons?: boolean; bib?: string; dots?: string; scarf?: string; collar?: string };
 export const LOOKS: Record<string, Look> = {
-  bela: { coat: "#e9e4d6", pants: "#2c2f3a", hair: "#2a1e18", skin: "#f1c9a2", tie: "#3a3f58" },
-  eng: { coat: "#a9a58f", pants: "#3a3d4a", hair: "#4a3a2a", skin: "#f0c8a4", tie: "#6a3a3a" },
-  boss: { coat: "#6b7280", pants: "#3a3d48", hair: "#cfcfcf", skin: "#ecd0b6", tie: "#8a2a2a", bald: true },
-  worker: { coat: "#3f6a98", pants: "#3a4a62", hair: "#2a2020", skin: "#e3b98f", hat: "#3f6a98", hatStyle: "cap" },
-  worker2: { coat: "#8a6a3a", pants: "#40392e", hair: "#3a2a20", skin: "#d6a67a", hat: "#8a6a3a", hatStyle: "cap" },
-  mech: { coat: "#7a6a4a", pants: "#6a5a3a", hair: "#2a2020", skin: "#e6bc94", hat: "#4a4a4a", hatStyle: "cap" },
-  super: { coat: "#efece2", pants: "#3a3d4a", hair: "#a8a8a8", skin: "#ecc9a6", tie: "#3a4a72", bald: true },
-  ped1: { coat: "#7d7a72", pants: "#3a3d48", hair: "#3a2a20", skin: "#efc9a6", hat: "#5a5a5a", hatStyle: "fedora" },
-  ped2: { coat: "#5f7a58", pants: "#4a4238", hair: "#6a4a2a", skin: "#f1cfae", },
-  ped3: { coat: "#b4443a", pants: "#b4443a", hair: "#2a1e18", skin: "#f0cfb0", dress: true },
-  ped4: { coat: "#46628a", pants: "#2e3446", hair: "#8a8a8a", skin: "#e8c4a0", hat: "#46628a", hatStyle: "fedora" },
-  ped5: { coat: "#c8a24a", pants: "#7a6a4a", hair: "#5a3a2a", skin: "#f0cfb0", dress: true },
-  crew: { coat: "#ff7a1a", pants: "#3a4358", hair: "#2a2020", skin: "#c99067", hat: "#ff7a1a", hatStyle: "hard" },
+  bela: { coat: "#e6e0cf", pants: "#2c2f3a", hair: "#2a1e18", skin: "#f1c9a2", tie: "#3a3f58", collar: "#fbf8ee", pockets: true, vest: "#6a7186" },
+  eng: { coat: "#a9a58f", pants: "#3a3d4a", hair: "#4a3a2a", skin: "#f0c8a4", tie: "#6a3a3a", collar: "#f4f0e4", pockets: true, glasses: true },
+  boss: { coat: "#59606e", pants: "#3a3d48", hair: "#cfcfcf", skin: "#ecd0b6", tie: "#8a2a2a", bald: true, hat: "#25262d", hatStyle: "bowler", stripe: "#7d8493", vest: "#8a7448", stache: true, glasses: true, collar: "#f4f0e4", pockets: true },
+  worker: { coat: "#3f6a98", pants: "#3a4a62", hair: "#2a2020", skin: "#e3b98f", hat: "#3f6a98", hatStyle: "cap", bib: "#35597f", buttons: true, pockets: true },
+  worker2: { coat: "#8a6a3a", pants: "#40392e", hair: "#3a2a20", skin: "#d6a67a", hat: "#6a4f2a", hatStyle: "cap", apron: "#4a3a28", pockets: true, stache: true },
+  mech: { coat: "#7a6a4a", pants: "#6a5a3a", hair: "#2a2020", skin: "#e6bc94", hat: "#4a4a4a", hatStyle: "cap", bib: "#5f5238", buttons: true, glasses: true },
+  super: { coat: "#efece2", pants: "#3a3d4a", hair: "#a8a8a8", skin: "#ecc9a6", tie: "#3a4a72", bald: true, stache: true, pockets: true, collar: "#ffffff", glasses: true },
+  ped1: { coat: "#7d7a72", pants: "#3a3d48", hair: "#3a2a20", skin: "#efc9a6", hat: "#5a5a5a", hatStyle: "fedora", stripe: "#9a978e", collar: "#f1ede0", scarf: "#a8433a", buttons: true },
+  ped2: { coat: "#5f7a58", pants: "#4a4238", hair: "#6a4a2a", skin: "#f1cfae", collar: "#efe9d6", buttons: true, pockets: true, scarf: "#d8b44a" },
+  ped3: { coat: "#b4443a", pants: "#b4443a", hair: "#2a1e18", skin: "#f0cfb0", dress: true, dots: "#f4e6d0", hat: "#2c2a34", hatStyle: "cloche", collar: "#f4e6d0" },
+  ped4: { coat: "#46628a", pants: "#2e3446", hair: "#8a8a8a", skin: "#e8c4a0", hat: "#46628a", hatStyle: "fedora", stripe: "#5a77a2", stache: true, buttons: true, collar: "#eee8d8" },
+  ped5: { coat: "#c8a24a", pants: "#7a6a4a", hair: "#5a3a2a", skin: "#f0cfb0", dress: true, dots: "#7a5a2a", hat: "#7a5a2a", hatStyle: "cloche", collar: "#f6ecd4" },
+  crew: { coat: "#e8e4d6", pants: "#3a4358", hair: "#2a2020", skin: "#c99067", hat: "#ff7a1a", hatStyle: "hard", bib: "#ff7a1a", buttons: true, pockets: true },
   dummy: { coat: "#f2c230", pants: "#e0ae20", hair: "#f2c230", skin: "#f2c230", dummy: true },
 };
 const drawFace = (g: CanvasRenderingContext2D, cx: number, cy: number, face: Face, L: Look) => {
@@ -145,13 +159,15 @@ const drawFace = (g: CanvasRenderingContext2D, cx: number, cy: number, face: Fac
   const eye = (x: number) => { g.fillStyle = "#fff"; g.beginPath(); g.ellipse(x, cy - 4, 18 * big, 22 * big, 0, 0, 7); g.fill(); g.lineWidth = 5; g.stroke(); g.fillStyle = INK; g.beginPath(); g.arc(x + 2, cy - 2, 7 * big, 0, 7); g.fill(); };
   eye(cx - 34); eye(cx + 34); g.lineWidth = 8;
   const brow = (x: number, a: number) => { g.beginPath(); g.moveTo(x - 22, cy - 40 + a); g.lineTo(x + 22, cy - 40 - a); g.stroke(); };
-  if (face === "frown") { brow(cx - 34, -14); brow(cx + 34, 14); }
+  if (face === "frown" || face === "yell") { brow(cx - 34, -16); brow(cx + 34, 16); }
   else if (face === "worried" || face === "wince") { brow(cx - 34, 12); brow(cx + 34, -12); }
   else if (face === "shock") { g.beginPath(); g.moveTo(cx - 56, cy - 56); g.lineTo(cx - 14, cy - 60); g.moveTo(cx + 14, cy - 60); g.lineTo(cx + 56, cy - 56); g.stroke(); }
   else if (face === "confused") { g.beginPath(); g.moveTo(cx - 56, cy - 40); g.lineTo(cx - 14, cy - 40); g.moveTo(cx + 14, cy - 52); g.lineTo(cx + 56, cy - 62); g.stroke(); }
   else if (face === "calm") { g.beginPath(); g.moveTo(cx - 52, cy - 44); g.lineTo(cx - 16, cy - 46); g.moveTo(cx + 16, cy - 46); g.lineTo(cx + 52, cy - 44); g.stroke(); }
   g.lineWidth = 8; g.beginPath();
   if (face === "shock") { g.fillStyle = "#6b1a24"; g.ellipse(cx, cy + 52, 20, 28, 0, 0, 7); g.fill(); g.stroke(); }
+  else if (face === "yell") { g.fillStyle = "#6b1a24"; g.ellipse(cx, cy + 58, 36, 30, 0, 0, 7); g.fill(); g.stroke(); g.fillStyle = "#fff"; g.fillRect(cx - 24, cy + 36, 48, 10); }
+  else if (face === "talk") { g.fillStyle = "#6b1a24"; g.ellipse(cx, cy + 54, 24, 20, 0, 0, 7); g.fill(); g.stroke(); }
   else if (face === "frown") { g.arc(cx, cy + 74, 36, Math.PI * 1.15, Math.PI * 1.85); g.stroke(); }
   else if (face === "smile" || face === "relief") { g.arc(cx, cy + 36, 38, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke(); }
   else if (face === "wince" || face === "confused") { g.moveTo(cx - 28, cy + 56); g.lineTo(cx - 10, cy + 48); g.lineTo(cx + 10, cy + 60); g.lineTo(cx + 28, cy + 50); g.stroke(); }
@@ -174,9 +190,20 @@ const drawPerson = (g: CanvasRenderingContext2D, kind: string, face: Face, tint:
     return [ex, ey] as const;
   };
   g.fillStyle = coat; g.beginPath(); g.roundRect(cx - 78, 220, 156, 170, 44); g.fill(); g.stroke();
-  if (L.apron) { g.fillStyle = L.apron; g.fillRect(cx - 50, 300, 100, 90); }
+  g.save(); g.beginPath(); g.roundRect(cx - 78, 220, 156, 170, 44); g.clip();
+  if (L.stripe) { g.strokeStyle = L.stripe; g.lineWidth = 4; for (let x = cx - 78; x < cx + 80; x += 16) { g.beginPath(); g.moveTo(x, 220); g.lineTo(x, 392); g.stroke(); } }
+  if (L.dots && !L.dress) { g.fillStyle = L.dots; for (let y = 240; y < 390; y += 34) for (let x = cx - 66; x < cx + 70; x += 34) { g.beginPath(); g.arc(x + (y % 68 ? 17 : 0), y, 6, 0, 7); g.fill(); } }
+  if (L.dots && L.dress) { g.fillStyle = L.dots; for (let y = 244; y < 390; y += 34) for (let x = cx - 66; x < cx + 70; x += 34) { g.beginPath(); g.arc(x + (y % 68 ? 17 : 0), y, 6, 0, 7); g.fill(); } }
+  g.restore(); g.strokeStyle = INK; g.lineWidth = 8;
+  if (L.vest) { g.fillStyle = L.vest; g.beginPath(); g.moveTo(cx - 42, 226); g.lineTo(cx + 42, 226); g.lineTo(cx + 54, 384); g.lineTo(cx - 54, 384); g.closePath(); g.fill(); g.lineWidth = 6; g.stroke(); g.fillStyle = "#d9b64a"; for (const y of [276, 316, 352]) { g.beginPath(); g.arc(cx + 18, y, 5, 0, 7); g.fill(); } g.strokeStyle = "#d9b64a"; g.lineWidth = 5; g.beginPath(); g.moveTo(cx - 30, 300); g.quadraticCurveTo(cx - 6, 336, cx + 28, 300); g.stroke(); g.strokeStyle = INK; g.lineWidth = 8; }
+  if (L.bib) { g.fillStyle = L.bib; g.beginPath(); g.roundRect(cx - 46, 280, 92, 108, 10); g.fill(); g.lineWidth = 6; g.stroke(); g.fillStyle = "#e0c060"; for (const x of [cx - 36, cx + 36]) { g.beginPath(); g.arc(x, 290, 6, 0, 7); g.fill(); } g.fillStyle = L.bib; g.lineWidth = 6; for (const s2 of [-1, 1]) { g.beginPath(); g.moveTo(cx + s2 * 36, 286); g.lineTo(cx + s2 * 52, 226); g.lineTo(cx + s2 * 30, 226); g.closePath(); g.fill(); g.stroke(); } g.fillStyle = "rgba(0,0,0,.18)"; g.fillRect(cx - 28, 330, 56, 36); g.lineWidth = 8; }
+  if (L.apron) { g.fillStyle = L.apron; g.beginPath(); g.roundRect(cx - 52, 276, 104, 112, 10); g.fill(); g.lineWidth = 6; g.stroke(); for (const s2 of [-1, 1]) { g.beginPath(); g.moveTo(cx + s2 * 40, 280); g.lineTo(cx + s2 * 58, 226); g.lineTo(cx + s2 * 36, 226); g.closePath(); g.fill(); g.stroke(); } g.lineWidth = 8; }
+  if (L.pockets) { g.lineWidth = 5; g.fillStyle = "rgba(0,0,0,.14)"; for (const s2 of [-1, 1]) { g.beginPath(); g.roundRect(cx + s2 * 44 - 18, 330, 36, 34, 5); g.fill(); g.stroke(); } g.lineWidth = 8; }
+  if (L.buttons && !L.bib) { g.fillStyle = "#e6dcc0"; for (const y of [266, 304, 342]) { g.beginPath(); g.arc(cx, y, 6, 0, 7); g.fill(); g.lineWidth = 3; g.stroke(); } g.lineWidth = 8; }
+  if (L.scarf) { g.fillStyle = L.scarf; g.beginPath(); g.roundRect(cx - 52, 216, 104, 30, 14); g.fill(); g.lineWidth = 6; g.stroke(); g.beginPath(); g.roundRect(cx + 10, 232, 28, 62, 8); g.fill(); g.stroke(); g.lineWidth = 8; }
   const [lx, ly] = arm(-1, la); const [rx, ry] = arm(1, ra);
   if (L.tie) { g.fillStyle = L.tie; g.beginPath(); g.moveTo(cx - 12, 226); g.lineTo(cx + 12, 226); g.lineTo(cx + 18, 322); g.lineTo(cx, 342); g.lineTo(cx - 18, 322); g.closePath(); g.fill(); g.stroke(); }
+  if (L.collar) { g.fillStyle = L.collar; g.lineWidth = 6; for (const s2 of [-1, 1]) { g.beginPath(); g.moveTo(cx, 226); g.lineTo(cx + s2 * 40, 222); g.lineTo(cx + s2 * 22, 262); g.closePath(); g.fill(); g.stroke(); } g.lineWidth = 8; }
   g.fillStyle = L.skin; g.beginPath(); g.ellipse(cx, 150, 112, 106, 0, 0, 7); g.fill(); g.stroke();
   if (L.dummy) { g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.moveTo(cx - 100, 150); g.lineTo(cx + 100, 150); g.stroke(); }
   else if (!L.bald) { g.fillStyle = L.hair; g.beginPath(); g.ellipse(cx, 78, 108, 52, 0, Math.PI, 0); g.fill(); g.stroke(); }
@@ -184,10 +211,14 @@ const drawPerson = (g: CanvasRenderingContext2D, kind: string, face: Face, tint:
   if (L.hat) {
     g.fillStyle = L.hat;
     if (L.hatStyle === "fedora") { g.beginPath(); g.ellipse(cx, 76, 142, 26, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.roundRect(cx - 82, 12, 164, 70, 26); g.fill(); g.stroke(); }
+    else if (L.hatStyle === "bowler") { g.beginPath(); g.ellipse(cx, 70, 138, 24, 0, 0, 7); g.fill(); g.stroke(); g.beginPath(); g.ellipse(cx, 52, 88, 66, 0, Math.PI, 0); g.fill(); g.stroke(); g.fillStyle = "#8a2a2a"; g.fillRect(cx - 86, 52, 172, 14); }
+    else if (L.hatStyle === "cloche") { g.beginPath(); g.ellipse(cx, 70, 124, 38, 0, Math.PI, 0); g.fill(); g.stroke(); g.fillRect(cx - 124, 66, 248, 14); g.strokeRect(cx - 124, 66, 248, 14); g.fillStyle = "#e8d8a0"; g.beginPath(); g.moveTo(cx + 70, 60); g.quadraticCurveTo(cx + 130, 0, cx + 120, 70); g.fill(); g.stroke(); }
     else if (L.hatStyle === "hard") { g.beginPath(); g.ellipse(cx, 66, 112, 52, 0, Math.PI, 0); g.fill(); g.stroke(); g.fillRect(cx - 124, 62, 248, 14); g.strokeRect(cx - 124, 62, 248, 14); }
     else { g.beginPath(); g.ellipse(cx, 70, 112, 40, 0, Math.PI, 0); g.fill(); g.stroke(); g.fillRect(cx - 112, 66, 224, 14); g.strokeRect(cx - 112, 66, 224, 14); }
   }
   drawFace(g, cx, 156, face, L);
+  if (L.stache) { g.fillStyle = L.hair === "#cfcfcf" || L.bald ? "#bdbdbd" : L.hair; g.lineWidth = 5; g.beginPath(); g.ellipse(cx - 20, 196, 26, 11, 0.25, 0, 7); g.ellipse(cx + 20, 196, 26, 11, -0.25, 0, 7); g.fill(); g.stroke(); }
+  if (L.glasses) { g.strokeStyle = INK; g.lineWidth = 6; g.beginPath(); g.arc(cx - 34, 152, 30, 0, 7); g.moveTo(cx + 64, 152); g.arc(cx + 34, 152, 30, 0, 7); g.moveTo(cx - 4, 152); g.lineTo(cx + 4, 152); g.stroke(); }
   // items
   g.strokeStyle = INK; g.lineWidth = 7;
   if (item === "hammer") { g.fillStyle = "#7a5230"; g.save(); g.translate(rx, ry); g.rotate(-ra * 0.2); g.beginPath(); g.roundRect(-8, -92, 16, 100, 4); g.fill(); g.stroke(); g.fillStyle = "#6c717c"; g.beginPath(); g.roundRect(-36, -118, 72, 36, 6); g.fill(); g.stroke(); g.restore(); }

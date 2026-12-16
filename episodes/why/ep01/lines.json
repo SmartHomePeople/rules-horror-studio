@@ -24,8 +24,14 @@
   },
   {
    "id": "n5",
-   "text": "It sounds backwards. Half a car designed to fall apart.",
+   "text": "The boss says,",
    "pause": 0.14
+  },
+  {
+   "id": "n5b",
+   "text": "It sounds backwards! Half a car designed to fall apart!",
+   "gain": 1.55,
+   "speed": 1.22
   },
   {
    "id": "n6",

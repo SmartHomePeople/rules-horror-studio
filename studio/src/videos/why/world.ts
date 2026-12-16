@@ -9,11 +9,11 @@ import { TONE, untone } from "../bridge/shade";
 import { NOINK } from "../bridge/ink";
 import { GradeParams, GRADE_DAY2, GRADE_GOLDEN2 } from "../bridge/grade";
 import {
-  FPS, LightName, lightAt, camAt, segAt, ls, le, wt, smooth, clamp01, ease, lerp, OLD, FACT, ENG, SHOP, EXEC, TEST, MERC,
-  T_HIT_A, T_HIT_B, T_CMP1, T_CMP2, T_CAN, T_ELE, T_ELE_OFF, T_TWENTY, T_SKIN_OFF, T_SKIN_FIN, T_SLIDE_END, END_T,
+  FPS, WORDS, LightName, lightAt, camAt, segAt, ls, le, wt, smooth, clamp01, ease, lerp, OLD, FACT, ENG, SHOP, EXEC, TEST, MERC,
+  T_HIT_A, T_HIT_B, T_CMP1, T_CMP2, T_CAN, T_ELE, T_ELE_OFF, T_TWENTY, T_SKIN_OFF, T_HIT_P, T_SKIN_FIN, T_SLIDE_END, END_T,
 } from "./story";
 import {
-  CardPool, personTex, elephantTex, puffTex, sparkTex, sketchTex, calendarTex, bannerTex, facadeTex, NVAR, factoryWindowsTex, hazardTex,
+  CardPool, personTex, elephantTex, puffTex, sparkTex, sketchTex, calendarTex, bannerTex, facadeTex, interiorTex, NVAR, factoryWindowsTex, hazardTex,
   asphaltTex, cobbleTex, concreteTex, woodTex, darkWoodTex, linoTex, grassTex, plasterTex, brickWallTex, heatHex, mixHex, hh, Face, Pose,
 } from "./chars";
 
@@ -29,25 +29,26 @@ export const LIGHTS: Record<LightName, Preset> = {
     sky: SKYD, skyE: SKYE, fog: "#d3dde8", fogNear: 90, fogFar: 420, sunCol: "#fff3e0", sunI: 2.5, sat: 0.9, grade: GRADE_DAY2 },
   factory: { az: 70, el: 50, lit: [1.34, 1.3, 1.2], shade: [0.38, 0.4, 0.58], lift: [0.05, 0.05, 0.09], lambert: 0.3, sideK: 0.88, term: 0.25,
     sky: ["#d6d9de", "#c4cad4", "#aab5c6", "#92a0b8", "#7d8eab"], skyE: SKYE, fog: "#d2d6dc", fogNear: 70, fogFar: 340, sunCol: "#fff0d8", sunI: 2.2, sat: 0.88, grade: GRADE_DAY2 },
-  office: { az: 120, el: 34, lit: [1.44, 1.2, 0.9], shade: [0.36, 0.3, 0.46], lift: [0.05, 0.04, 0.08], lambert: 0.35, sideK: 0.86, term: 0.2,
+  office: { az: 120, el: 34, lit: [1.44, 1.24, 0.98], shade: [0.46, 0.4, 0.5], lift: [0.06, 0.05, 0.08], lambert: 0.35, sideK: 0.86, term: 0.2,
     sky: ["#e6d4b6", "#dac6a8", "#c4b2a6", "#a89cac", "#8e88a8"], skyE: SKYE, fog: "#d9c6aa", fogNear: 60, fogFar: 300, sunCol: "#ffdcb0", sunI: 2.8, sat: 0.92, grade: GRADE_GOLDEN2 },
   overcast: { az: 85, el: 55, lit: [1.18, 1.2, 1.26], shade: [0.44, 0.47, 0.66], lift: [0.05, 0.055, 0.1], lambert: 0.2, sideK: 0.9, term: 0.3,
     sky: ["#cfd5de", "#bcc5d4", "#a6b2c6", "#8f9db6", "#7c8dab"], skyE: SKYE, fog: "#cdd3dc", fogNear: 80, fogFar: 380, sunCol: "#f0f2fc", sunI: 2.0, sat: 0.9, grade: GRADE_DAY2 },
-  gold: { az: 110, el: 22, lit: [1.58, 1.14, 0.8], shade: [0.34, 0.3, 0.52], lift: [0.06, 0.045, 0.12], lambert: 0.3, sideK: 0.84, term: 0.12,
-    sky: ["#f6d4b2", "#efbea8", "#d6a2b2", "#a58cb4", "#6a70a8"], skyE: [0, 4, 10, 20, 42], fog: "#ecc8ae", fogNear: 70, fogFar: 340, sunCol: "#ffc490", sunI: 3.6, sat: 0.96, grade: GRADE_GOLDEN2 },
+  gold: { az: 110, el: 22, lit: [1.54, 1.22, 0.92], shade: [0.48, 0.4, 0.5], lift: [0.06, 0.05, 0.09], lambert: 0.3, sideK: 0.84, term: 0.12,
+    sky: ["#f2dcc0", "#ecd0b4", "#d8bcb8", "#b4a8c0", "#8a92bc"], skyE: [0, 4, 10, 20, 42], fog: "#e8d2b8", fogNear: 70, fogFar: 340, sunCol: "#ffc490", sunI: 3.6, sat: 0.96, grade: GRADE_GOLDEN2 },
 };
 
 // ---------------- cars ----------------
-type CarOpts = { key: string; color: string; heavy?: boolean; cut?: boolean; fin?: boolean; skin?: boolean; long?: boolean };
+type CarOpts = { key: string; color: string; heavy?: boolean; cut?: boolean; fin?: boolean; skin?: boolean; long?: boolean; w111?: boolean };
 export class Car {
-  g = new THREE.Group(); nose = new THREE.Group(); tail = new THREE.Group(); skinG = new THREE.Group();
+  g = new THREE.Group(); nose = new THREE.Group(); tail = new THREE.Group(); skinG = new THREE.Group(); ext = new THREE.Group();
+  st: { low: THREE.Mesh[]; roof: THREE.Mesh[]; cage: THREE.Mesh[]; seat: THREE.Mesh[] } = { low: [], roof: [], cage: [], seat: [] };
   bodyMats: THREE.MeshLambertMaterial[] = []; cageMat: THREE.MeshLambertMaterial; railMat: THREE.MeshLambertMaterial; railN: THREE.Mesh[] = []; railT: THREE.Mesh[] = [];
   base: string; pleats: THREE.Mesh[] = []; wheels: THREE.Mesh[] = []; hub = 1; seatX = -0.36; h = 1;
   constructor(public o: CarOpts) {
     this.base = o.color;
     const col = (k: string, hex: string) => lam(`car:${o.key}:${k}`, () => ({ color: hex })) as THREE.MeshLambertMaterial;
     const body = col("body", o.color), chrome = lam("chrome", () => ({ color: "#e4e9f0" })), dark = lam("tyre", () => ({ color: "#1f2128" }));
-    const glass = lam("glassC", () => ({ color: "#9fc3da" })), inner = lam("inner", () => ({ color: "#6f5a4c" })), seat = lam("seatC", () => ({ color: "#8a5a3c" }));
+    const glass = lam("glassC", () => ({ color: "#a9cde0", transparent: true, opacity: 0.26, depthWrite: false })), inner = lam("inner", () => ({ color: "#6f5a4c" })), seat = lam("seatC", () => ({ color: "#8a5a3c" }));
     this.bodyMats.push(body); this.cageMat = col("cage", "#3f74e6"); this.railMat = col("rail", "#ffe14d");
     const h = this.h = o.heavy ? 1.1 : 1;
     const mesh = (geo: THREE.BufferGeometry, mat: THREE.Material, parent: THREE.Object3D = this.g) => { const m = new THREE.Mesh(geo, mat); m.castShadow = true; m.receiveShadow = true; parent.add(m); return m; };
@@ -58,15 +59,16 @@ export class Car {
     }
     const cut = !!o.cut;
     // ---- middle: lower body, hollow cabin (near window open so a driver card shows), roof, pillars, glass ----
-    if (!cut) bx(-1.0, 0.32, -0.85 * h, 0.9, 0.92 * h, 0.85 * h, body);
-    else { bx(-1.0, 0.32, -0.85, 0.9, 0.42, 0.85, body); bx(-1.0, 0.42, -0.85, 0.9, 0.92, -0.78, body); }
-    bx(-1.04, 1.44 * h, -0.8 * h, 0.8, 1.52 * h, 0.8 * h, body);
-    for (const x of [-1.04, 0.66]) for (const z of [-0.8 * h, 0.72 * h]) bx(x, 0.92 * h, z, x + 0.14, 1.46 * h, z + 0.08 * h, body);
-    bx(-0.9, 0.92 * h, -0.78 * h, 0.66, 1.44 * h, -0.74 * h, glass);
-    bx(0.8, 0.92 * h, -0.7 * h, 0.84, 1.44 * h, 0.7 * h, glass);
-    bx(-1.08, 0.92 * h, -0.7 * h, -1.04, 1.44 * h, 0.7 * h, glass);
-    bx(-0.98, 0.92 * h, -0.62, -0.6, 1.0, 0.62, seat); bx(-1.0, 1.0, -0.58, -0.88, 1.38, 0.58, seat);   // seat
-    bx(-0.1, 0.5, -0.6, 0.66, 0.96, 0.6, inner);                                                          // dash
+    if (!cut) this.st.low.push(bx(-1.0, 0.32, -0.85 * h, 0.9, 0.92 * h, 0.85 * h, body));
+    else { this.st.low.push(bx(-1.0, 0.32, -0.85, 0.9, 0.42, 0.85, body)); this.st.low.push(bx(-1.0, 0.42, -0.85, 0.9, 0.92, -0.78, body)); }
+    const rf = (m: THREE.Mesh) => { this.st.roof.push(m); return m; };
+    rf(bx(-1.04, 1.44 * h, -0.8 * h, 0.8, 1.52 * h, 0.8 * h, body));
+    for (const x of [-1.04, 0.66]) for (const z of [-0.8 * h, 0.72 * h]) rf(bx(x, 0.92 * h, z, x + 0.14, 1.46 * h, z + 0.08 * h, body));
+    rf(bx(-0.9, 0.92 * h, -0.78 * h, 0.66, 1.44 * h, -0.74 * h, glass));
+    rf(bx(0.8, 0.92 * h, -0.7 * h, 0.84, 1.44 * h, 0.7 * h, glass));
+    rf(bx(-1.08, 0.92 * h, -0.7 * h, -1.04, 1.44 * h, 0.7 * h, glass));
+    this.st.seat.push(bx(-0.98, 0.92 * h, -0.62, -0.6, 1.0, 0.62, seat), bx(-1.0, 1.0, -0.58, -0.88, 1.38, 0.58, seat));   // seat
+    this.st.seat.push(bx(-0.1, 0.5, -0.6, 0.66, 0.96, 0.6, inner));                                                          // dash
     const wheel = mesh(new THREE.TorusGeometry(0.2, 0.035, 8, 20), dark); wheel.rotation.y = Math.PI / 2 + 0.35; wheel.position.set(0.36, 1.04, 0);
     bx(0.3, 0.92, -0.03, 0.46, 1.04, 0.03, chrome);
     // ---- nose (pivot at the front of the cabin, x = 0.9) ----
@@ -90,16 +92,71 @@ export class Car {
     if (o.fin) for (const s of [-1, 1]) tb(-1.2, 0.84, s * 0.85 - (s > 0 ? 0.14 : 0), -0.2, 1.06, s * 0.85 + (s > 0 ? 0 : 0.14), body);
     if (cut) for (const z of [-0.5, 0.5]) for (let i = 0; i < 7; i++) { const r = mesh(boxGeo(V(-0.5, -0.5, -0.5), V(0.5, 0.5, 0.5)), this.railMat, this.tail); r.position.set(-1.1 + i * 0.15, 0.58, z); this.railT.push(r); }
     if (cut) {   // rigid cage: the blue bars (near side drawn in front of the cabin)
-      for (const [x0, x1] of [[-1.04, -0.92], [0.66, 0.78], [-0.2, -0.1]]) for (const z of [-0.88, 0.8]) bx(x0, 0.42, z, x1, 1.52, z + 0.08, this.cageMat);
-      for (const z of [-0.88, 0.8]) { bx(-1.04, 1.44, z, 0.78, 1.54, z + 0.08, this.cageMat); bx(-1.04, 0.4, z, 0.78, 0.52, z + 0.08, this.cageMat); }
-      bx(-1.04, 1.44, -0.88, -0.94, 1.54, 0.88, this.cageMat); bx(0.68, 1.44, -0.88, 0.78, 1.54, 0.88, this.cageMat);
+      const cg = (m: THREE.Mesh) => { this.st.cage.push(m); return m; };
+      for (const [x0, x1] of [[-1.04, -0.92], [0.66, 0.78], [-0.2, -0.1]]) for (const z of [-0.88, 0.8]) cg(bx(x0, 0.42, z, x1, 1.52, z + 0.08, this.cageMat));
+      for (const z of [-0.88, 0.8]) { cg(bx(-1.04, 1.44, z, 0.78, 1.54, z + 0.08, this.cageMat)); cg(bx(-1.04, 0.4, z, 0.78, 0.52, z + 0.08, this.cageMat)); }
+      cg(bx(-1.04, 1.44, -0.88, -0.94, 1.54, 0.88, this.cageMat)); cg(bx(0.68, 1.44, -0.88, 0.78, 1.54, 0.88, this.cageMat));
+    }
+    if (o.w111) {   // a 1959 Mercedes-Benz 220 "Fintail": upright grille with the star, round lamps in chrome rings, belt-line trim, white-wall tyres, hub caps, fins, wrap bumpers
+      const dk2 = lam("dkM", () => ({ color: "#2a2c34" })), cr = chrome;
+      nb(1.3, 0.62 * h, -0.46, 1.36, 0.84 * h, 0.46, dk2);
+      for (let i = -3; i <= 3; i++) nb(1.36, 0.62 * h, i * 0.13 - 0.015, 1.4, 0.84 * h, i * 0.13 + 0.015, cr);
+      nb(1.3, 0.84 * h, -0.5, 1.42, 0.9 * h, 0.5, cr); nb(1.3, 0.58 * h, -0.5, 1.42, 0.62 * h, 0.5, cr);
+      for (const s of [-1, 1]) { const rim = mesh(new THREE.TorusGeometry(0.15, 0.028, 8, 20).rotateY(Math.PI / 2), cr, this.nose); rim.position.set(1.27, 0.74 * h, s * 0.68 * h); nb(1.34, 0.4, s * 0.5 - 0.03, 1.44, 0.74, s * 0.5 + 0.03, cr); }
+      const star = mesh(new THREE.TorusGeometry(0.08, 0.016, 6, 16).rotateY(Math.PI / 2), cr, this.nose); star.position.set(1.3, 0.97 * h, 0);
+      for (const a of [0, 2.1, 4.2]) { const sp = mesh(boxGeo(V(-0.01, 0, -0.012), V(0.01, 0.07, 0.012)), cr, this.nose); sp.position.set(1.3, 0.97 * h, 0); sp.rotation.x = a; }
+      for (const s of [-1, 1]) { bx(-2.2, 0.76, s * 0.86 - 0.012, 1.0, 0.8, s * 0.86 + 0.012, cr); bx(-0.52, 0.45, s * 0.86 - 0.01, -0.5, 0.92, s * 0.86 + 0.01, dk2); bx(0.42, 0.45, s * 0.86 - 0.01, 0.44, 0.92, s * 0.86 + 0.01, dk2); bx(-0.3, 0.86, s * 0.87 - 0.02, -0.1, 0.89, s * 0.87 + 0.02, cr); }
+      for (const w of this.wheels) { const ww = mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.25, 18).rotateX(Math.PI / 2), lam("whitewall", () => ({ color: "#efe9d6" })), w); ww.position.z = 0.0; const hc = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.27, 14).rotateX(Math.PI / 2), cr, w); hc.position.z = 0; }
     }
     if (o.skin) {   // the near-side panel of the prototype: a thin slab the crew lift away
       this.g.add(this.skinG);
       const sb = (x0: number, y0: number, z0: number, x1: number, y1: number, z1: number, mat: THREE.Material) => bx(x0, y0, z0, x1, y1, z1, mat, this.skinG);
       sb(-2.3, 0.44, 0.9, 2.3, 0.92, 0.96, body); sb(-1.0, 0.92, 0.9, 0.8, 1.44, 0.94, glass); sb(1.0, 0.44, 0.9, 2.3, 0.62, 0.99, body);
+      if (o.w111) { const cr2 = lam("chrome", () => ({ color: "#e4e9f0" })), dk3 = lam("dkM", () => ({ color: "#2a2c34" })); sb(-2.3, 0.76, 0.955, 2.2, 0.8, 0.975, cr2); sb(-0.52, 0.45, 0.955, -0.5, 1.44, 0.97, dk3); sb(0.42, 0.45, 0.955, 0.44, 1.44, 0.97, dk3); sb(-0.3, 0.86, 0.955, -0.1, 0.89, 0.985, cr2); sb(0.1, 0.86, 0.955, 0.3, 0.89, 0.985, cr2); for (const x of [-1.04, 0.66]) sb(x, 0.92, 0.9, x + 0.14, 1.46, 0.97, body); sb(-1.04, 1.44, 0.9, 0.8, 1.52, 0.97, body); }
     }
+    if (o.w111) this.buildFintail(o.color);
     this.g.traverse((m) => { if ((m as THREE.Mesh).isMesh) (m as THREE.Mesh).castShadow = true; });
+  }
+  /** the outside of a 1959 Mercedes-Benz W111 (220 / 220 S "Fintail"): a real side profile, raked glasshouse, small fins, chrome bumpers, upright grille with the star; it covers the cutaway and sinks away at the reveal */
+  private buildFintail(color: string) {
+    const body = lam(`car:${this.o.key}:ext`, () => ({ color })), chrome = lam("chrome", () => ({ color: "#e4e9f0" })), dark = lam("dkM", () => ({ color: "#2a2c34" })), red = lam("tail", () => ({ color: "#c03a32" }));
+    const glass = lam("glassC", () => ({ color: "#a9cde0", transparent: true, opacity: 0.26, depthWrite: false }));
+    const E = this.ext; this.g.add(E);
+    const add = (geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; E.add(m); return m; };
+    const prism = (pts0: number[][], depth: number) => {   // a side profile extruded across the car (own triangulation: fan from the centroid, the profiles are star-shaped)
+      let ar = 0; pts0.forEach(([x, y], i) => { const [x2, y2] = pts0[(i + 1) % pts0.length]; ar += x * y2 - x2 * y; });
+      const P = ar < 0 ? pts0.slice().reverse() : pts0, h = depth / 2, n = P.length, pos: number[] = [];
+      const cx = P.reduce((a, p) => a + p[0], 0) / n, cy = P.reduce((a, p) => a + p[1], 0) / n;
+      const tri = (a: number[], b: number[], c: number[]) => pos.push(...a, ...b, ...c);
+      for (let i = 0; i < n; i++) {
+        const p = P[i], q = P[(i + 1) % n];
+        tri([cx, cy, h], [p[0], p[1], h], [q[0], q[1], h]); tri([cx, cy, -h], [q[0], q[1], -h], [p[0], p[1], -h]);
+        const A = [p[0], p[1], -h], B = [q[0], q[1], -h], C = [q[0], q[1], h], D = [p[0], p[1], h];
+        tri(A, B, C); tri(A, C, D);
+      }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+    };
+    const bar = (p0: number[], p1: number[], z: number, t: number, mat: THREE.Material) => { const len = Math.hypot(p1[0] - p0[0], p1[1] - p0[1]); const m = add(new THREE.BoxGeometry(len, t, t), mat, (p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2, z); m.rotation.z = Math.atan2(p1[1] - p0[1], p1[0] - p0[0]); return m; };
+    add(prism([[-2.45, 0.42], [2.3, 0.42], [2.45, 0.5], [2.48, 0.72], [2.4, 0.86], [1.9, 0.93], [0.9, 0.99], [-1.4, 1.0], [-2.2, 1.1], [-2.42, 1.04], [-2.46, 0.8]], 1.72), body);
+    add(prism([[0.78, 0.99], [0.3, 1.47], [-1.22, 1.47], [-1.78, 1.05], [-1.7, 0.99]], 1.5), glass);
+    add(new THREE.BoxGeometry(1.6, 0.07, 1.62), body, -0.46, 1.5, 0);
+    for (const z of [-0.75, 0.75]) { bar([0.78, 0.99], [0.3, 1.47], z, 0.09, body); bar([-1.22, 1.47], [-1.78, 1.05], z, 0.1, body); add(new THREE.BoxGeometry(0.08, 0.5, 0.08), body, -0.45, 1.23, z); }
+    add(new THREE.BoxGeometry(0.06, 0.48, 1.5), body, -0.3, 1.23, 0);
+    for (const z of [-0.88, 0.88]) {
+      add(new THREE.BoxGeometry(4.6, 0.035, 0.02), chrome, 0, 0.86, z);
+      for (const x of [-0.45, 0.62]) add(new THREE.BoxGeometry(0.02, 0.5, 0.02), dark, x, 0.66, z);
+      for (const x of [-0.25, 0.8]) add(new THREE.BoxGeometry(0.16, 0.03, 0.03), chrome, x, 0.84, z);
+      for (const x of [-1.35, 1.4]) { const d = add(new THREE.CircleGeometry(0.44, 20), dark, x, 0.36, z * 0.995); if (z < 0) d.rotation.y = Math.PI; }
+      add(new THREE.BoxGeometry(0.1, 0.16, 0.1), chrome, 2.52, 0.46, z * 0.6); add(new THREE.BoxGeometry(0.1, 0.16, 0.1), chrome, -2.5, 0.46, z * 0.6);
+    }
+    add(new THREE.BoxGeometry(0.14, 0.14, 1.9), chrome, 2.5, 0.44, 0); add(new THREE.BoxGeometry(0.14, 0.14, 1.9), chrome, -2.5, 0.46, 0);
+    add(new THREE.BoxGeometry(0.08, 0.26, 0.96), dark, 2.46, 0.66, 0);
+    for (let i = -4; i <= 4; i++) add(new THREE.BoxGeometry(0.1, 0.26, 0.02), chrome, 2.5, 0.66, i * 0.105);
+    add(new THREE.BoxGeometry(0.1, 0.04, 1.0), chrome, 2.5, 0.8, 0); add(new THREE.BoxGeometry(0.1, 0.04, 1.0), chrome, 2.5, 0.53, 0);
+    for (const z of [-0.68, 0.68]) { add(new THREE.SphereGeometry(0.13, 12, 8), lam("headlamp", () => ({ color: "#fff2b0" })), 2.4, 0.74, z); add(new THREE.TorusGeometry(0.15, 0.028, 8, 18).rotateY(Math.PI / 2), chrome, 2.43, 0.74, z); add(new THREE.BoxGeometry(0.06, 0.12, 0.14), red, -2.47, 0.82, z * 0.92); }
+    add(new THREE.TorusGeometry(0.08, 0.016, 6, 16).rotateY(Math.PI / 2), chrome, 2.22, 0.99, 0);
+    for (const a of [0, 2.1, 4.2]) { const sp = add(new THREE.BoxGeometry(0.02, 0.07, 0.02), chrome, 2.22, 0.99, 0); sp.geometry.translate(0, 0.035, 0); sp.rotation.x = a; }
+    for (const z of [-0.84, 0.84]) { add(prism([[-2.46, 1.0], [-2.2, 1.18], [-1.7, 1.06], [-1.7, 1.0]], 0.06), body, 0, 0, z); }
   }
   /** u: nose folded 0..1, uT: tail folded 0..1, heat 0..1 body tint (data colour), rail/cage stress 0..1 */
   pose(u: number, uT: number, heat: number, rail: number, cage = 0) {
@@ -114,6 +171,15 @@ export class Car {
     this.bodyMats.forEach((m) => m.color.set(bodyHex));
     this.railMat.color.set(heatHex(rail));
     this.cageMat.color.set(cage > 0.01 ? mixHex("#3f74e6", heatHex(cage), 0.9) : "#3f74e6");
+  }
+  /** build-up for the assembly line: 0 bare chassis -> 1 finished (everything visible) */
+  assemble(p: number) {
+    const on = p >= 0.999;
+    this.wheels.forEach((w) => (w.visible = on || p > 0.04));
+    this.st.low.forEach((m) => { m.visible = on || p > 0.16; m.scale.y = on ? 1 : ease((p - 0.16) / 0.2); });
+    this.tail.visible = on || p > 0.42; this.nose.visible = on || p > 0.56;
+    this.st.cage.forEach((m, i, a) => (m.visible = on || p > 0.3 + 0.35 * (i / a.length)));
+    this.st.roof.forEach((m) => (m.visible = on || p > 0.7)); this.st.seat.forEach((m) => (m.visible = on || p > 0.82));
   }
   spin(dist: number) { this.wheels.forEach((w) => (w.rotation.z = -dist / (0.36 * this.h))); }
   /** nose-crush bookkeeping: how far the body has moved forward as the nose folded (m) */
@@ -181,31 +247,33 @@ export class WhyWorld {
     // concrete aprons: factory floor, the test facility, the forecourt
     const conc = MT("concA", concreteTex());
     flr(FACT.x0, FACT.x1, FACT.z0, FACT.z1, 0.02, conc, 24, 8);
-    flr(TEST.x0, TEST.x1 + 10, -30, 30, 0.02, conc, 40, 18);
-    flr(MERC.x0, MERC.x1, -16, 16, 0.02, MT("cobF", cobbleTex()), 38, 12);
-    // ---- old town: both sides of the street ----
+        flr(MERC.x0, MERC.x1, -16, 9, 0.02, lam("cobF2", () => ({ map: cobbleTex(), color: "#f4dfb0" })), 38, 10);
+    // ---- old town: both sides of the street: real window openings with lit rooms and shops behind the glass ----
     const nV = NVAR;
+    const GLASS = lam("glassW", () => ({ color: "#bcd6e6", transparent: true, opacity: 0.16, depthWrite: false }));
+    const FM = (v: number) => lam("facW" + v, () => ({ map: facadeTex(v), alphaTest: 0.5 }));
+    const IM = (v: number) => lam("intW" + v, () => ({ map: interiorTex(v) }));
+    const bldg = (x: number, w: number, sd: number, zf: number, zEnd: number, v: number, H: number) => {
+      const dz = sd * -1.7;                                   // the room behind the facade is 1.7 m deep (toward the block's back)
+      const zi = zf + (sd < 0 ? -1.7 : 1.7);
+      bx(x, 0, Math.min(zi, zEnd), x + w, H, Math.max(zi, zEnd), wallC);
+      if (sd < 0) { fN(x, x + w, 0, 10, zi + 0.02, IM(v)); fN(x, x + w, 0, 10, zf + 0.03, FM(v)); }
+      else { fS(x, x + w, 0, 10, zi - 0.02, IM(v)); fS(x, x + w, 0, 10, zf - 0.03, FM(v)); }
+      void dz;
+      const zlo = Math.min(zf, zi), zhi = Math.max(zf, zi);
+      bx(x, 5.5, zlo, x + w, 5.62, zhi, wallC); bx(x, 2.2, zlo, x + w, 2.32, zhi, wallC);        // floors between the rooms
+      bx(x - 0.1, H, Math.min(zf, zEnd) - 0.1, x + w + 0.1, H + 0.5, Math.max(zf, zEnd) + 0.1, roofM);
+    };
     for (let k = 0, x = OLD.x0 - 8; x < FACT.x0 - 12; x += 8.3, k++) {
-      const f = MT("fac" + (k % nV), facadeTex(k % nV)), hh2 = 10 + (k % 3) * 0.8;
       for (const side of [-1, 1]) {
-        const v = (k * 2 + (side > 0 ? 3 : 0)) % nV, mat = MT("fac" + v, facadeTex(v)), H = 10 + ((k + (side > 0 ? 1 : 0)) % 3) * 0.9;
-        const zf = side * 7.5, zb = side * 17;
-        bx(x, 0, Math.min(zf, zb), x + 8.3, H, Math.max(zf, zb), wallC);
-        if (side < 0) fN(x, x + 8.3, 0, 10, zf + 0.03, mat); else fS(x, x + 8.3, 0, 10, zf - 0.03, mat);
-        bx(x - 0.1, H, Math.min(zf, zb) - 0.1, x + 8.4, H + 0.5, Math.max(zf, zb) + 0.1, roofM);      // roof slab / parapet
+        const v = (k * 2 + (side > 0 ? 3 : 0)) % nV, H = 10 + ((k + (side > 0 ? 1 : 0)) % 3) * 0.9;
+        bldg(x, 8.3, side, side * 7.5, side * 17, v, H);
         if (k % 2 === 0) bx(x + 5, H + 0.5, side * 11, x + 5.9, H + 2.2, side * 11.9, M("chim", "#8a5f4e"));
-        if (k % 3 === 1) bx(x + 3.2, H + 0.5, side * 9.2, x + 5.2, H + 1.7, side * 10.2, roofM);
       }
-      void f; void hh2;
     }
-    // the rest of the city: south-side blocks beside the offices, the forecourt road and the test road
-    for (const [xa, xb, sd] of [[196, 330, 1], [446, 580, 1], [276, 330, -1], [446, MERC.x0 - 6, -1], [-1000, -1000, 1]] as number[][]) {
-      for (let k = 0, x = xa; x < xb; x += 8.3, k++) {
-        const v = (k * 5 + (sd > 0 ? 1 : 4)) % nV, mat = MT("fac" + v, facadeTex(v)), H = 9 + (k % 3) * 1.1, zf = sd * (sd > 0 ? 13 : 8.5), zb = sd * 22;
-        bx(x, 0, Math.min(zf, zb), x + 8.3, H, Math.max(zf, zb), wallC);
-        if (sd < 0) fN(x, x + 8.3, 0, 10, zf + 0.03, mat); else fS(x, x + 8.3, 0, 10, zf - 0.03, mat);
-        bx(x - 0.1, H, Math.min(zf, zb) - 0.1, x + 8.4, H + 0.5, Math.max(zf, zb) + 0.1, roofM);
-      }
+    // the rest of the city: blocks beside the rooms, behind them, along the forecourt road and the test road
+    for (const [xa, xb, sd, zf] of [[196, 330, 1, 13], [446, 580, 1, 13], [276, 330, -1, 8.5], [446, MERC.x0 - 6, -1, 8.5], [186, 296, -1, 30], [296, 330, -1, 30]] as number[][]) {
+      for (let k = 0, x = xa; x < xb; x += 8.3, k++) bldg(x, 8.3, sd, sd * zf, sd * (zf + 12), (k * 5 + (sd > 0 ? 1 : 4)) % nV, 9 + (k % 3) * 1.1);
     }
     // lamps and trees along the old town
     const poleM = M("pole", "#3a4046");
@@ -254,9 +322,15 @@ export class WhyWorld {
     for (const x of [120, 140, 160, 180]) bx(x, 0.1, -13.6, x + 3, 2.2, -12.6, M("cab", "#5f6a7c"));
     // wall year: 1952 on the factory's west wall (a calendar, text-free apart from the year)
     // ---- engineering office, workshop, executive office: open-fronted rooms, floors, back walls, furniture ----
-    const room = (r: { x0: number; x1: number; z0: number; z1: number; h: number }, floor: THREE.Material, wall: THREE.Material, tu: number, tv: number) => {
+    const GL = lam("glassR", () => ({ color: "#bcd6e6", transparent: true, opacity: 0.14, depthWrite: false })), dk = lam("dkM", () => ({ color: "#3a3d4a" }));
+    type Rm = { x0: number; x1: number; z0: number; z1: number; h: number };
+    /** a room with an open front (the dolls-house cut) and a back wall with REAL window openings (see the street behind) */
+    const room = (r: Rm, floor: THREE.Material, wall: THREE.Material, tu: number, tv: number, wins: number[][] = []) => {
       flr(r.x0, r.x1, r.z0, r.z1, 0.11, floor, tu, tv);
-      bx(r.x0, 0, r.z0 - 0.3, r.x1, r.h, r.z0, wall); fN(r.x0, r.x1, 0.1, r.h, r.z0 + 0.01, wall, 4, 1);
+      const seg = (xa: number, xb: number, y0: number, y1: number) => { if (xb > xa + 0.01) { bx(xa, y0, r.z0 - 0.3, xb, y1, r.z0, wall); fN(xa, xb, y0, y1, r.z0 + 0.01, wall, (xb - xa) / 2, Math.max(0.5, (y1 - y0) / 2)); } };
+      let xc = r.x0;
+      for (const [xa, xb] of wins) { seg(xc, xa, 0, r.h); seg(xa, xb, 0, 1.2); seg(xa, xb, 3.2, r.h); xc = xb; bx(xa, 1.2, r.z0 - 0.12, xb, 3.2, r.z0 - 0.1, GL); bx((xa + xb) / 2 - 0.04, 1.2, r.z0 - 0.14, (xa + xb) / 2 + 0.04, 3.2, r.z0 - 0.04, dk); bx(xa, 2.15, r.z0 - 0.14, xb, 2.23, r.z0 - 0.04, dk); }
+      seg(xc, r.x1, 0, r.h);
       bx(r.x0 - 0.3, 0, r.z0 - 0.3, r.x0, r.h, r.z1, wall); bx(r.x1, 0, r.z0 - 0.3, r.x1 + 0.3, r.h, r.z1, wall);
       fE(r.z0, r.z1, 0.1, r.h, r.x0 + 0.001, wall, 3, 1);
       b.add(quad(V(r.x1, 0.1, r.z0), V(r.x1, 0.1, r.z1), V(r.x1, r.h, r.z1), V(r.x1, r.h, r.z0), 3, 1), wall);
@@ -264,44 +338,73 @@ export class WhyWorld {
     };
     // ground between the rooms and the road: a paved yard
     flr(196, 280, -24, -8, 0.04, cob, 30, 7);
-    const plaster = MT("plast", plasterTex()), lino = MT("lino", linoTex()), wood = MT("woodF", woodTex()), dwood = MT("dwood", darkWoodTex());
-    room({ x0: ENG.x0, x1: ENG.x1, z0: ENG.z0, z1: ENG.z1, h: ENG.h }, wood, plaster, 6, 4);
+    const plaster = MT("plast", plasterTex()), wood = MT("woodF", woodTex()), dwood = MT("dwood", darkWoodTex());
+    const W3 = [[256.5, 259.5], [262.5, 265.5], [268.5, 271.5]];
+    room({ x0: ENG.x0, x1: ENG.x1, z0: ENG.z0, z1: ENG.z1, h: ENG.h }, wood, plaster, 6, 4, [[203, 206], [209, 212], [215, 218]]);
     room({ x0: SHOP.x0, x1: SHOP.x1, z0: SHOP.z0, z1: SHOP.z1, h: SHOP.h }, conc, MT("brickWk", brickWallTex()), 12, 6);
-    room({ x0: EXEC.x0, x1: EXEC.x1, z0: EXEC.z0, z1: EXEC.z1, h: EXEC.h }, dwood, plaster, 6, 4);
-    // engineering office: windows, two drafting tables, a shelf, a cabinet, a lamp
-    const wglass = M("wglass", "#b6d2e6");
-    for (const x of [203.5, 208, 212.5, 217]) bx(x, 1.2, ENG.z0 + 0.0, x + 2.2, 3.1, ENG.z0 + 0.06, wglass);
-    for (const x of [209.6, 202.4]) { bx(x, 0.1, -18.8, x + 3.2, 0.82, -17.6, M("drTab", "#7a5236")); bx(x + 0.2, 0.1, -18.6, x + 0.4, 0.82, -17.8, dkM); }
-    bx(201, 0.1, -21.4, 204, 2.3, -20.6, M("shelf", "#6d5844")); bx(217.5, 0.1, -21.6, 219.4, 1.5, -20.4, M("cabin", "#5f6a7c"));
-    // workshop: platform, workbenches, hoist beam, tool panels, press frames
-    bx(SHOP.x0 + 9.5, 0.11, -19.4, SHOP.x0 + 22.5, 0.34, -14.6, M("platform", "#6e7280"));
+    room({ x0: EXEC.x0, x1: EXEC.x1, z0: EXEC.z0, z1: EXEC.z1, h: EXEC.h }, dwood, plaster, 6, 4, W3);
+    // trees between the back windows and the blocks behind them
+    for (let x = 200; x < 290; x += 9) { b.add(new THREE.SphereGeometry(1.6, 10, 8).translate(x, 3.6, -27 - hh(x) * 2), M("leaf1", "#6f8f58")); bx(x - 0.12, 0.04, -27.1 - hh(x) * 2, x + 0.12, 2.4, -26.8 - hh(x) * 2, M("trunk", "#6a4a34")); }
+    // workshop: platform, workbenches, hoist beam, tool panels, the concrete barricade the prototype is run into
+    bx(SHOP.x0 + 9.0, 0.11, -19.6, SHOP.x0 + 25.4, 0.3, -14.4, M("platform", "#6e7280"));
     bx(SHOP.x0 + 1, 0.1, SHOP.z0 + 0.6, SHOP.x0 + 5.5, 1.0, SHOP.z0 + 1.8, M("bench", "#7a5a3a")); bx(SHOP.x1 - 6, 0.1, SHOP.z0 + 0.6, SHOP.x1 - 1.5, 1.0, SHOP.z0 + 1.8, M("bench", "#7a5a3a"));
     bx(SHOP.x0 + 1, 4.8, -19.2, SHOP.x1 - 1, 5.05, -18.8, M("hoistB", "#c08a2a"));
-    bx(SHOP.x0 + 6.0, 0.11, -19.9, SHOP.x0 + 7.4, 3.6, -19.4, M("toolP", "#8a6a3a"));
-    // press rams' frames (static back plates, the moving rams are dynamic)
-    bx(SHOP.x0 + 5.6, 0.11, -17.6, SHOP.x0 + 6.4, 1.8, -16.4, dkM); bx(SHOP.x0 + 25.6, 0.11, -17.6, SHOP.x0 + 26.4, 1.8, -16.4, dkM);
-    // executive office: big desk, bookcase, rug, window
-    for (const x of [257, 262, 267, 271.5]) bx(x, 1.3, EXEC.z0, x + 2.6, 3.2, EXEC.z0 + 0.06, wglass);
+    bx(SHOP.x0 + 6.0, 0.11, -23.4, SHOP.x0 + 7.4, 3.6, -22.9, M("toolP", "#8a6a3a"));
+    bx(SHOP.x0 + 25.5, 0.3, -19.4, SHOP.x0 + 27.8, 1.7, -14.6, MT("barr", concreteTex())); bx(SHOP.x0 + 25.4, 0.3, -19.4, SHOP.x0 + 25.5, 1.7, -14.6, M("noopS", "#000"));
+    fW(-19.4, -14.6, 0.3, 1.7, SHOP.x0 + 25.49, MT("hazS", hazardTex()), 4, 1);
+    for (const z of [-18.6, -17.2, -15.8]) b.add(new THREE.CylinderGeometry(0.28, 0.28, 0.8, 10).translate(SHOP.x0 + 3.0, 0.5, z - 3), M("drum", "#b4443a"));
+    // the engineers' office furniture
+    for (const x of [209.6, 202.4]) { bx(x, 0.1, -18.8, x + 3.2, 0.82, -17.6, M("drTab", "#7a5236")); bx(x + 0.2, 0.1, -18.6, x + 0.4, 0.82, -17.8, dk); }
+    // executive office: big desk, bookcase, rug
     bx(260.6, 0.1, -18.8, 267.4, 0.88, -17.0, M("deskB", "#4a2e20")); bx(255, 0.1, -21.4, 258, 2.6, -20.6, M("bookc", "#5a3a28")); bx(261, 0.11, -15.6, 268, 0.13, -12.8, M("rug", "#8a3a3a"));
-    // ---- crash-test facility: lanes, the impact wall, sheds, an observation hut, cones, lamps ----
+    for (let i = 0; i < 5; i++) for (let j = 0; j < 3; j++) bx(255.1 + 0.5 * i, 0.5 + 0.8 * j, -21.0, 255.5 + 0.5 * i, 1.1 + 0.8 * j, -20.7, M("bk" + ((i + j) % 4), ["#8a3a3a", "#3a5a8a", "#c8a24a", "#3f7a5a"][(i + j) % 4]));
+    bx(270, 0.1, -21.0, 273, 1.2, -20.2, M("cab2", "#6a5a48"));
+    // ---- crash-test facility: a proper test centre: asphalt apron, concrete lanes, the reinforced wall with load cells, halls, fences, gantries ----
+    flr(TEST.x0, TEST.x1 + 12, -34, 34, 0.025, MT("asphT", asphaltTex()), 40, 20);
+    for (const z of [TEST.laneA, TEST.laneB]) flr(TEST.x0 + 4, TEST.wall, z - 1.5, z + 1.5, 0.03, MT("laneC", concreteTex()), 30, 1);
     const wallMat = MT("wallBig", concreteTex());
-    bx(TEST.wall, 0, -14, TEST.wall + 7, 6, 11, wallMat); b.add(quad(V(TEST.wall - 0.02, 0, 11), V(TEST.wall - 0.02, 0, -14), V(TEST.wall - 0.02, 6, -14), V(TEST.wall - 0.02, 6, 11), 6, 2), wallMat);
-    bx(TEST.wall - 0.1, 0, -14, TEST.wall, 0.16, 11, M("yline", "#ffd24a"));
-    for (const z of [TEST.laneA, TEST.laneB]) { bx(TEST.x0 + 5, 0.02, z - 1.25, TEST.wall, 0.035, z - 1.15, M("laneY", "#e9d26a")); bx(TEST.x0 + 5, 0.02, z + 1.15, TEST.wall, 0.035, z + 1.25, M("laneY", "#e9d26a")); }
-    bx(TEST.x0 + 40, 0, 18, TEST.x0 + 70, 5, 28, M("shed", "#7e8794")); bx(TEST.x0 + 40, 5, 17.8, TEST.x0 + 70, 5.5, 28.2, roofM);
-    bx(TEST.x0 + 80, 0, 24, TEST.x0 + 88, 3.4, 30, M("hut", "#c9b79a")); for (const x of [TEST.x0 + 81, TEST.x0 + 85]) bx(x, 1.4, 23.95, x + 1.4, 2.6, 24.02, wglass);
-    bx(TEST.x0 + 78, 3.4, 23, TEST.x0 + 90, 3.7, 31, roofM);
-    bx(TEST.x0 + 10, 0, -26, TEST.x0 + 60, 6, -18, M("shed2", "#9aa0ac")); bx(TEST.x0 + 10, 6, -26.2, TEST.x0 + 60, 6.4, -17.8, roofM);
+    bx(TEST.wall, 0, -15.4, TEST.wall + 7, 6.4, 12.4, wallMat);
+    b.add(quad(V(TEST.wall - 0.02, 0, 12.4), V(TEST.wall - 0.02, 0, -15.4), V(TEST.wall - 0.02, 6.4, -15.4), V(TEST.wall - 0.02, 6.4, 12.4), 9, 3), wallMat);
+    bx(TEST.wall - 1.0, 0, -15.4, TEST.wall, 0.45, 12.4, MT("plinth", concreteTex()));
+    const cell = M("loadcell", "#3a3f4c");
+    for (const y of [1.2]) for (let z = -13.4; z < 11; z += 3.2) { bx(TEST.wall - 0.16, y, z, TEST.wall, y + 0.9, z + 1.7, cell); bx(TEST.wall - 0.18, y + 0.35, z + 0.6, TEST.wall - 0.14, y + 0.55, z + 1.1, M("cellL", "#e8c040")); }
+    bx(TEST.wall - 0.1, 6.0, -15.4, TEST.wall, 6.4, 12.4, MT("hazT", hazardTex()));
+    bx(TEST.wall - 16, 0, -16.3, TEST.wall + 7, 3.6, -15.4, wallMat);    // wing wall (north only: the cameras live on the south side)
+    for (let i = 0; i < 14; i++) bx(TEST.wall - 12 + 0.5 * i, 0.03, (i % 2 ? 1 : -4.8), TEST.wall - 11.8 + 0.5 * i + hh(i) * 2, 0.05, (i % 2 ? 1.2 : -4.6) + hh(i + 3) * 0.2, M("skid", "#26272e"));
+    for (const z of [TEST.laneA, TEST.laneB]) { bx(TEST.x0 + 5, 0.035, z - 1.3, TEST.wall, 0.05, z - 1.2, M("laneY", "#e9d26a")); bx(TEST.x0 + 5, 0.035, z + 1.2, TEST.wall, 0.05, z + 1.3, M("laneY", "#e9d26a")); bx(TEST.x0 + 5, 0.035, z - 0.04, TEST.wall, 0.05, z + 0.04, dk); }
+    for (let x = TEST.x0 + 20; x < TEST.wall - 6; x += 10) for (const z of [TEST.laneA, TEST.laneB]) bx(x, 0.035, z - 0.7, x + 0.3, 0.05, z + 0.7, M("mark", "#e8e4d6"));
+    // halls with windows and lit rooms behind them, on both sides, plus a tall observation hut and a tower
+    for (let x = TEST.x0 + 8, k = 0; x < TEST.wall - 6; x += 8.3, k++) { bldg(x, 8.3, -1, -26, -38, (k * 3) % nV, 7.5); bldg(x, 8.3, 1, 30, 42, (k * 3 + 2) % nV, 7.5); }
+    const lit = M("winLit", "#efca84");
+    bx(TEST.x0 + 80, 0, 22, TEST.x0 + 88, 3.4, 28, M("hut", "#c9b79a")); for (const x of [TEST.x0 + 81, TEST.x0 + 85]) { bx(x, 1.4, 21.94, x + 1.4, 2.6, 22.0, lit); bx(x + 0.65, 1.4, 21.9, x + 0.75, 2.6, 22.02, dk); }
+    bx(TEST.x0 + 78, 3.4, 21, TEST.x0 + 90, 3.7, 29, roofM);
+    bx(TEST.x0 + 60, 0, -22, TEST.x0 + 64, 12, -18, M("tower", "#9aa0ac")); bx(TEST.x0 + 59, 12, -23, TEST.x0 + 65, 14.6, -17, M("towerTop", "#c9b79a")); bx(TEST.x0 + 58.8, 12.6, -17.1, TEST.x0 + 65.2, 13.9, -17.0, lit);
     for (let x = TEST.x0 + 20; x < TEST.wall - 8; x += 12) for (const z of [-9, 5.5]) { bx(x, 0.02, z, x + 0.5, 0.55, z + 0.5, M("cone", "#ff7a1a")); bx(x - 0.05, 0.02, z - 0.05, x + 0.55, 0.06, z + 0.55, M("coneb", "#2a2a30")); }
     for (let x = TEST.x0 + 14; x < TEST.wall; x += 26) for (const z of [-11, 8]) { bx(x, 0.1, z, x + 0.16, 6.5, z + 0.16, poleM); b.add(new THREE.SphereGeometry(0.4, 10, 8).translate(x + 0.08, 6.5, z + 0.08), M("lampT", "#f6ebb8")); }
-    // ---- the forecourt: brick works with a gate, a banner and a flagpole ----
+    for (const gx of [TEST.wall - 40, TEST.wall - 75]) { for (const z of [-10, 8]) bx(gx, 0.04, z, gx + 0.35, 7.4, z + 0.35, dk); bx(gx - 0.2, 7.2, -10.2, gx + 0.55, 7.6, 8.4, M("gantry", "#c08a2a")); for (const z of [-5, 2]) b.add(new THREE.SphereGeometry(0.35, 8, 6).translate(gx + 0.15, 6.9, z), M("lampT", "#f6ebb8")); }
+    for (const [cx2, cz] of [[TEST.wall - 28, 9.5], [TEST.wall - 16, -10]]) { for (const a of [0, 2.1, 4.2]) bx(cx2 + Math.cos(a) * 0.4 - 0.03, 0.03, cz + Math.sin(a) * 0.4 - 0.03, cx2 + Math.cos(a) * 0.4 + 0.03, 1.3, cz + Math.sin(a) * 0.4 + 0.03, dk); bx(cx2 - 0.3, 1.3, cz - 0.2, cx2 + 0.3, 1.7, cz + 0.2, M("hsCam", "#c8cdd6")); bx(cx2 + 0.3, 1.38, cz - 0.1, cx2 + 0.55, 1.62, cz + 0.1, dk); }
+    for (let x = TEST.x0 + 4; x < TEST.wall + 6; x += 3) for (const z of [-27.5, 27.5]) { bx(x, 0.03, z, x + 0.1, 1.9, z + 0.1, dk); }
+    for (const z of [-27.5, 27.5]) { bx(TEST.x0 + 4, 1.7, z, TEST.wall + 6, 1.76, z + 0.06, dk); bx(TEST.x0 + 4, 0.8, z, TEST.wall + 6, 0.86, z + 0.06, dk); }
+    for (let x = TEST.x0 + 2; x < TEST.wall + 14; x += 11) for (const z of [-50, 52]) { b.add(new THREE.SphereGeometry(3.2 + hh(x) * 1.2, 10, 8).translate(x, 5.2, z + hh(x + 1) * 6), M("leaf" + (Math.floor(x) % 2), ["#6f8f58", "#7ea064"][Math.floor(x) % 2])); bx(x - 0.2, 0.04, z - 0.2, x + 0.2, 3, z + 0.2, M("trunk", "#6a4a34")); }
+    // ---- the forecourt: brick works with a gate and banner, lawns, hedges, trees, flags, benches, a fountain, the city around it ----
     const bw = MT("brickMerc", brickWallTex());
     bx(MERC.x0, 0, -34, MERC.x1, 12, -18, wallC); b.add(quad(V(MERC.x0, 0, -17.98), V(MERC.x1, 0, -17.98), V(MERC.x1, 12, -17.98), V(MERC.x0, 12, -17.98), 22, 3), bw);
     bx(MERC.x0 - 0.2, 12, -34.2, MERC.x1 + 0.2, 12.6, -17.7, roofM);
-    for (let x = MERC.x0 + 5; x < MERC.x1 - 6; x += 12) { if (Math.abs(x + 1.5 - MERC.gate) < 6) continue; bx(x, 2.2, -18.02, x + 3.0, 9.0, -17.96, wglass); bx(x, 2.2, -18.05, x + 3.0, 2.5, -17.9, M("silC", "#cfc8b8")); }
+    for (let x = MERC.x0 + 5; x < MERC.x1 - 6; x += 12) { if (Math.abs(x + 1.5 - MERC.gate) < 6) continue; bx(x - 0.15, 2.05, -18.04, x + 3.15, 9.15, -17.94, M("silC", "#cfc8b8")); bx(x, 2.2, -18.08, x + 3.0, 9.0, -17.96, lit); for (let k = 1; k < 4; k++) bx(x + k * 0.75 - 0.04, 2.2, -18.12, x + k * 0.75 + 0.04, 9.0, -17.98, dk); for (let k = 1; k < 4; k++) bx(x, 2.2 + k * 1.7 - 0.04, -18.12, x + 3.0, 2.2 + k * 1.7 + 0.04, -17.98, dk); }
     bx(MERC.gate - 5, 0, -18.1, MERC.gate + 5, 6.4, -17.9, M("gateD", "#3e4a56")); bx(MERC.gate - 5.4, 0, -18.4, MERC.gate - 4.6, 7.0, -17.5, stone); bx(MERC.gate + 4.6, 0, -18.4, MERC.gate + 5.4, 7.0, -17.5, stone); bx(MERC.gate - 5.4, 6.4, -18.4, MERC.gate + 5.4, 7.0, -17.5, stone);
+    for (let k = -4; k <= 4; k++) bx(MERC.gate + k * 1.1 - 0.05, 0.05, -17.95, MERC.gate + k * 1.1 + 0.05, 6.4, -17.88, M("gateBar", "#5a6674"));
+    bx(MERC.gate - 5, 3.0, -17.97, MERC.gate + 5, 3.08, -17.9, M("gateBar", "#5a6674"));
+    for (let i = 0; i < 3; i++) { const fx2 = MERC.gate - 12 + i * 12; bx(fx2, 0.04, -15.2, fx2 + 0.16, 10.5, -15.04, poleM); bx(fx2 + 0.16, 8.6, -15.14, fx2 + 2.2, 10.4, -15.1, M("flag" + i, ["#b4443a", "#efe6d2", "#2f5f8f"][i])); }
+    for (const [x, z] of [[MERC.x0 + 14, -8], [MERC.x1 - 12, -8], [MERC.gate - 14, -12], [MERC.gate + 14, -12]]) { bx(x, 0.04, z, x + 1.8, 0.5, z + 0.5, M("bench", "#7a5a3a")); bx(x, 0.5, z + 0.4, x + 1.8, 1.0, z + 0.5, M("bench", "#7a5a3a")); }
+    b.add(new THREE.CylinderGeometry(3.0, 3.2, 0.7, 24).translate(MERC.gate, 0.35, -4), M("fountainB", "#cfc8b8")); b.add(new THREE.CylinderGeometry(2.5, 2.5, 0.72, 24).translate(MERC.gate, 0.36, -4), M("water", "#8fc0d8")); b.add(new THREE.CylinderGeometry(0.4, 0.5, 2.2, 10).translate(MERC.gate, 1.4, -4), M("fountainB", "#cfc8b8"));
+    flr(MERC.x0, MERC.x1, 9, 22, 0.03, MT("lawn", grassTex()), 24, 4);
+    for (let x = MERC.x0 + 2; x < MERC.x1 - 2; x += 3.5) bx(x, 0.03, 9.2, x + 3.3, 0.9, 10.2, M("hedge", "#4f7a48"));
+    for (let x = MERC.x0 + 6; x < MERC.x1; x += 14) { b.add(new THREE.SphereGeometry(2.4, 10, 8).translate(x, 5.4, 14), M("leaf2", "#7ea064")); bx(x - 0.2, 0.04, 13.8, x + 0.2, 3.4, 14.2, M("trunk", "#6a4a34")); }
+    for (let x = 466, k = 0; x < 640; x += 8.3, k++) { if (x < MERC.x1 + 2 && x > MERC.x0 - 8) { if (x > MERC.x0 - 8) continue; } }
+    for (const [xa, xb, sd, zf] of [[566, 640, 1, 13], [566, 640, -1, 18]] as number[][]) for (let k = 0, x = xa; x < xb; x += 8.3, k++) bldg(x, 8.3, sd, sd * zf, sd * (zf + 12), (k * 5 + 2) % nV, 9 + (k % 3));
+    for (const [xa, xb] of [[MERC.x0 - 80, MERC.x0 - 6]]) for (let k = 0, x = xa; x < xb; x += 8.3, k++) bldg(x, 8.3, 1, 13, 25, (k * 5 + 3) % nV, 9 + (k % 3));
     bx(MERC.x0 + 6, 0.1, 6, MERC.x0 + 6.2, 11, 6.2, poleM); bx(MERC.x1 - 14, 0.1, 8, MERC.x1 - 13.8, 9, 8.2, poleM);
-    for (let x = MERC.x0 + 10; x < MERC.x1; x += 20) for (const s of [1]) { bx(x, 0.1, 10, x + 0.14, 4.6, 10.14, poleM); b.add(new THREE.SphereGeometry(0.28, 10, 8).translate(x, 4.4, 10.07), M("lampG", "#f6e8b4")); }
+    for (let x = MERC.x0 + 10; x < MERC.x1; x += 20) { bx(x, 0.1, 8, x + 0.14, 4.6, 8.14, poleM); b.add(new THREE.SphereGeometry(0.28, 10, 8).translate(x, 4.4, 8.07), M("lampG", "#f6e8b4")); }
     // test-facility backdrop hills and the far city
     for (let i = 0; i < 18; i++) { const x = 120 + i * 32, z = -120 - hh(i) * 30; b.add(new THREE.SphereGeometry(30 + hh(i + 2) * 18, 12, 8).scale(1.6, 0.55, 1).translate(x, -6, z), M("hill", "#8aa27a")); }
     b.build(R);
@@ -320,9 +423,9 @@ export class WhyWorld {
     ["#8a4a3f", "#4a6a8a", "#b69a5a", "#6a6f78", "#7a5a7a", "#9a8f78"].forEach((c, i) => mk("pk" + i, { color: c, heavy: i % 2 === 0 }));
     for (let i = 0; i < 4; i++) mk("shell" + i, { color: "#8a909c", heavy: true, cut: false });
     mk("fin1", { color: "#5a7a9a", fin: true }); mk("fin2", { color: "#a85a4a", heavy: true });
-    mk("proto", { color: "#e8d9a8", cut: true, fin: true, skin: true });
+    mk("proto", { color: "#e8d9a8", cut: true, fin: true });
     mk("A", { color: "#a3adc0", heavy: true }); mk("B", { color: "#e1d6a8", cut: true, fin: true });
-    mk("w111", { color: "#d9d2bc", cut: true, fin: true, skin: true });
+    mk("w111", { color: "#d9d0ae", cut: true, fin: true, w111: true });
     mk("mp0", { color: "#7a5a4a", heavy: true }); mk("mp1", { color: "#86886a" });
     mk("tst0", { color: "#b4443a", heavy: true });
     this.people = new CardPool(R, 150);
@@ -339,13 +442,20 @@ export class WhyWorld {
     dm("ramN", boxGeo(V(0, 0.45, -0.7), V(0.9, 1.15, 0.7)), lam("ram", () => ({ color: "#c08a2a" }))); dm("ramT", boxGeo(V(-0.9, 0.45, -0.7), V(0, 1.15, 0.7)), lam("ram", () => ({ color: "#c08a2a" })));
     dm("limoBarrier", boxGeo(V(0, 0, -4), V(0.05, 0.001, 4)), steel);
     this.sketchMat = new THREE.MeshBasicMaterial({ map: sketchTex(0, 0), side: THREE.DoubleSide });
-    this.sketch = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.84), this.sketchMat); R.add(this.sketch);
+    this.sketch = new THREE.Mesh(new THREE.PlaneGeometry(1.2, 0.84), this.sketchMat); this.sketch.visible = false; R.add(this.sketch);
     this.bpMat = new THREE.MeshBasicMaterial({ map: sketchTex(2, 1), side: THREE.DoubleSide });
     this.blueprint = new THREE.Mesh(new THREE.PlaneGeometry(0.9, 0.63), this.bpMat); R.add(this.blueprint);
     this.dyn.mini = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.01, 0.01), dk); this.dyn.mini.visible = false; R.add(this.dyn.mini);
     // toy cars on the boss's desk: a rigid one and the blueprint's
     this.dyn.toyA = new THREE.Mesh(boxGeo(V(-0.2, 0, -0.08), V(0.2, 0.14, 0.08)), lam("toyA", () => ({ color: "#8e95a4" }))); R.add(this.dyn.toyA);
     this.dyn.toyB = new THREE.Mesh(boxGeo(V(-0.2, 0, -0.08), V(0.2, 0.14, 0.08)), lam("toyB", () => ({ color: "#d8b84a" }))); R.add(this.dyn.toyB);
+  }
+
+  /** mouth opens once per spoken word of a narration line (open for most of each word, closed in the gaps) */
+  private speech(t: number, line: string) {
+    let open = false, talking = false;
+    for (const w of WORDS) if (w.line === line) { if (t >= w.s - 0.05 && t < w.e + 0.1) talking = true; if (t >= w.s && t < w.e - 0.03) open = true; }
+    return { open, talking };
   }
 
   // ======================================================================== per-frame: stateless emitters
@@ -440,8 +550,16 @@ export class WhyWorld {
     // ---------------------------------------------------------------- n2: 1952, the motor factory
     {
       // the assembly line: body shells ride the belt, welders throw sparks, panel carriers cross, a finished car rolls out
-      for (let i = 0; i < 4; i++) { const sx = 112 + (((16 * i + 0.9 * t) % 64) + 64) % 64; const cr = car("shell" + i, sx, 3.7, 0, 0.56); cr.pose(0, 0, 0, 0); }
-      const wxs = [126, 146];
+      for (let i = 0; i < 4; i++) { const sx = 112 + (((16 * i + 0.9 * t) % 64) + 64) % 64; const cr = car("shell" + i, sx, 3.7, 0, 0.56); cr.pose(0, 0, 0, 0); cr.assemble(clamp01((sx - 114) / 46)); }
+      {   // a worker hammers a body panel onto the shell at the start of the line, another bolts a door on further along
+        const u = ((t - 3.2) % 0.8) / 0.8, sw = u < 0.5 ? 0.5 + 2.0 * (u / 0.5) : u < 0.62 ? 2.5 - 2.0 * ((u - 0.5) / 0.12) : 0.5;
+        const sxA = 112 + (((16 * 0 + 0.9 * t) % 64) + 64) % 64;
+        person("worker", 119.6, 6.4, { face: u > 0.6 ? "wince" : "neutral", pose: { la: 0.9, ra: Math.round(sw * 4) / 4, item: "hammer" }, h: 1.8 });
+        EM({ p: [120.6, 1.3, 5.8], t0: 3.2 + 0.4, t1: 14, n: 8, life: 0.4, period: 0.8, v: [0.5, 1.4, -0.3], spread: 2.6, grav: 9, size: 0.14, kind: "spark" });
+        void sxA;
+        person("mech", 136.4, 6.5, { face: "neutral", pose: { la: 1.0, ra: 1.0 + 0.15 * Math.sin(t * 6), item: "wrench" }, flip: true });
+      }
+      const wxs = [128, 148];
       wxs.forEach((wx, i) => {
         const on = Math.sin(t * 9 + i * 2) > -0.3;
         person("worker" + (i ? "2" : ""), wx, 6.3 + i * 0.3, { face: "neutral", pose: { la: 0.9, ra: 1.35 + (on ? 0.08 : 0), item: "torch" }, flip: false });
@@ -473,48 +591,49 @@ export class WhyWorld {
       walker("worker2", 108, 186, -10.5, 1.2, 0.4); walker("mech", 110, 185, 11.6, -1.3, 0.1);
       for (const [x, z] of [[116, -12], [160, -11.5]] as number[][]) person("worker", x, z, { face: "neutral", pose: { la: 0.6, ra: 1.2, item: "wrench" } });
     }
-    // ---------------------------------------------------------------- n3: Béla redraws the car
+    // ---------------------------------------------------------------- n3 + n4: the workshop: Béla builds the car, the cage holds, the prototype is run into the barricade
     {
-      const bx0 = 211.2, bz = -18.4;
-      const tTurn = ls("n3") + 0.95, tDraw = tTurn + 0.45;
-      const state = t < tTurn ? 0 : t < tTurn + 0.45 ? 1 : 2, prog = t < tDraw ? 0 : (t - tDraw) / Math.max(0.3, le("n3") - tDraw - 0.15);
-      this.sketchMat.map = state === 0 ? sketchTex(0, 0) : state === 1 ? sketchTex(1, 0) : sketchTex(2, prog); this.sketchMat.needsUpdate = true;
-      this.sketch.position.set(bx0, 0.98, bz + 1.3); this.sketch.rotation.set(-1.05, t > tTurn && t < tTurn + 0.45 ? Math.PI * ((t - tTurn) / 0.45) : (t >= tTurn + 0.45 ? Math.PI : 0), 0, "YXZ"); this.sketch.visible = true;
-      const writing = t > tDraw ? Math.round((1.0 + 0.18 * Math.sin(t * 12)) * 4) / 4 : 0.5;
-      person("bela", bx0, bz - 0.3, { face: t < ls("n3") + 0.5 ? "neutral" : t < tTurn ? "worried" : t < tDraw ? "calm" : "smile", pose: { la: 0.5, ra: writing, item: t > tTurn ? "pencil" : "none" }, h: 1.78 });
-      walker("eng", 202, 218, -13.2, 0.7, 0.3, { item: "paper" }); person("eng", 205.5, -19.5, { face: "neutral", pose: { ra: 1.1, la: 0.5, item: "pencil" } });
-      this.sketch.position.y = 0.98;
+      const X0 = SHOP.x0 + 16.7, xH = SHOP.x0 + 25.5 - CAR_HALF, tHP = T_HIT_P, T = 1.05;
+      const proto = this.cars.proto;
+      const bp = clamp01((t - ls("n3") + 0.2) / (le("n3") - ls("n3") + 0.2)) * 0.5 + 0.5;
+      const tau = tHP - t, roll = tau > 0 && tau < T;
+      const x = t < tHP - T ? X0 : t < tHP ? xH - 13 * tau + (13 / (2 * T)) * tau * tau : xH;
+      const uP = t >= tHP ? smooth((t - tHP) / 1.0) * 0.84 : 0, uTl = t >= tHP + 0.55 ? smooth((t - tHP - 0.55) / 0.8) * 0.8 : 0;
+      car("proto", x + Car.pushed(uP) - (t >= tHP ? 0 : 0), -17.0, 0, 0.3);
+      const tStrong = wt("n4", "strong", "s"), pulse = t > tStrong && t < tStrong + 1.6 ? Math.abs(Math.sin((t - tStrong) * 5)) : 0;
+      proto.pose(uP, uTl, 0, t >= tHP ? clamp01(1.0 - 0.8 * smooth((t - tHP) / 1.3)) : 0.14, pulse * 0.0 + (pulse > 0 ? 0.2 + 0.0 : 0));
+      proto.cageMat.color.set(pulse > 0.01 ? mixHex("#3f74e6", "#8fc0ff", pulse) : "#3f74e6");
+      if (t < le("n3") + 0.05) proto.assemble(bp); else proto.assemble(1);
+      proto.spin(roll || t >= tHP - T ? x - X0 : 0);
+      // the tail ram (a heavy trolley) closes on the rear and crushes it
+      const tailEnd = proto.g.position.x - 1.04 - 1.3 * (1 - 0.6 * uTl);
+      const e = clamp01((t - (tHP + 0.15)) / 0.4);
+      this.dyn.ramT.position.set(tailEnd - 3.0 * (1 - ease(e)), 0, -17.0); this.dyn.ramT.visible = t > tHP - 0.3 && t < tHP + 3.5; this.dyn.ramN.visible = false; this.dyn.hoistCable.visible = false;
+      EM({ p: [SHOP.x0 + 25.4, 0.8, -17.0], t0: tHP, t1: tHP, n: 16, life: 1.6, v: [-0.6, 1.2, 0], spread: 4.4, grav: 0.4, size: 1.1, kind: "puff" });
+      EM({ p: [SHOP.x0 + 25.4, 0.8, -17.0], t0: tHP, t1: tHP, n: 18, life: 0.7, v: [-1.5, 3, 0], spread: 5, grav: 9, size: 0.18, kind: "spark" });
+      EM({ p: [tailEnd + 0.1, 0.7, -17.0], t0: tHP + 0.55, t1: tHP + 0.55, n: 8, life: 1.2, v: [-0.6, 1.0, 0], spread: 2.6, grav: 0.4, size: 0.8, kind: "puff" });
+      // people: Béla and the crew build (hammer, torch, wrench); at "strong" two tap the cage; they stand clear for the run
+      const swing = (per: number, ph: number) => { const u = (((t - ph) % per) + per) % per / per; return u < 0.5 ? 0.5 + 2.1 * (u / 0.5) : u < 0.62 ? 2.6 - 2.1 * ((u - 0.5) / 0.12) : 0.5; };
+      const building = t < le("n3") + 0.05, tapping = t >= le("n3") + 0.05 && t < tHP - T;
+      person("bela", X0 - 2.4, -18.9, { face: building ? "neutral" : tapping ? "smile" : t < tHP + 0.2 ? "worried" : "relief", pose: building || tapping ? { la: 0.7, ra: Math.round(swing(0.85, 0) * 4) / 4, item: "hammer" } : { la: 0.3, ra: 0.3 }, h: 1.8, flip: false });
+      person("mech", X0 + 0.9, -18.9, { face: "neutral", pose: building ? { la: 0.9, ra: 1.3, item: "torch" } : tapping ? { la: 0.7, ra: Math.round(swing(0.85, 0.4) * 4) / 4, item: "hammer" } : { la: 0.3, ra: 0.3 }, flip: true });
+      person("worker2", X0 + 2.9, -18.9, { face: building ? "neutral" : "smile", pose: building ? { la: 0.9, ra: 1.1 + 0.2 * Math.sin(t * 9), item: "wrench" } : { la: 0.3, ra: t > tHP ? 1.4 : 0.3 }, flip: true });
+      if (building) EM({ p: [X0 + 1.4, 1.5, -16.4], t0: ls("n3") - 0.3, t1: le("n3") + 0.05, n: 14, life: 0.5, period: 0.5, steady: true, v: [0.1, 1.4, 0.3], spread: 2.4, grav: 9, size: 0.14, kind: "spark" });
+      if (tapping) EM({ p: [X0 - 0.2, 1.5, -16.4], t0: le("n3") + 0.05, t1: tHP - T, n: 10, life: 0.35, period: 0.85, v: [0.2, 1.2, 0.2], spread: 2.6, grav: 9, size: 0.12, kind: "spark" });
+      person("worker", SHOP.x0 + 5.8, -20.2, { face: "neutral", pose: { la: 0.9, ra: Math.round(swing(1.1, 0.2) * 4) / 4, item: "hammer" } });
+      walker("ped1", SHOP.x0 + 3, SHOP.x1 - 3, -10.5, 1.1, 0.6);
     }
-    // ---------------------------------------------------------------- n4: the workshop, the prototype, the cutaway, the crush
+    // ---------------------------------------------------------------- n5: the executive office: the boss speaks (mouth opens once per word)
     {
-      const proto = car("proto", SHOP.x0 + 16, -17.0, 0, 0.34);
-      const tc = wt("n4", "crush", "s"), tcm = wt("n4", "strong", "s");
-      const uP = smooth((t - tc) / 1.0) * 0.84, uTl = smooth((t - tc - 0.3) / 1.0) * 0.8, cageHot = clamp01(0.15 + 0.7 * smooth((t - tcm) / 0.5) * (1 - smooth((t - tc) / 0.7)));
-      proto.pose(uP, uTl, 0, clamp01(0.25 + 0.7 * smooth((t - tc) / 0.7) * (1 - smooth((t - tc - 1.0) / 1.2))), 0);
-      proto.g.position.x = SHOP.x0 + 16 + 0.0; proto.tail.position.x = -1.04 + 0.0;
-      void cageHot;
-      // the panel hoisted off: a cable drops from the hoist, lifts the near-side skin, cutaway revealed
-      const lift = smooth((t - T_SKIN_OFF) / 0.9) * 4.2; proto.skinG.position.y = lift; proto.skinG.visible = lift < 4.19;
-      const hx = proto.g.position.x; this.dyn.hoistCable.position.set(hx, 4.8 - 0.0, -16.1); this.dyn.hoistCable.scale.set(1, Math.max(0.01, 4.8 - (1.3 + lift)), 1); this.dyn.hoistCable.position.y = 1.3 + lift; this.dyn.hoistCable.visible = lift > 0.01 && lift < 4.19;
-      // rams that press the nose and the tail, timed to "crush"
-      const rn = SHOP.x0 + 16 + 2.3 + 1.1 - 1.4 * 0.72 * uP - 0.2, rt = SHOP.x0 + 16 - 2.3 - 1.04 * 0 + 0.0;
-      this.dyn.ramN.position.set(rn + (1 - smooth((t - tc + 0.5) / 0.5)) * 1.4, 0, -17.0); this.dyn.ramT.position.set(SHOP.x0 + 16 - 3.3 + 1.2 * 0.6 * uTl + (1 - smooth((t - tc + 0.3) / 0.5)) * -1.4, 0, -17.0);
-      void rt;
-      person("mech", SHOP.x0 + 13.2, -14.6, { face: t < T_SKIN_OFF ? "neutral" : "smile", pose: { la: 0.5, ra: t < T_SKIN_OFF + 0.8 ? 1.25 + 0.2 * Math.sin(t * 10) : 0.4, item: t < T_SKIN_OFF + 0.8 ? "wrench" : "none" } });
-      person("worker", SHOP.x0 + 5.8, -18.6, { face: "neutral", pose: { la: 0.9, ra: 1.0, item: "hammer" } });
-      person("eng", SHOP.x0 + 21.6, -14.5, { face: t < tc ? "neutral" : "smile", pose: { la: 0.2, ra: 0.2 }, flip: true });
-      walker("worker2", SHOP.x0 + 3, SHOP.x1 - 3, -11, 1.1, 0.6, { item: "panel" });
-    }
-    // ---------------------------------------------------------------- n5: the executive office
-    {
-      const tb = ls("n5"), place = smooth((t - (tb + 0.5)) / 0.5);
-      person("bela", 262.4 + 0.0, -14.0, { face: "neutral", pose: { la: t < tb + 0.5 ? 0.4 : 0.9, ra: 1.0 }, flip: false, h: 1.78 });
+      const tb = ls("n5"), place = smooth((t - (tb + 0.15)) / 0.45), sp = this.speech(t, "n5b");
+      person("bela", 262.4, -14.0, { face: sp.talking ? "worried" : "neutral", pose: { la: t < tb + 0.6 ? 0.4 : 0.9, ra: 1.0 }, flip: false, h: 1.78 });
       this.blueprint.position.set(264.2, lerp(1.45, 0.92, place), lerp(-13.9, -17.8, place)); this.blueprint.rotation.set(-Math.PI / 2 + lerp(1.3, 0.0, place), 0, 0, "YXZ"); this.bpMat.map = sketchTex(2, 1);
-      this.blueprint.visible = t > tb - 0.2 && t < END_T;
-      const shake = t > tb + 1.3 && t < tb + 2.6, face: Face = t < tb + 0.5 ? "neutral" : t < tb + 1.3 ? "confused" : "frown";
-      person("boss", 264.2, -19.4, { face, tilt: shake ? 0.1 * Math.sin((t - tb) * 11) : 0, pose: { la: 0.3, ra: t > tb + 1.0 && t < tb + 2.4 ? 1.35 : 0.3, item: t > tb + 1.0 && t < tb + 2.4 ? "model" : "none" }, h: 1.85 });
+      this.blueprint.visible = t > tb - 0.2 && t < le("n5b") + 0.3;
+      const speaking = t >= ls("n5b") - 0.05 && t < le("n5b") + 0.2, face: Face = !speaking ? (t < tb + 0.5 ? "neutral" : "confused") : sp.open ? "yell" : "frown";
+      const holdModel = t > ls("n5b") + 0.3 && t < le("n5b") + 0.1;
+      person("boss", 264.2, -19.4, { face, tilt: speaking ? 0.06 * Math.sin((t - ls("n5b")) * 14) : 0, pose: { la: speaking ? 1.5 : 0.3, ra: holdModel ? 1.35 : 0.3, item: holdModel ? "model" : "none" }, h: 1.85, y: 0.1 + (speaking && sp.open ? 0.04 : 0) });
       this.dyn.toyA.position.set(262.4, 0.88, -17.8); this.dyn.toyB.position.set(263.2, 0.88, -17.6);
-      this.dyn.toyA.visible = this.dyn.toyB.visible = t >= tb - 0.2 && t < le("n5") + 0.3;
+      this.dyn.toyA.visible = this.dyn.toyB.visible = t >= tb - 0.2 && t < le("n5b") + 0.3;
       person("super", 258.2, -12.4, { face: "worried", pose: { la: 0.3, ra: 0.3, item: "paper" }, flip: true });
       walker("ped1", EXEC.x0 + 2, EXEC.x1 - 2, -10, 0.5, 0.2);
     }
@@ -579,7 +698,7 @@ export class WhyWorld {
       const tStop = ls("n11") + 4.7, wx = 507.5, vx = 3.6;
       const x = t < tStop ? wx - vx * (tStop - t) : wx;
       const W = car("w111", x, 0, 0); W.spin(t < tStop ? vx * t : 0);
-      const lift = smooth((t - T_SKIN_FIN) / 0.6); W.skinG.position.y = -lift * 1.3; W.skinG.visible = lift < 0.97;
+      const lift = smooth((t - T_SKIN_FIN) / 0.6); W.ext.position.y = -lift * 1.5; W.ext.visible = lift < 0.99; W.st.cage.forEach((m) => (m.visible = lift > 0.02));
       const tC = T_SKIN_FIN + 0.6, uC = smooth((t - tC) / 1.0) * 0.55, uTt = smooth((t - tC - 0.15) / 1.0) * 0.45;
       W.pose(uC, uTt, 0, clamp01(0.2 + 0.6 * smooth((t - tC) / 0.8)), 0);
       if (t >= ls("n11")) EM({ p: [x - 2.6, 0.45, 0], t0: ls("n11") + 0.2, t1: tStop, n: 5, life: 0.9, period: 0.45, steady: true, v: [-1.0, 0.5, 0], spread: 0.5, grav: 0, size: 0.4, kind: "puff", op: 0.4 });

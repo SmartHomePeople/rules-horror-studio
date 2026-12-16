@@ -30,63 +30,70 @@
  {
   "id": "n5",
   "s": 18.015,
-  "e": 20.764,
+  "e": 18.788,
   "voice": "af_heart",
-  "text": "It sounds backwards. Half a car designed to fall apart."
+  "text": "The boss says,"
+ },
+ {
+  "id": "n5b",
+  "s": 18.938,
+  "e": 21.488,
+  "voice": "af_heart",
+  "text": "It sounds backwards! Half a car designed to fall apart!"
  },
  {
   "id": "n6",
-  "s": 21.114,
-  "e": 27.686,
+  "s": 21.888,
+  "e": 28.458,
   "voice": "af_heart",
   "text": "When a car hits a wall, the car stops. You don't. Your body keeps flying forward until something inside the car stops it."
  },
  {
   "id": "n7",
-  "s": 28.006,
-  "e": 31.915,
+  "s": 28.778,
+  "e": 32.687,
   "voice": "af_heart",
   "text": "So he gave the front room to crush, stretching the stop over a longer distance."
  },
  {
   "id": "n8",
-  "s": 32.015,
-  "e": 33.936,
+  "s": 32.787,
+  "e": 34.705,
   "voice": "af_heart",
   "text": "The faster you stop, the harder the hit."
  },
  {
   "id": "n9",
-  "s": 34.056,
-  "e": 43.761,
+  "s": 34.825,
+  "e": 44.531,
   "voice": "af_heart",
   "text": "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
  },
  {
   "id": "n10",
-  "s": 43.901,
-  "e": 46.157,
+  "s": 44.671,
+  "e": 46.923,
   "voice": "af_heart",
   "text": "Ten times the distance, one-tenth the force."
  },
  {
   "id": "n11",
-  "s": 46.607,
-  "e": 52.228,
+  "s": 47.373,
+  "e": 52.995,
   "voice": "af_heart",
   "text": "In 1959, [Mercedes](/m\u025as\u02c8e\u026adiz/) introduced the W111, built around this very idea."
  },
  {
   "id": "n12",
-  "s": 52.328,
-  "e": 54.087,
+  "s": 53.095,
+  "e": 54.854,
   "voice": "af_heart",
   "text": "The engineer was B\u00e9la Bar\u00e9nyi."
  },
  {
   "id": "n13",
-  "s": 54.537,
-  "e": 60.755,
+  "s": 55.304,
+  "e": 61.519,
   "voice": "af_heart",
   "text": "He didn't make cars safer by making them impossible to break. He made them safer by deciding exactly how they should"
  }
