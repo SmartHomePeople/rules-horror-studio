@@ -1,0 +1,44 @@
+AUDIO QA SnowDayEp1_preview.mp4
+DECODED 61.70 s mono @ 48000 Hz
+
+== LEVEL ==
+INTEGRATED -14.3 LUFS   (target -14.0 LUFS)
+RANGE      4.5 LU
+TRUE PEAK  -1.3 dBFS   (ceiling -1.0 dBTP)
+VERDICT loudness is 0.3 LU under target  (ok)
+SAMPLE PEAK +1.68 dBFS
+CLIPPED SAMPLES 711  <-- FIX
+  NOTE a low-bitrate preview copy can overshoot on decode even when the master is clean.
+  Check the deliverable itself before treating this as a mix defect.
+
+== SILENCE ==
+DIGITAL-SILENCE runs >=0.2 s below -60 dB: 0
+NEAR-SILENCE runs >=0.2 s below -45 dB: 1
+    0.00-  0.24 s (0.24 s)
+
+== NOISE FLOOR ==
+quietest 10% of the file: 60-340 Hz +16.9 dB, 2-20 kHz -13.6 dB
+HISS MARGIN low band is +30.5 dB above the high band
+  (ok) the quiet passages are low-frequency room, not hiss.
+
+== VOICE AGAINST THE BED ==
+INDICATIVE ONLY -- no stems given (--voice / --bed).
+  Against the UN-DUCKED bed in the gaps. If the mix ducks the bed under speech, the true
+  margin is this figure PLUS the duck depth. Do not raise a defect from this number alone;
+  re-run with stems, or judge the line by ear.
+  un-ducked bed (median of 14 gaps) -17.7 dB
+  t3          40.65s line is  +1.2 dB over the un-ducked bed
+  n6          26.12s line is  +2.8 dB over the un-ducked bed
+  j2          18.55s line is  +3.2 dB over the un-ducked bed
+  n9          37.04s line is  +3.5 dB over the un-ducked bed
+  n7          28.83s line is  +3.6 dB over the un-ducked bed
+  quietest line t3; median +4.5 dB
+
+SPEECH COVERAGE 67% of the running time
+DEAD AIR 33%
+  gap   4.58-  7.03 s (2.45 s) <-- long enough to lose a viewer
+  gap  13.33- 14.83 s (1.50 s) <-- long enough to lose a viewer
+  gap  16.45- 18.55 s (2.10 s) <-- long enough to lose a viewer
+  gap  26.98- 28.83 s (1.85 s) <-- long enough to lose a viewer
+  gap  37.65- 40.65 s (3.00 s) <-- long enough to lose a viewer
+  gap  60.12- 61.70 s (1.58 s) <-- long enough to lose a viewer

@@ -1,0 +1,142 @@
+[
+ {
+  "id": "n1",
+  "s": 0.2,
+  "e": 2.5,
+  "voice": "narrator",
+  "text": "Nobody in Pinewhistle builds the snowmen."
+ },
+ {
+  "id": "n2",
+  "s": 2.7,
+  "e": 4.58,
+  "voice": "narrator",
+  "text": "No footprints. They're just there."
+ },
+ {
+  "id": "j1",
+  "s": 7.03,
+  "e": 9.82,
+  "voice": "june",
+  "text": "Theo, Mum just texted. Don't give the snowmen faces."
+ },
+ {
+  "id": "t1",
+  "s": 9.97,
+  "e": 11.93,
+  "voice": "theo",
+  "text": "Yeah, yeah. It's snow, June."
+ },
+ {
+  "id": "n3",
+  "s": 12.13,
+  "e": 13.33,
+  "voice": "narrator",
+  "text": "He never believed it."
+ },
+ {
+  "id": "t2",
+  "s": 14.83,
+  "e": 16.45,
+  "voice": "theo",
+  "text": "See, June? It's friendly."
+ },
+ {
+  "id": "j2",
+  "s": 18.55,
+  "e": 21.03,
+  "voice": "june",
+  "text": "Theo, we need to run home and lock the doors!"
+ },
+ {
+  "id": "n4",
+  "s": 21.58,
+  "e": 22.4,
+  "voice": "narrator",
+  "text": "They ran."
+ },
+ {
+  "id": "n5",
+  "s": 23.4,
+  "e": 25.17,
+  "voice": "narrator",
+  "text": "June made it to her door."
+ },
+ {
+  "id": "n6",
+  "s": 26.12,
+  "e": 26.98,
+  "voice": "narrator",
+  "text": "Theo didn't."
+ },
+ {
+  "id": "n7",
+  "s": 28.83,
+  "e": 31.12,
+  "voice": "narrator",
+  "text": "His footprints stopped in the road."
+ },
+ {
+  "id": "n8",
+  "s": 31.92,
+  "e": 33.75,
+  "voice": "narrator",
+  "text": "She counted the snowmen again."
+ },
+ {
+  "id": "count",
+  "s": 34.05,
+  "e": 35.89,
+  "voice": "narrator",
+  "text": "One... two... three."
+ },
+ {
+  "id": "n9",
+  "s": 37.04,
+  "e": 37.65,
+  "voice": "narrator",
+  "text": "Four."
+ },
+ {
+  "id": "t3",
+  "s": 40.65,
+  "e": 44.14,
+  "voice": "theo",
+  "text": "June, it's me, Theo. I'm freezing. Please let me in."
+ },
+ {
+  "id": "n9b",
+  "s": 44.44,
+  "e": 45.93,
+  "voice": "narrator",
+  "text": "She knew that voice."
+ },
+ {
+  "id": "readtext",
+  "s": 46.59,
+  "e": 51.23,
+  "voice": "narrator",
+  "text": "June. Don't open the door. The real Theo is still outside."
+ },
+ {
+  "id": "n9c",
+  "s": 52.08,
+  "e": 53.01,
+  "voice": "narrator",
+  "text": "So who knocked?"
+ },
+ {
+  "id": "n10a",
+  "s": 53.66,
+  "e": 56.58,
+  "voice": "narrator",
+  "text": "Comment A to open the door and let Theo in."
+ },
+ {
+  "id": "n10b",
+  "s": 56.68,
+  "e": 60.12,
+  "voice": "narrator",
+  "text": "Or comment B to keep it locked. You decide their fate."
+ }
+]

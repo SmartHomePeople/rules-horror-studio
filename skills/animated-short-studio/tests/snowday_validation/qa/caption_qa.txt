@@ -1,0 +1,13 @@
+CAPTION QA
+117 caption words across 20 lines
+suppressed on purpose (not checked for coverage): n10a, n10b, readtext
+
+  [MEDIUM  ]   4.00s  'just' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]   7.63s  'Mum' is on screen 40 ms (1.2 frames) -- too brief to read
+  [MEDIUM  ]  10.69s  'yeah.' is on screen 0 ms (0.0 frames) -- too brief to read
+  [MEDIUM  ]  18.89s  'we' is on screen 0 ms (0.0 frames) -- too brief to read
+  [MEDIUM  ]  30.51s  'the' is on screen 120 ms (3.6 frames) -- too brief to read
+  [MEDIUM  ]  35.63s  'three.' is on screen 20 ms (0.6 frames) -- too brief to read
+  [MEDIUM  ]  43.27s  'Please' is on screen 120 ms (3.6 frames) -- too brief to read
+
+SUMMARY medium 7

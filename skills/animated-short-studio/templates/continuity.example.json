@@ -1,0 +1,15 @@
+{
+  "_doc": "Declare what each beat DELIVERS (information that reaches someone) and what it REQUIRES (information it acts on). scripts/continuity_map.py then proves nobody acts on something they have not been told. 'to' lists who learns it; omit it and everyone present plus the audience learns it. '*' means the audience.",
+  "facts": {
+    "the_rule": "the rule as the audience will understand it",
+    "rule_broken": "the moment the rule is broken",
+    "consequence": "what the break causes"
+  },
+  "events": [
+    {"id": "hook",   "actor": "narrator", "delivers": ["the_rule"], "to": ["*"]},
+    {"id": "warn",   "actor": "a",        "requires": ["the_rule"], "delivers": ["the_rule"], "to": ["b", "*"]},
+    {"id": "break",  "actor": "b",        "requires": ["the_rule"], "breaks": ["the_rule"], "delivers": ["rule_broken"]},
+    {"id": "result", "actor": "a",        "requires": ["rule_broken"], "delivers": ["consequence"]},
+    {"id": "vote",   "audience": true,    "requires": ["consequence", "rule_broken"]}
+  ]
+}

@@ -1,0 +1,57 @@
+CONTINUITY MAP
+30 placed events, 11 declared facts
+
+== TIMELINE ==
+    0.20s n1         narrator delivers snowmen_exist -> all
+    2.70s n2         narrator delivers no_prints -> all
+    4.73s mom1       mum      delivers rule_faces -> june,*
+    7.03s j1         june     delivers rule_faces -> theo,*; requires rule_faces
+    9.97s t1         theo     requires rule_faces
+   12.13s n3         narrator 
+   13.68s coal1      theo     delivers theo_broke_rule -> all; requires rule_faces; BREAKS rule_faces
+   14.23s coal2      theo     BREAKS rule_faces
+   14.83s t2         theo     requires theo_broke_rule
+   17.60s mom2       mum      delivers run_home -> june,*
+   18.55s j2         june     requires run_home,theo_broke_rule
+   21.13s run        both     requires run_home
+   21.58s n4         narrator requires run_home
+   23.40s n5         narrator 
+   25.32s gone       theo     delivers theo_gone -> all; requires run_home
+   26.12s n6         narrator requires theo_gone
+   27.53s buzz1      phone    delivers phone_in_snow -> all
+   28.83s n7         narrator requires theo_gone
+   31.92s n8         narrator requires snowmen_exist
+   34.05s count      june     requires snowmen_exist
+   36.34s four       june     delivers fourth_snowman -> all
+   37.04s n9         narrator requires fourth_snowman
+   38.75s k1         figure   delivers knock_claims_theo -> june,*
+   40.65s t3         figure   requires knock_claims_theo
+   44.44s n9b        narrator requires knock_claims_theo,theo_gone
+   46.04s theotext   phone    delivers text_warning -> june,*
+   46.59s readtext   narrator requires text_warning
+   51.58s reveal     june     delivers text_sender -> all; requires text_warning,phone_in_snow
+   52.08s n9c        narrator requires text_sender,knock_claims_theo
+   53.31s vote       -        requires text_sender,knock_claims_theo,fourth_snowman,theo_gone
+
+== SETUP AND PAYOFF ==
+  [LOW]    'no_prints' is established at 2.70s but nothing later uses it
+  [ok]     'fourth_snowman' set up at 36.34s, used later
+  [ok]     'knock_claims_theo' set up at 38.75s, used later
+  [ok]     'phone_in_snow' set up at 27.53s, used later
+  [ok]     'rule_faces' set up at 4.73s, used later
+  [ok]     'run_home' set up at 17.60s, used later
+  [ok]     'snowmen_exist' set up at 0.20s, used later
+  [ok]     'text_sender' set up at 51.58s, used later
+  [ok]     'text_warning' set up at 46.04s, used later
+  [ok]     'theo_broke_rule' set up at 13.68s, used later
+  [ok]     'theo_gone' set up at 25.32s, used later
+
+== ORDERING PROBLEMS ==
+  none: every event acts only on information that has already reached it
+
+== PACING ==
+  first event 0.20s, last 53.31s
+  [MEDIUM] 1.30s with no story event between buzz1 and n7 (from 27.53s)
+  [MEDIUM] 1.90s with no story event between k1 and t3 (from 38.75s)
+
+SUMMARY critical 0, high 0, medium 0
