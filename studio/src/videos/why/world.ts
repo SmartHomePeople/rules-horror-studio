@@ -114,15 +114,19 @@ export class Car {
       sb(-2.3, 0.44, 0.9, 2.3, 0.92, 0.96, body); sb(-1.0, 0.92, 0.9, 0.8, 1.44, 0.94, glass); sb(1.0, 0.44, 0.9, 2.3, 0.62, 0.99, body);
       if (o.w111) { const cr2 = lam("chrome", () => ({ color: "#e4e9f0" })), dk3 = lam("dkM", () => ({ color: "#2a2c34" })); sb(-2.3, 0.76, 0.955, 2.2, 0.8, 0.975, cr2); sb(-0.52, 0.45, 0.955, -0.5, 1.44, 0.97, dk3); sb(0.42, 0.45, 0.955, 0.44, 1.44, 0.97, dk3); sb(-0.3, 0.86, 0.955, -0.1, 0.89, 0.985, cr2); sb(0.1, 0.86, 0.955, 0.3, 0.89, 0.985, cr2); for (const x of [-1.04, 0.66]) sb(x, 0.92, 0.9, x + 0.14, 1.46, 0.97, body); sb(-1.04, 1.44, 0.9, 0.8, 1.52, 0.97, body); }
     }
-    if (o.w111) this.buildFintail(o.color);
-    this.g.traverse((m) => { if ((m as THREE.Mesh).isMesh) (m as THREE.Mesh).castShadow = true; });
+    if (o.w111) {
+      this.buildFintail(o.color);
+      const sh = new THREE.Mesh(new THREE.CircleGeometry(1, 24), new THREE.MeshBasicMaterial({ color: "#1b1630", transparent: true, opacity: 0.4, depthWrite: false }));
+      sh.rotation.x = -Math.PI / 2; sh.scale.set(2.9, 1.25, 1); sh.position.y = 0.05; sh.layers.set(NOINK); this.g.add(sh);
+    }
+    this.g.traverse((m) => { if ((m as THREE.Mesh).isMesh) (m as THREE.Mesh).castShadow = !o.w111; });
   }
   /** the outside of a 1959 Mercedes-Benz W111 (220 / 220 S "Fintail"): a real side profile, raked glasshouse, small fins, chrome bumpers, upright grille with the star; it covers the cutaway and sinks away at the reveal */
   private buildFintail(color: string) {
     const body = lam(`car:${this.o.key}:ext`, () => ({ color })), chrome = lam("chrome", () => ({ color: "#e4e9f0" })), dark = lam("dkM", () => ({ color: "#2a2c34" })), red = lam("tail", () => ({ color: "#c03a32" }));
-    const glass = lam("glassC", () => ({ color: "#a9cde0", transparent: true, opacity: 0.26, depthWrite: false }));
+    const glass = lam("glassW", () => ({ color: "#6a8798", transparent: true, opacity: 0.8, depthWrite: true }));
     const E = this.ext; this.g.add(E);
-    const add = (geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = true; m.receiveShadow = true; E.add(m); return m; };
+    const add = (geo: THREE.BufferGeometry, mat: THREE.Material, x = 0, y = 0, z = 0) => { const m = new THREE.Mesh(geo, mat); m.position.set(x, y, z); m.castShadow = false; m.receiveShadow = true; E.add(m); return m; };
     const prism = (pts0: number[][], depth: number) => {   // a side profile extruded across the car (own triangulation: fan from the centroid, the profiles are star-shaped)
       let ar = 0; pts0.forEach(([x, y], i) => { const [x2, y2] = pts0[(i + 1) % pts0.length]; ar += x * y2 - x2 * y; });
       const P = ar < 0 ? pts0.slice().reverse() : pts0, h = depth / 2, n = P.length, pos: number[] = [];
@@ -195,7 +199,7 @@ export class WhyWorld {
   root = new THREE.Group();
   private sky: THREE.Mesh; private skyMat: THREE.ShaderMaterial; private sun: THREE.DirectionalLight; private fog = new THREE.Fog("#ffffff", 40, 300);
   private cars: Record<string, Car> = {};
-  private people!: CardPool; private fxPuff: THREE.Mesh[] = []; private fxSpark: THREE.Mesh[] = [];
+  private blobs: THREE.Mesh[] = []; private people!: CardPool; private fxPuff: THREE.Mesh[] = []; private fxSpark: THREE.Mesh[] = [];
   private puffI = 0; private sparkI = 0;
   private em: Em[] = [];
   private dyn: Record<string, THREE.Mesh> = {};
@@ -403,10 +407,10 @@ export class WhyWorld {
       for (let k = 1; k < 4; k++) bx(x + k * 0.75 - 0.04, 2.2, zB, x + k * 0.75 + 0.04, 9.0, zB + 0.05, dk);
       for (let k = 1; k < 4; k++) bx(x, 2.2 + k * 1.7 - 0.04, zB, x + 3.0, 2.2 + k * 1.7 + 0.04, zB + 0.05, dk);
     }
-    bx(MERC.gate - 5, 0, -18.1, MERC.gate + 5, 6.4, -17.9, M("gateD", "#3e4a56")); bx(MERC.gate - 5.4, 0, -18.4, MERC.gate - 4.6, 7.0, -17.5, stone); bx(MERC.gate + 4.6, 0, -18.4, MERC.gate + 5.4, 7.0, -17.5, stone); bx(MERC.gate - 5.4, 6.4, -18.4, MERC.gate + 5.4, 7.0, -17.5, stone);
+    bx(MERC.gate - 5, 0, -18.1, MERC.gate + 5, 6.4, -17.94, M("gateD", "#3e4a56")); bx(MERC.gate - 5.4, 0, -18.4, MERC.gate - 4.6, 7.0, -17.93, stone); bx(MERC.gate + 4.6, 0, -18.4, MERC.gate + 5.4, 7.0, -17.93, stone); bx(MERC.gate - 5.4, 6.4, -18.4, MERC.gate + 5.4, 7.0, -17.93, stone);
     for (let k = -4; k <= 4; k++) bx(MERC.gate + k * 1.1 - 0.05, 0.05, -17.95, MERC.gate + k * 1.1 + 0.05, 6.4, -17.88, M("gateBar", "#5a6674"));
     bx(MERC.gate - 5, 3.0, -17.97, MERC.gate + 5, 3.08, -17.9, M("gateBar", "#5a6674"));
-    for (let i = 0; i < 3; i++) { const fx2 = MERC.gate - 12 + i * 12; bx(fx2, 0.04, -15.2, fx2 + 0.16, 10.5, -15.04, poleM); bx(fx2 + 0.16, 8.6, -15.14, fx2 + 2.2, 10.4, -15.1, M("flag" + i, ["#b4443a", "#efe6d2", "#2f5f8f"][i])); }
+    for (let i = 0; i < 0; i++) { const fx2 = MERC.gate - 12 + i * 12; bx(fx2, 0.04, -15.2, fx2 + 0.16, 10.5, -15.04, poleM); bx(fx2 + 0.16, 8.6, -15.14, fx2 + 2.2, 10.4, -15.1, M("flag" + i, ["#b4443a", "#efe6d2", "#2f5f8f"][i])); }
     for (const [x, z] of [[MERC.x0 + 14, -8], [MERC.x1 - 12, -8], [MERC.gate - 14, -12], [MERC.gate + 14, -12]]) { bx(x, 0.04, z, x + 1.8, 0.5, z + 0.5, M("bench", "#7a5a3a")); bx(x, 0.5, z + 0.4, x + 1.8, 1.0, z + 0.5, M("bench", "#7a5a3a")); }
     b.add(new THREE.CylinderGeometry(3.0, 3.2, 0.7, 24).translate(MERC.gate, 0.35, -4), M("fountainB", "#cfc8b8")); b.add(new THREE.CylinderGeometry(2.5, 2.5, 0.72, 24).translate(MERC.gate, 0.36, -4), M("water", "#8fc0d8")); b.add(new THREE.CylinderGeometry(0.4, 0.5, 2.2, 10).translate(MERC.gate, 1.4, -4), M("fountainB", "#cfc8b8"));
     flr(MERC.x0, MERC.x1, 13, 24, 0.03, MT("lawn", grassTex()), 24, 4);
@@ -441,6 +445,7 @@ export class WhyWorld {
     mk("mp0", { color: "#7a5a4a", heavy: true }); mk("mp1", { color: "#86886a" });
     mk("tst0", { color: "#b4443a", heavy: true });
     this.people = new CardPool(R, 150);
+    for (let k = 0; k < 2; k++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), new THREE.MeshBasicMaterial({ color: "#171326", transparent: true, opacity: 0.45, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.layers.set(NOINK); m.visible = false; R.add(m); this.blobs.push(m); }
     const bm = (tex: THREE.Texture, add = false) => new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, side: THREE.DoubleSide });
     const pg = new THREE.PlaneGeometry(1, 1);
     for (let i = 0; i < 110; i++) { const m = new THREE.Mesh(pg, bm(puffTex())); m.layers.set(NOINK); m.renderOrder = 4; m.visible = false; R.add(m); this.fxPuff.push(m); }
@@ -687,11 +692,13 @@ export class WhyWorld {
         void kk;
       }
       // the elephants (three, dropped onto the rigid car's cabin on "three"), twenty little dummies onto the crumple car's on "twenty"
+      { const on = t > T_ELE && t < T_ELE_OFF + 0.2; const bl = this.blobs[0]; bl.visible = on; if (on) { bl.position.set(xW + 0.2, 1.62, zA); bl.scale.set(1.5, 0.9, 1); } }
       for (let k = 0; k < 3; k++) {
         const age = t - T_ELE - k * 0.16;
         if (age > 0 && t < T_ELE_OFF + 0.2) { const y = lerp(9 + k * 3, 1.55 + k * 2.5, ease(age / 0.34)); const dir = t > T_ELE_OFF ? ease((t - T_ELE_OFF) / 0.2) : 0;
           this.people.put(elephantTex(), [xW + 0.2 + (k % 2 ? 0.25 : -0.2), y + dir * 6, zA], cam, 2.6, 0.69, { flip: true }); }
       }
+      { const on = t > T_TWENTY && t < ls("n10") - 0.15; const bl = this.blobs[1]; bl.visible = on; if (on) { bl.position.set(B.g.position.x, 1.62, zB + 0.2); bl.scale.set(0.9, 0.5, 1); } }
       const nMini = 20;
       for (let k = 0; k < nMini; k++) {
         const age = t - T_TWENTY - k * 0.045;
