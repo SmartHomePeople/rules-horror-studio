@@ -1,0 +1,40 @@
+{
+  "speed": 1.08,
+  "default_voice": "bf_emma",
+  "_comment": "Voices: nell=bf_emma, dad=bm_george, easton=bm_lewis, broadcast=am_michael. CHECK these ids against the installed Kokoro set before synthesising. The broadcast is deliberately flat -- a machine reading -- which overrides PRODUCTION_STANDARDS section 2. Pauses longer than ~0.8 s are scored sound-and-image beats, not dead air: knocking after dad_d1, Easton crossing the road after nell_5, the doorbell after nell_9.",
+  "lines": [
+    {"id": "nell_h1",  "voice": "bf_emma",   "text": "Our house got the emergency broadcast ten minutes early.", "pause": 0.25},
+    {"id": "nell_h2",  "voice": "bf_emma",   "text": "Nobody else on Halloway Road had it yet.", "pause": 0.45},
+
+    {"id": "bc1",      "voice": "am_michael", "text": "This is an emergency broadcast. Remain indoors.", "pause": 0.2},
+    {"id": "bc2",      "voice": "am_michael", "text": "An unidentified threat has been reported in your area.", "pause": 0.3},
+    {"id": "bc3",      "voice": "am_michael", "text": "Lock all doors and windows.", "pause": 0.25},
+    {"id": "bc4",      "voice": "am_michael", "text": "Turn off all exterior lights.", "pause": 0.3},
+    {"id": "bc5",      "voice": "am_michael", "text": "Do not respond to anyone calling your name from outside.", "pause": 0.25},
+    {"id": "bc6",      "voice": "am_michael", "text": "Do not admit any person to your home. Including persons known to you.", "pause": 0.5},
+
+    {"id": "nell_d1",  "voice": "bf_emma",   "text": "Why does it want the lights off?", "pause": 0.35},
+    {"id": "dad_d1",   "voice": "bm_george", "text": "It's a warning, Nell. It doesn't want anything.", "pause": 1.7},
+
+    {"id": "easton1",  "voice": "bm_lewis",  "text": "It's Alan Easton. From number nine. Please, open the door.", "pause": 0.25},
+    {"id": "nell_3",   "voice": "bf_emma",   "text": "Mr Easton fixed our fence last summer.", "pause": 0.3},
+    {"id": "easton2",  "voice": "bm_lewis",  "text": "I know what it's telling you. It's lying.", "pause": 0.35},
+    {"id": "easton3",  "voice": "bm_lewis",  "text": "Don't make me stand out here.", "pause": 0.4},
+
+    {"id": "bc7",      "voice": "am_michael", "text": "Advisory. Subjects outside may imitate familiar voices and faces to gain entry.", "pause": 0.3},
+
+    {"id": "nell_4",   "voice": "bf_emma",   "text": "We watched him through the glass.", "pause": 0.9},
+    {"id": "nell_5",   "voice": "bf_emma",   "text": "He stopped mid-knock. Like something called him.", "pause": 1.3},
+    {"id": "nell_6",   "voice": "bf_emma",   "text": "Number twelve opened their door for him.", "pause": 0.4},
+
+    {"id": "bc8",      "voice": "am_michael", "text": "A residence has violated the safety protocol.", "pause": 0.45},
+
+    {"id": "nell_7",   "voice": "bf_emma",   "text": "Then their lights went out. All at once.", "pause": 0.3},
+    {"id": "dad_d2",   "voice": "bm_george", "text": "That's what happens when you don't listen.", "pause": 0.5},
+    {"id": "nell_9",   "voice": "bf_emma",   "text": "But nothing came for them.", "pause": 1.6},
+
+    {"id": "nell_10",  "voice": "bf_emma",   "text": "Dad checked the camera. The step was empty.", "pause": 0.8},
+    {"id": "nell_11",  "voice": "bf_emma",   "text": "It rang again.", "pause": 0.5},
+    {"id": "nell_12",  "voice": "bf_emma",   "text": "And this time he was there.", "pause": 0.6}
+  ]
+}
