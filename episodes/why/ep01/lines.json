@@ -1,5 +1,5 @@
 {
- "speed": 1.06,
+ "speed": 1.14,
  "default_voice": "af_heart",
  "lines": [
   {
@@ -54,7 +54,7 @@
   },
   {
    "id": "n11",
-   "text": "In 1959, Mercedes introduced the W111, built around this very idea.",
+   "text": "In 1959, [Mercedes](/mɚsˈeɪdiz/) introduced the W111, built around this very idea.",
    "pause": 0.1
   },
   {

@@ -12,7 +12,7 @@ import { InkPass, noInkFallback } from "../bridge/ink";
 import { LensBlur } from "../bridge/lensblur";
 import { GradeEffect } from "../bridge/grade";
 import { WhyWorld, LIGHTS } from "./world";
-import { TOTAL, FPS, WORDS, BLACK, SHOTS, shotAt, whipBlur } from "./story";
+import { TOTAL, FPS, WORDS, BLACK, whipBlur, camAt, lightAt } from "./story";
 
 export const WHY_FRAMES = TOTAL;
 type Props = { audio?: boolean; post?: { ink?: boolean; lens?: boolean; dpr?: number }; overlays?: boolean };
@@ -55,8 +55,8 @@ const Inner: React.FC = () => {
   cam.getWorldDirection(fwd);
   fpt.copy(target);
   fx.lens.focus = Math.max(0.3, fpt.sub(cam.position).dot(fwd));
-  fx.lens.cInf = SHOTS[shotAt(f)].dof;
-  const g = LIGHTS[SHOTS[shotAt(f)].light].grade;
+  fx.lens.cInf = camAt(f).dof;
+  const g = LIGHTS[lightAt(f / FPS)].grade;
   fx.grade.set(g, g, 0);
   fx.grade.amount = 1;
   return (<><primitive object={world.root} dispose={null} />{post}</>);
