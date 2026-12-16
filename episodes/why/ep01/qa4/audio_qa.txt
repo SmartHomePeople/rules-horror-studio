@@ -1,12 +1,12 @@
 AUDIO QA final.mp4
-DECODED 60.89 s mono @ 48000 Hz
+DECODED 61.65 s mono @ 48000 Hz
 
 == LEVEL ==
 INTEGRATED -14.9 LUFS   (target -14.0 LUFS)
-RANGE      1.8 LU
-TRUE PEAK  -2.7 dBFS   (ceiling -1.0 dBTP)
+RANGE      1.9 LU
+TRUE PEAK  -2.8 dBFS   (ceiling -1.0 dBTP)
 VERDICT loudness is 0.9 LU under target  (ok)
-SAMPLE PEAK -2.75 dBFS
+SAMPLE PEAK -2.84 dBFS
 CLIPPED SAMPLES 0
 
 == SILENCE ==
@@ -14,26 +14,27 @@ DIGITAL-SILENCE runs >=0.2 s below -60 dB: 0
 NEAR-SILENCE runs >=0.2 s below -45 dB: 0
 
 == NOISE FLOOR ==
-quietest 10% of the file: 60-340 Hz +27.6 dB, 2-20 kHz -1.4 dB
+quietest 10% of the file: 60-340 Hz +25.3 dB, 2-20 kHz -3.8 dB
 HISS MARGIN low band is +29.0 dB above the high band
   (ok) the quiet passages are low-frequency room, not hiss.
 
 == VOICE AGAINST THE BED ==
 measured from stems: voice.wav against bed.wav
-  n10         43.90s margin  +6.8 dB  <-- thin
-  n8          32.02s margin  +7.0 dB  <-- thin
-  n7          28.01s margin  +7.0 dB  <-- thin
-  n6          21.11s margin  +7.9 dB  <-- thin
-  n13         54.54s margin  +8.2 dB  <-- thin
-  n11         46.61s margin  +8.5 dB  <-- thin
-  n9          34.06s margin  +8.7 dB  <-- thin
-  n12         52.33s margin  +8.8 dB  <-- thin
-  n1           0.00s margin  +9.7 dB
-  n5          18.02s margin +10.8 dB
-  n2           3.26s margin +11.1 dB
-  n4          13.49s margin +11.3 dB
-  n3          11.21s margin +11.7 dB
-WORST LINE n10 at +6.8 dB over the bed; median +8.7 dB
+  n7          28.78s margin  +9.6 dB
+  n10         44.67s margin  +9.8 dB
+  n8          32.79s margin +10.0 dB
+  n6          21.89s margin +10.6 dB
+  n13         55.30s margin +10.9 dB
+  n11         47.37s margin +11.3 dB
+  n9          34.83s margin +11.4 dB
+  n12         53.09s margin +11.6 dB
+  n1           0.00s margin +12.6 dB
+  n2           3.26s margin +13.8 dB
+  n4          13.49s margin +14.0 dB
+  n3          11.21s margin +14.4 dB
+  n5          18.02s margin +14.8 dB
+  n5b         18.94s margin +17.4 dB
+WORST LINE n7 at +9.6 dB over the bed; median +11.5 dB
   guide: under +6 dB the bed competes with the words; +9 dB and up is comfortable.
 
 SPEECH COVERAGE 95% of the running time
