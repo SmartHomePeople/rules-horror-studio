@@ -63,10 +63,11 @@ export const tvColor = (f: number, mode: LightName): C3 => {
 };
 
 // ---------------- painted textures ----------------
-const floorTex = () => ctex("bcFloor", 256, 512, (g, r) => {
-  for (let x = 0; x < 256; x += 32) {
-    for (let y = -r() * 300; y < 512; y += 300) { g.fillStyle = ["#6a4c3e", "#5f4337", "#72523f", "#684b3a"][Math.floor(r() * 4)]; g.fillRect(x, y, 32, 300); g.fillStyle = "rgba(20,10,10,0.5)"; g.fillRect(x, y, 32, 3); }
-    g.fillStyle = "rgba(20,10,10,0.45)"; g.fillRect(x, 0, 2, 512);
+const floorTex = () => ctex("bcFloor", 512, 1024, (g, r) => {
+  // wide boards, low-contrast seams: fine, high-contrast lines alias and crawl at a distance
+  for (let x = 0; x < 512; x += 128) {
+    for (let y = -r() * 600; y < 1024; y += 600) { g.fillStyle = ["#6a4c3e", "#654839", "#6f503f", "#684b3a"][Math.floor(r() * 4)]; g.fillRect(x, y, 128, 600); g.fillStyle = "rgba(20,10,10,0.28)"; g.fillRect(x, y, 128, 6); }
+    g.fillStyle = "rgba(20,10,10,0.3)"; g.fillRect(x, 0, 5, 1024);
   }
 });
 const wallTex = () => ctex("bcWall", 512, 512, (g, r) => {
@@ -103,7 +104,7 @@ const KIDS: Record<Who, Kid> = {
   arlo: { o: { jacket: "#6fb3c9", pants: "#3b5b9a", boots: "#f4f1ea", hat: "hair", hair: "#7a4a2a", build: "kid", skin: SKINS[0] }, scale: 0.7, seed: 5 },
   easton: { o: { jacket: "#8a5a3c", pants: "#3b3f52", boots: "#2b2230", hat: "cap", cap: "#5a6a4a", moustache: "#4a3426", build: "adult", skin: SKINS[1] }, scale: 1.03, seed: 11 },
 };
-type Pose = { kid: Who; p: V3; view: "front" | "back" | "side" | "auto"; heading?: [number, number]; fo?: FrontOpts; so?: SideOpts; dist?: number; stepLen?: number; noBlob?: boolean };
+type Pose = { kid: Who; p: V3; view: "front" | "back" | "side" | "auto"; heading?: [number, number]; fo?: FrontOpts; so?: SideOpts; dist?: number; stepLen?: number; noBlob?: boolean; sx?: number };
 const tier = (d: number): [number, number, number] => d < 3.2 ? [1800, 3000, 3.0] : d < 6.5 ? [1080, 1800, 1.8] : d < 16 ? [480, 800, 0.8] : [240, 400, 0.4];
 const blinkAt = (f: number, seed: number) => {
   let s = Math.round(20 * hh(seed));
@@ -147,8 +148,8 @@ const castFor = (shot: string, t: number): Pose[] => {
       const tap = t < stopped ? 0.55 + 0.45 * Math.sin(t * 15) : 1;
       const a = smooth((t - turn) / 0.55) * Math.PI;                 // 0 = facing the house, pi = back to us, facing the road
       const heading: [number, number] = [Math.cos(a), Math.sin(a) * 0.9];
-      return [{ kid: "easton", p: STEP, view: a > 0.05 ? "auto" : "front", heading: a > 0.05 ? heading : undefined,
-        fo: { mode: "stand", expr: t >= ls("stopped") ? "flat" : t < ls("easton1") + 1 ? "neutral" : "nervous", wave: a > 1.2 ? undefined : q2(tap), look: a > 0.05 ? -0.6 * Math.sin(a) : 0 }, so: { mode: "stand", expr: t >= ls("stopped") ? "flat" : "nervous" } }];
+      return [{ kid: "easton", p: STEP, view: a > 0.05 ? "auto" : "front", heading: a > 0.05 ? heading : undefined, sx: a > 0.05 ? Math.max(0.5, Math.cos(a)) : 1,
+        fo: { mode: "stand", expr: t >= ls("stopped") ? "flat" : t < ls("easton1") + 1 ? "neutral" : "nervous", wave: a > 1.0 ? undefined : q2(tap * (1 - smooth(a / 1.0))), look: a > 0.05 ? -0.6 * Math.sin(a) : 0 }, so: { mode: "stand", expr: t >= ls("stopped") ? "flat" : "nervous" } }];
     }
     case "leaves": case "twelve_opens": {
       const w = EASTON_WALK, a = walkAt(w, t);
@@ -301,9 +302,9 @@ export class BroadcastWorld {
   // ---- the living room and the front hall (one open room) ----
   private buildInterior() {
     const I = this.interior, b = new Batch(), { x0, x1, z0, z1, h, floor } = ROOM;
-    const wall = lam("bcwallI", () => ({ map: rep(wallTex(), 3, 1.5) })), wood = lam("bcfloorI", () => ({ map: rep(floorTex(), 3, 3) })), ceil = lam("bcceil", () => ({ color: "#b9bccc" }));
+    const wall = lam("bcwallI", () => ({ map: rep(wallTex(), 3, 1.5) })), wood = lam("bcfloorI", () => ({ map: rep(floorTex(), 1, 1) })), ceil = lam("bcceil", () => ({ color: "#b9bccc" }));
     const trim = lam("bctrimI", () => ({ color: "#d6d9e6" }));
-    b.add(quad(V(x0, floor, z1), V(x1, floor, z1), V(x1, floor, z0), V(x0, floor, z0), 8, 8), wood);
+    b.add(quad(V(x0, floor, z1), V(x1, floor, z1), V(x1, floor, z0), V(x0, floor, z0), 4, 4), wood);
     b.add(quad(V(x0, h, z0), V(x1, h, z0), V(x1, h, z1), V(x0, h, z1)), ceil);
     b.add(quad(V(x1, floor, z1), V(x1, floor, z0), V(x1, h, z0), V(x1, h, z1), 3, 1), wall);                   // back wall
     b.add(quad(V(x1, floor, z0), V(x0, floor, z0), V(x0, h, z0), V(x1, h, z0), 3, 1), wall);                   // north (TV) wall
@@ -494,7 +495,7 @@ export class BroadcastWorld {
       a.r = this.pool.req(key, w, h, k, draw);
       a.mesh.visible = true; a.mesh.position.set(...p.p);
       a.mesh.rotation.set(0, Math.atan2(cam.position.x - p.p[0], cam.position.z - p.p[2]), 0);
-      a.mesh.scale.set(mirror ? -sc2 : sc2, sc2, sc2); a.mesh.castShadow = false;
+      a.mesh.scale.set(mirror ? -sc2 : sc2 * (view === "front" ? (p.sx ?? 1) : 1), sc2, sc2); a.mesh.castShadow = false;
       used.push(a);
       if (p.noBlob) continue;
       const e2 = this.fx(fi++);
