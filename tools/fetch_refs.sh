@@ -50,4 +50,4 @@ private style study and never committed.
 
 Co-Authored-By: Claude Opus 5 <noreply@anthropic.com>
 Claude-Session: https://claude.ai/code/session_0179urYd9TVZ29qthF7DJqTi" || echo "(nothing new to commit)"
-git pull --rebase -q && git push -q origin HEAD && echo "pushed."
+git pull --rebase --autostash -q && git push -q origin HEAD && echo "pushed."
