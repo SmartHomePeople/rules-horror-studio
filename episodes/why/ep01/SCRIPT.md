@@ -5,34 +5,39 @@ outro. Modelled on the measured reference set in `study/` (not copied: our own w
 
 Status: **SCRIPT FOR APPROVAL. Nothing rendered.**
 
-## Narration (195 words, target ~3 w/s)
+## Narration v2 (193 words, target ~3 w/s = ~64 s). Owner's rewrite, trimmed for length and fact
+
+One narrator voice only. No other character speaks; the boss is a picture, never a voice.
 
 | id | text | words |
 |---|---|---|
 | n1 | He designed a car with a nose built to crush like a drinks can. | 14 |
-| n2 | You see, in nineteen fifty-two, a safe car was a strong car. Thick steel. Rigid frames. Heavy chrome. | 18 |
-| n3 | Then Béla Barényi, an engineer at Mercedes, patented the opposite. A rigid cage in the middle. Both ends built to be destroyed. | 22 |
-| n4 | It sounds backwards. A car designed to fall apart. | 9 |
-| n5 | Here is what he understood. Hit a wall in a rigid car, and the car stops almost at once. You don't. You keep going at the same speed, until something inside the car stops you. | 35 |
-| n6 | It isn't the crash that hurts. It's how suddenly you stop. | 11 |
-| n7 | Give the nose half a metre to fold, and the same stop takes longer. Twice the distance, half the force. At fifty kilometres an hour, stopping in five centimetres is about two hundred g. Half a metre, about twenty. | 39 |
-| n8 | Nineteen fifty-nine. The Mercedes W111. The first Mercedes built fully to his patent. | 13 |
-| n9 | Picture two cars. Same wall. Same speed. One folds back to the windscreen. One has barely a mark. The rescuers walk past the wreck, and run to the car that still looks like a | 34 |
+| n2 | You see, back in 1952, the prevailing thinking was that a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend. | 22 |
+| n3 | But one engineer did the exact opposite. | 7 |
+| n4 | He wanted the middle of the car to stay strong, while the front and back were designed to crush. | 19 |
+| n5 | It sounds backwards. Half a car designed to fall apart. | 10 |
+| n6 | When a car hits a wall, the car stops. You don't. Your body keeps flying forward until something inside the car stops it. | 24 |
+| n7 | So he gave the front room to crush, stretching the stop over a longer distance. | 15 |
+| n8 | The faster you stop, the harder the hit. | 8 |
+| n9 | At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight. | 30 |
+| n10 | Ten times the distance, one-tenth the force. | 7 |
+| n11 | In 1959, Mercedes introduced the W111, built around this very idea. | 11 |
+| n12 | The engineer was Béla Barényi. | 5 |
+| n13 | He didn't make cars safer by making them impossible to break. He made them safer by deciding exactly how they should | 21 |
 
-n9 is cut mid-phrase on the word "a" and the picture stops with it. Nothing after.
+n13 stops mid-phrase on "should", and the picture stops with it. Nothing after.
 
-## What changed from the brief, and why (the brief said accuracy overrides the beats)
+## What changed from the owner's v2 text, and why (accuracy overrides, per the brief)
 
-| Brief | Decision | Reason |
+| Owner v2 | Now | Reason |
 |---|---|---|
-| "Every engineer alive agrees a stronger car is safer" | Cut to "a safe car was a strong car" | Sources say only that this was the *prevailing opinion*. "Every engineer alive" is unverifiable. |
-| "They think he has lost his mind / cannot sell a car designed to fall apart" | Reduced to n4, a statement about how the idea sounds. Reaction of colleagues **cut**. | No source found for how Mercedes colleagues or buyers reacted. Claiming it would be invention. |
-| "Stops in a few hundredths of a second" | **Cut.** Replaced by "almost at once". | The stop time depends on how far the rigid structure moves, which I do not have a sourced figure for. |
-| "Occupant keeps going until the steering column stops them" | Generalised to "something inside the car". | Column/dash/belts vary by car and year; "something inside" is true for all. |
-| "Nose that folds half a metre stretches the stop 4-5x" | **Cut the 4-5x.** Kept the exact relation: twice the distance, half the force, plus a worked example. | Average force = kinetic energy / stopping distance, so the ratio is exact but the multiplier depends on an assumed distance. The 4-5x had no basis. |
-| "It was never the impact that killed people" | Softened to "It isn't the crash that hurts. It's how suddenly you stop." | The strong claim about deaths is unsourced. The physics claim is what the sources support. |
-| "First production car built to destroy itself" | "The first Mercedes built fully to his patent." | Wikipedia (Barényi, Crumple zone): the W111 was the first Mercedes body fully using the patent; the 1953 Ponton was partial. "First production car in the world" is repeated by Mercedes-leaning sources and Physics Today, but I could not confirm it against a neutral primary source, so I kept the narrower claim. |
-| Ending: two cars, same wall, crew run to the intact one | Kept, flagged as **"Picture..." illustration**, not history. | Not a recorded event. n9 opens with "Picture" so it is never presented as a fact. The physics behind it is the n5-n7 argument. |
+| 228 words (~76 s) | 193 words | Brief fixes 63-65 s and ~190-200 words. Cut: "knew something everyone else was missing", the repeated "in a crash", and merged lines. |
+| "everyone thought" | "the prevailing thinking was" | Sources: "the opinion that had prevailed until then". "Everyone" is unverifiable. |
+| "His boss couldn't understand it. Why would anyone spend years building a car..." | **Narration cut.** Boss kept as a *visual* only, listening to n5 "It sounds backwards." | No source for any boss, any reaction, or "years". The visual scene is illustrative: a cartoon boss frowns at the patent diagram. It is never captioned or voiced as a recorded event. **Owner: say if you want it removed entirely.** |
+| Ending clean: "...how they should break." | Cut after "should" | Brief: every reference ends mid-sentence, held, no CTA. Owner's v2 text ends complete. Easy to restore. |
+| Two-cars ending (brief) | Kept as **picture only** under n13, no narration about it | Illustration of the physics, never claimed as an event. |
+| "3 elephants sitting on you!" | "like three elephants sitting on you" | See numbers: holds for roughly a 75 kg adult and a ~5 t elephant. Exclamation dropped, tone flat. |
+| "Ten times the distance. One-tenth the average deceleration." | "...one-tenth the force" | Same fact, plainer, still exact. |
 
 ## Numbers and where each comes from
 
@@ -42,12 +47,13 @@ n9 is cut mid-phrase on the word "a" and the picture stops with it. Nothing afte
 | Patent no. 854 157 | patent prop | VERIFIED | DPMA poster "Knautschzone"; Wikipedia. Title on the document: "Kraftfahrzeug, insbesondere zur Beförderung von Personen" (DPMA). |
 | "rigid cage in the middle, both ends destroyed" | n3 | VERIFIED | Wikipedia: "three sections: the rigid non-deforming passenger compartment and the crumple zones in the front and the rear." Mercedes history page, same wording. |
 | "a safe car had to be rigid" was the prevailing view | n2 | VERIFIED (as opinion) | Wikipedia (both articles): "Barényi questioned the opinion that had prevailed until then that a safe car had to be rigid." |
-| Barényi, engineer at Mercedes | n3 | VERIFIED | Jalopnik 2 Jun 2026: hired 1939. |
-| 1959, W111 | n8, calendar prop | VERIFIED | Mercedes timeline: "1959 Debut of the W111 model series (Fintail) with safety body". Wikipedia: "first Mercedes-Benz fully using the crumple zone patents". |
-| Twice the distance, half the force | n7 | VERIFIED (physics) | Work-energy: mean force x stopping distance = kinetic energy. Textbook; also stated in the Physics Today / educational sources found. |
-| 50 km/h = 13.89 m/s | n7, board prop | ARITHMETIC | 50 / 3.6 |
-| Stop in 0.05 m: 196.7 g | n7 ("about two hundred"), board | ARITHMETIC | a = v^2/2d = 192.9 / 0.10 = 1929 m/s^2 = 196.7 g. Mean deceleration, constant-deceleration model. |
-| Stop in 0.5 m: 19.7 g | n7 ("about twenty"), board | ARITHMETIC | 192.9 / 1.0 = 192.9 m/s^2 = 19.7 g. Same model. |
+| Barényi, engineer at Mercedes | n12 | VERIFIED | Jalopnik 2 Jun 2026: hired 1939. |
+| 1959, W111 | n11, calendar prop | VERIFIED | Mercedes timeline: "1959 Debut of the W111 model series (Fintail) with safety body". Wikipedia: "first Mercedes-Benz fully using the crumple zone patents". |
+| Ten times the distance, one-tenth the force (and any ratio) | n10 | VERIFIED (physics) | Work-energy: mean force x stopping distance = kinetic energy. Textbook; also stated in the Physics Today / educational sources found. |
+| 50 km/h = 13.89 m/s | n9, board prop | ARITHMETIC | 50 / 3.6 |
+| Stop in 0.05 m: 196.7 g | n7 (narrated as "three elephants"), board | ARITHMETIC | a = v^2/2d = 192.9 / 0.10 = 1929 m/s^2 = 196.7 g. Mean deceleration, constant-deceleration model. |
+| 3 elephants | n9 | CHECKED, ASSUMPTION-DEPENDENT | 196.7 x 75 kg = 14.8 t. African bull ~6 t (2.5 elephants), Asian male 3-5.5 t (about 3). So "about three" holds for a 75 kg adult; a heavier person is higher, a lighter one lower. Sources: search summaries (Discover Wildlife, PBS, SANParks etc.), not read directly. |
+| Stop in 0.5 m: 19.7 g | n7 ("20 times your body weight"), board | ARITHMETIC | 192.9 / 1.0 = 192.9 m/s^2 = 19.7 g. Same model. |
 
 The 5 cm and 50 cm distances are **chosen for the example, not measured from any real car**. The narration says
 "stopping in five centimetres... half a metre" as a hypothetical; the board prop is headed WORKED EXAMPLE. Real
@@ -90,20 +96,19 @@ the longer stop. Never explained in words.
 
 ## One continuous camera journey (cuts: 2 hard, rest whips/crossfades)
 
-| t (s) | Beat | World / camera | Transition out |
+| t (s) | Lines | World / camera | Transition out |
 |---|---|---|---|
-| 0.0-0.8 | n1 hook | Wide on the car, nose-on, already pushing in | **HARD CUT #1** (v2 slam) |
-| 0.8-4.0 | n1 | Extreme macro of the front wing folding like a can; drinks-can beat; push continues | whip |
-| 4.0-12.5 | n2 | 1952 street. Wall calendar. Tank-like cars: steel, frames, chrome. Push into a chrome bumper | crossfade 8 f |
-| 12.5-21.0 | n3, n4 | Drawing office, Barényi (flat bean card, face-card swaps), patent on desk, push into the three-box diagram. Cross-section opens: soft / rigid / soft | whip |
-| 21.0-37.0 | n5, n6 | Test track, rigid car vs wall; body card goes magenta; dummy-less cartoon driver card keeps sliding forward (particle puff on impact, driver tinted). Push into driver face card, release | crossfade 6 f |
-| 37.0-50.0 | n7 | Cross-section of the nose in section, crushing in slow push; tint ramps magenta → yellow; crash-test board prop in frame | whip |
-| 50.0-54.0 | n8 | 1959 calendar, W111 on a plinth, brochure prop; push to badge-free grille | crossfade 6 f |
-| 54.0-64.2 | n9 | Two cars, same wall: left folds to windscreen, right barely marked; crew walk past left, run to right; push in on the intact car's door | **HARD CUT #2 to black on the word "a"** |
+| 0.0-0.8 | n1 | Wide on the car, nose-on, already pushing in | **HARD CUT #1** (v2 slam) |
+| 0.8-4.5 | n1 | Extreme macro of the front wing folding like a can; push continues | whip |
+| 4.5-12.5 | n2 | 1952 street, wall calendar, heavy cars; push into a chrome bumper | crossfade 8 f |
+| 12.5-23 | n3-n5 | Drawing office, flat bean-card engineer, patent on desk; push into three-box diagram, cross-section opens: soft / rigid / soft. Boss card frowns at the diagram on "It sounds backwards" (visual only) | whip |
+| 23-36 | n6-n8 | Test track, rigid car vs wall; body card snaps magenta; cartoon driver card keeps sliding forward, puff on impact; push to driver face card, release | crossfade 6 f |
+| 36-49 | n9-n10 | Nose cross-section crushing in slow push; tint magenta -> yellow; WORKED EXAMPLE board prop; three cartoon elephants as a prop on the 5 cm side | whip |
+| 49-54 | n11-n12 | 1959 calendar, W111 on a plinth, brochure prop | crossfade 6 f |
+| 54-64.2 | n13 | Two cars, same wall: one folds to the windscreen, one barely marked; crew walk past the folded one, run to the intact one; push on the intact door | **HARD CUT #2 to black on "should"** |
 
-Camera moving in >= 86% of frames, no hold over 0.6 s, dominant move = push-in (zoom:pan ~ 8:1), push to close-up
-then release, repeated. Captions: 1-3 words, small, bottom-centre, white, thin dark outline. Characters: face-card
-swaps + body tint + particle puffs only. No rigging.
+Camera moving >= 86% of frames, no hold over 0.6 s, dominant move push-in, push-to-close-up-and-release repeated.
+Captions 1-3 words, small, bottom-centre, white, thin dark outline. Face-card swaps, body tint and particle puffs only.
 
 ## Open risks (honest list)
 1. A cartoon driver sliding forward while "the car stops" has to read at 9:16 in a macro push. Needs a still check.
