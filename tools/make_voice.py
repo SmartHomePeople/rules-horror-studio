@@ -12,6 +12,11 @@ SR = 24000
 WHISPER = "mlx-community/whisper-small.en-mlx"
 ep = Path(sys.argv[1]); cfg = json.loads((ep / "lines.json").read_text())
 out = ep / "voice"; out.mkdir(parents=True, exist_ok=True)
+# proper nouns whisper must not split: per-episode <ep>/whisper_prompt.txt, else the original Snow Day set
+_wp = ep / "whisper_prompt.txt"
+PROMPT = _wp.read_text().strip() if _wp.exists() else "Pinewhistle, Maple Street, June, Theo, Pip, Mo."
+# optional <ep>/voice_opts.json: {"lead": seconds of room before the first line, "pauses": {line_id: seconds}} (storyboard pacing)
+_vo = ep / "voice_opts.json"; OPTS = json.loads(_vo.read_text()) if _vo.exists() else {}
 pipes = {}
 def pipe(v):
     k = v[0]
@@ -24,12 +29,13 @@ def trim(a, thr=0.004):
     return a[max(0, idx[0] - int(0.02 * SR)): idx[-1] + int(0.06 * SR)]
 
 audio, words, timed, t = [], [], [], 0.0
+if OPTS.get("lead"): audio.append(np.zeros(int(OPTS["lead"] * SR), dtype=np.float32)); t += OPTS["lead"]
 for ln in cfg["lines"]:
     v = ln.get("voice", cfg["default_voice"]); sp = ln.get("speed", cfg["speed"])
     a = np.concatenate([x.numpy() if hasattr(x, "numpy") else x for _, _, x in pipe(v)(ln["text"], voice=v, speed=sp)])
     a = trim(a) * ln.get("gain", 1.0)
     tmp = out / "_seg.wav"; sf.write(tmp, a, SR)
-    r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo=WHISPER, word_timestamps=True, initial_prompt="Pinewhistle, Maple Street, June, Theo, Pip, Mo.")
+    r = mlx_whisper.transcribe(str(tmp), path_or_hf_repo=WHISPER, word_timestamps=True, initial_prompt=PROMPT)
     ws = [{"w": w["word"].strip(), "s": round(t + w["start"], 3), "e": round(t + w["end"], 3)} for s in r["segments"] for w in s["words"]]
     # merge whisper splits like "Pine" + "Whistle"
     i = 0
@@ -42,7 +48,7 @@ for ln in cfg["lines"]:
     dur = len(a) / SR
     timed.append({"id": ln["id"], "s": round(t, 3), "e": round(t + dur, 3), "voice": v, "text": ln["text"]})
     audio.append(a); t += dur
-    gap = np.zeros(int(ln.get("pause", 0.2) * SR), dtype=np.float32); audio.append(gap); t += len(gap) / SR
+    gap = np.zeros(int(OPTS.get("pauses", {}).get(ln["id"], ln.get("pause", 0.2)) * SR), dtype=np.float32); audio.append(gap); t += len(gap) / SR
     print(f"{ln['id']:>6} {timed[-1]['s']:6.2f}-{timed[-1]['e']:6.2f}  {len(ws)} words")
 (out / "_seg.wav").unlink(missing_ok=True)
 full = np.concatenate(audio).astype(np.float32)

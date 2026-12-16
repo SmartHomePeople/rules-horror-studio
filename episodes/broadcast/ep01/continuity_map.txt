@@ -1,0 +1,67 @@
+CONTINUITY MAP
+27 placed events, 20 declared facts
+
+== TIMELINE ==
+    0.30s nell_h1    nell     delivers early_broadcast -> *
+    6.12s bc1        broadcast delivers threat -> all
+   13.13s bc3        broadcast delivers rule_lock -> all
+   13.68s bolt       dad      requires rule_lock
+   15.06s bc4        broadcast delivers rule_lights -> all
+   16.02s porchout   dad      requires rule_lights
+   17.12s bc5        broadcast delivers rule_name -> all
+   20.32s bc6        broadcast delivers rule_admit -> all
+   24.87s nell_d1    nell     delivers why_lights -> all; requires rule_lights
+   26.72s dad_d1     dad      requires why_lights
+   29.56s knock1     easton   delivers caller -> all
+   30.94s easton1    easton   delivers easton_id -> all; requires caller
+   34.83s nell_3     nell     delivers easton_known -> *; requires easton_id
+   37.37s hesitate   dad      requires easton_known,rule_admit
+   37.37s easton2    easton   delivers easton_claim -> all; requires easton_id
+   41.81s bc7        broadcast delivers imitate -> all; requires rule_admit
+   47.46s pullback   dad      requires imitate
+   50.47s nell_5     nell     delivers easton_leaves -> *; requires easton_id
+   56.12s nell_6     nell     delivers t12_admits -> *; requires easton_leaves
+   59.02s bc8        broadcast delivers violation -> all; requires t12_admits
+   62.60s nell_7     nell     delivers t12_dark -> *; requires violation
+   64.96s dad_d2     dad      requires t12_dark,violation
+   67.69s nell_9     nell     delivers nothing_came -> *; requires t12_dark
+   70.57s nell_10    nell     delivers bell_empty -> *; requires caller
+   73.82s nell_11    nell     delivers bell_again -> *; requires bell_empty
+   75.36s nell_12    nell     delivers easton_on_cam -> *; requires bell_again
+   77.82s vote       -        requires nothing_came,easton_on_cam,rule_admit,easton_known,imitate,why_lights,early_broadcast
+
+== SETUP AND PAYOFF ==
+  [LOW]    'easton_claim' is established at 37.37s but nothing later uses it
+  [LOW]    'rule_name' is established at 17.12s but nothing later uses it
+  [LOW]    'threat' is established at 6.12s but nothing later uses it
+  [ok]     'bell_again' set up at 73.82s, used later
+  [ok]     'bell_empty' set up at 70.57s, used later
+  [ok]     'caller' set up at 29.56s, used later
+  [ok]     'early_broadcast' set up at 0.30s, used later
+  [ok]     'easton_id' set up at 30.94s, used later
+  [ok]     'easton_known' set up at 34.83s, used later
+  [ok]     'easton_leaves' set up at 50.47s, used later
+  [ok]     'easton_on_cam' set up at 75.36s, used later
+  [ok]     'imitate' set up at 41.81s, used later
+  [ok]     'nothing_came' set up at 67.69s, used later
+  [ok]     'rule_admit' set up at 20.32s, used later
+  [ok]     'rule_lights' set up at 15.06s, used later
+  [ok]     'rule_lock' set up at 13.13s, used later
+  [ok]     't12_admits' set up at 56.12s, used later
+  [ok]     't12_dark' set up at 62.60s, used later
+  [ok]     'violation' set up at 59.02s, used later
+  [ok]     'why_lights' set up at 24.87s, used later
+
+== ORDERING PROBLEMS ==
+  none: every event acts only on information that has already reached it
+
+== PACING ==
+  first event 0.30s, last 77.82s
+  [MEDIUM] 2.94s with no story event between nell_h1 and bc1 (from 3.18s)
+  [MEDIUM] 3.82s with no story event between bc1 and bc3 (from 9.31s)
+  [MEDIUM] 2.24s with no story event between easton2 and bc7 (from 39.57s)
+  [MEDIUM] 2.41s with no story event between pullback and nell_5 (from 48.06s)
+  [MEDIUM] 3.40s with no story event between nell_5 and nell_6 (from 52.73s)
+  [MEDIUM] 1.60s with no story event between nell_9 and nell_10 (from 68.97s)
+
+SUMMARY critical 0, high 0, medium 0

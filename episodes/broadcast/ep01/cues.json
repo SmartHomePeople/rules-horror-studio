@@ -1,0 +1,196 @@
+{
+ "_doc": "Non-voice beats and shot anchors, placed relative to the spoken lines (voice/lines_timed.json) so a new voice take re-times the film. ref = [lineOrCueId, 's'|'e', offsetSeconds]. dur is the length of the cue. tools/build_timing.py resolves these into studio/src/videos/broadcast/timing.json.",
+ "vote_hold": 8.2,
+ "black_after_vote": 0.0,
+ "cues": [
+  {
+   "id": "tvon",
+   "ref": [
+    "nell_h1",
+    "s",
+    -0.3
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "bolt",
+   "ref": [
+    "bc3",
+    "s",
+    0.55
+   ],
+   "dur": 0.25
+  },
+  {
+   "id": "porchout",
+   "ref": [
+    "bc4",
+    "s",
+    0.95
+   ],
+   "dur": 0.2
+  },
+  {
+   "id": "knock1",
+   "ref": [
+    "dad_d1",
+    "e",
+    0.32
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "knock2",
+   "ref": [
+    "dad_d1",
+    "e",
+    0.8
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "knock3",
+   "ref": [
+    "dad_d1",
+    "e",
+    1.22
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "knockfast",
+   "ref": [
+    "easton2",
+    "e",
+    -0.05
+   ],
+   "dur": 0.55
+  },
+  {
+   "id": "stopped",
+   "ref": [
+    "nell_5",
+    "s",
+    0.35
+   ],
+   "dur": 0.1
+  },
+  {
+   "id": "turn",
+   "ref": [
+    "nell_5",
+    "e",
+    -0.15
+   ],
+   "dur": 0.5
+  },
+  {
+   "id": "cross",
+   "ref": [
+    "nell_5",
+    "e",
+    0.45
+   ],
+   "dur": 3.3
+  },
+  {
+   "id": "t12open",
+   "ref": [
+    "nell_6",
+    "s",
+    0.25
+   ],
+   "dur": 0.6
+  },
+  {
+   "id": "t12shut",
+   "ref": [
+    "nell_6",
+    "e",
+    0.15
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "lights_f2",
+   "ref": [
+    "nell_7",
+    "s",
+    0.35
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "lights_f1",
+   "ref": [
+    "nell_7",
+    "s",
+    0.85
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "lights_all",
+   "ref": [
+    "nell_7",
+    "s",
+    1.45
+   ],
+   "dur": 0.2
+  },
+  {
+   "id": "bell1",
+   "ref": [
+    "nell_9",
+    "e",
+    0.12
+   ],
+   "dur": 1.0
+  },
+  {
+   "id": "bell2",
+   "ref": [
+    "nell_11",
+    "s",
+    -0.45
+   ],
+   "dur": 0.9
+  },
+  {
+   "id": "appear",
+   "ref": [
+    "nell_12",
+    "s",
+    0.55
+   ],
+   "dur": 0.2
+  },
+  {
+   "id": "vote",
+   "ref": [
+    "nell_12",
+    "e",
+    1.1
+   ],
+   "dur": 0.0
+  },
+  {
+   "id": "hesitate",
+   "ref": [
+    "easton2",
+    "s",
+    0.0
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "pullback",
+   "ref": [
+    "bc7",
+    "e",
+    0.12
+   ],
+   "dur": 0.6
+  }
+ ]
+}

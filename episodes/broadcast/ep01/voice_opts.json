@@ -1,0 +1,12 @@
+{
+ "_doc": "Phase-4 pacing. lead = room tone before the hook; pauses override lines.json for scored sound-and-image beats that need their picture time (Easton crossing the road, number twelve's door closing, the banner landing, the reveal push-in).",
+ "lead": 0.3,
+ "pauses": {
+  "nell_4": 1.3,
+  "nell_5": 3.4,
+  "nell_6": 0.9,
+  "bc8": 0.8,
+  "nell_10": 1.0,
+  "nell_12": 1.4
+ }
+}

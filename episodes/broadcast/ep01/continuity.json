@@ -1,0 +1,290 @@
+{
+ "_doc": "broadcast ep01. Facts are what reaches the household (and the audience); events act on them. Written alongside the storyboard (phase 4) and checked against the real voice timings with tools: python3 skills/animated-short-studio/scripts/continuity_map.py episodes/broadcast/ep01/continuity.json --timing studio/src/videos/broadcast/timing.json",
+ "facts": {
+  "early_broadcast": "the household received the broadcast ten minutes before anyone else on Halloway Road (clue 1)",
+  "threat": "an unidentified threat has been reported in the area",
+  "rule_lock": "lock all doors and windows",
+  "rule_lights": "turn off all exterior lights",
+  "rule_name": "do not respond to anyone calling your name from outside",
+  "rule_admit": "admit no one, including persons known to you",
+  "why_lights": "nell's question: why does it want the lights off? (clue 2)",
+  "caller": "someone is knocking at the front door",
+  "easton_id": "the caller says he is Alan Easton from number nine",
+  "easton_known": "Nell: Mr Easton fixed their fence last summer: he is a real neighbour they know",
+  "easton_claim": "Easton says the broadcast is lying",
+  "imitate": "advisory: subjects outside may imitate familiar voices and faces to gain entry",
+  "easton_leaves": "Easton stopped mid-knock and walked away across the road",
+  "t12_admits": "number twelve opened their door and let him in",
+  "violation": "notice: a residence has violated the safety protocol",
+  "t12_dark": "number twelve's lights went out all at once (clue 3, first half)",
+  "nothing_came": "nothing came for number twelve: the dark house is untouched (clue 3, second half)",
+  "bell_empty": "the doorbell rang and the camera shows an empty step",
+  "bell_again": "it rang again",
+  "easton_on_cam": "Easton is on the camera feed looking into the lens"
+ },
+ "events": [
+  {
+   "id": "nell_h1",
+   "actor": "nell",
+   "delivers": [
+    "early_broadcast"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "bc1",
+   "actor": "broadcast",
+   "delivers": [
+    "threat"
+   ]
+  },
+  {
+   "id": "bc3",
+   "actor": "broadcast",
+   "delivers": [
+    "rule_lock"
+   ]
+  },
+  {
+   "id": "bolt",
+   "actor": "dad",
+   "requires": [
+    "rule_lock"
+   ]
+  },
+  {
+   "id": "bc4",
+   "actor": "broadcast",
+   "delivers": [
+    "rule_lights"
+   ]
+  },
+  {
+   "id": "porchout",
+   "actor": "dad",
+   "requires": [
+    "rule_lights"
+   ]
+  },
+  {
+   "id": "bc5",
+   "actor": "broadcast",
+   "delivers": [
+    "rule_name"
+   ]
+  },
+  {
+   "id": "bc6",
+   "actor": "broadcast",
+   "delivers": [
+    "rule_admit"
+   ]
+  },
+  {
+   "id": "nell_d1",
+   "actor": "nell",
+   "requires": [
+    "rule_lights"
+   ],
+   "delivers": [
+    "why_lights"
+   ]
+  },
+  {
+   "id": "dad_d1",
+   "actor": "dad",
+   "requires": [
+    "why_lights"
+   ]
+  },
+  {
+   "id": "knock1",
+   "actor": "easton",
+   "delivers": [
+    "caller"
+   ]
+  },
+  {
+   "id": "easton1",
+   "actor": "easton",
+   "requires": [
+    "caller"
+   ],
+   "delivers": [
+    "easton_id"
+   ]
+  },
+  {
+   "id": "nell_3",
+   "actor": "nell",
+   "requires": [
+    "easton_id"
+   ],
+   "delivers": [
+    "easton_known"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "hesitate",
+   "actor": "dad",
+   "requires": [
+    "easton_known",
+    "rule_admit"
+   ]
+  },
+  {
+   "id": "easton2",
+   "actor": "easton",
+   "requires": [
+    "easton_id"
+   ],
+   "delivers": [
+    "easton_claim"
+   ]
+  },
+  {
+   "id": "bc7",
+   "actor": "broadcast",
+   "requires": [
+    "rule_admit"
+   ],
+   "delivers": [
+    "imitate"
+   ]
+  },
+  {
+   "id": "pullback",
+   "actor": "dad",
+   "requires": [
+    "imitate"
+   ]
+  },
+  {
+   "id": "nell_5",
+   "actor": "nell",
+   "requires": [
+    "easton_id"
+   ],
+   "delivers": [
+    "easton_leaves"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "nell_6",
+   "actor": "nell",
+   "requires": [
+    "easton_leaves"
+   ],
+   "delivers": [
+    "t12_admits"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "bc8",
+   "actor": "broadcast",
+   "requires": [
+    "t12_admits"
+   ],
+   "delivers": [
+    "violation"
+   ]
+  },
+  {
+   "id": "nell_7",
+   "actor": "nell",
+   "requires": [
+    "violation"
+   ],
+   "delivers": [
+    "t12_dark"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "dad_d2",
+   "actor": "dad",
+   "requires": [
+    "t12_dark",
+    "violation"
+   ]
+  },
+  {
+   "id": "nell_9",
+   "actor": "nell",
+   "requires": [
+    "t12_dark"
+   ],
+   "delivers": [
+    "nothing_came"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "nell_10",
+   "actor": "nell",
+   "requires": [
+    "caller"
+   ],
+   "delivers": [
+    "bell_empty"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "nell_11",
+   "actor": "nell",
+   "requires": [
+    "bell_empty"
+   ],
+   "delivers": [
+    "bell_again"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "nell_12",
+   "actor": "nell",
+   "requires": [
+    "bell_again"
+   ],
+   "delivers": [
+    "easton_on_cam"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "vote",
+   "audience": true,
+   "requires": [
+    "nothing_came",
+    "easton_on_cam",
+    "rule_admit",
+    "easton_known",
+    "imitate",
+    "why_lights",
+    "early_broadcast"
+   ]
+  }
+ ]
+}
