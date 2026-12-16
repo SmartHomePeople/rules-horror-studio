@@ -2,176 +2,197 @@
  {
   "id": "nell_h1",
   "s": 0.3,
-  "e": 3.988,
+  "e": 5.377,
   "voice": "bf_emma",
-  "text": "We were watching TV when the screen changed to an emergency broadcast."
+  "text": "We were watching TV when the screen changed to an emergency broadcast. Then, someone knocked."
  },
  {
   "id": "bc1",
-  "s": 4.488,
-  "e": 7.675,
+  "s": 5.877,
+  "e": 9.067,
   "voice": "am_michael",
   "text": "This is an emergency broadcast. Remain indoors."
  },
  {
   "id": "bc2",
-  "s": 7.875,
-  "e": 11.199,
+  "s": 9.267,
+  "e": 12.591,
   "voice": "am_michael",
   "text": "An unidentified threat has been reported in your area."
  },
  {
   "id": "bc3",
-  "s": 11.499,
-  "e": 13.184,
+  "s": 12.891,
+  "e": 14.576,
   "voice": "am_michael",
   "text": "Lock all doors and windows."
  },
  {
   "id": "bc4",
-  "s": 13.434,
-  "e": 15.191,
+  "s": 14.826,
+  "e": 16.583,
   "voice": "am_michael",
   "text": "Turn off all exterior lights."
  },
  {
   "id": "bc5",
-  "s": 15.491,
-  "e": 18.434,
+  "s": 16.883,
+  "e": 19.826,
   "voice": "am_michael",
   "text": "Do not respond to anyone calling your name from outside."
  },
  {
   "id": "nell_d1",
-  "s": 18.684,
-  "e": 20.184,
+  "s": 20.076,
+  "e": 21.575,
   "voice": "bf_emma",
   "text": "Why does it want the lights off?"
  },
  {
   "id": "dad_d1",
-  "s": 20.534,
-  "e": 23.058,
+  "s": 21.925,
+  "e": 24.449,
   "voice": "bm_george",
   "text": "It's a warning, Nell. It doesn't want anything."
  },
  {
   "id": "easton1",
-  "s": 24.758,
-  "e": 28.39,
+  "s": 26.149,
+  "e": 29.782,
   "voice": "bm_lewis",
   "text": "It's Alan Easton. From number nine. Please, open the door."
  },
  {
   "id": "nell_3",
-  "s": 28.64,
-  "e": 30.881,
+  "s": 30.032,
+  "e": 32.272,
   "voice": "bf_emma",
   "text": "Mr Easton fixed our fence last summer."
  },
  {
   "id": "easton2",
-  "s": 31.181,
-  "e": 33.381,
+  "s": 32.572,
+  "e": 34.772,
   "voice": "bm_lewis",
   "text": "I know what it's telling you. It's lying."
  },
  {
   "id": "easton3",
-  "s": 33.731,
-  "e": 35.223,
+  "s": 35.122,
+  "e": 36.614,
   "voice": "bm_lewis",
   "text": "Don't make me stand out here."
  },
  {
   "id": "bc7",
-  "s": 35.623,
-  "e": 41.152,
+  "s": 37.014,
+  "e": 42.543,
   "voice": "am_michael",
   "text": "Advisory. Subjects outside may imitate familiar voices and faces to gain entry."
  },
  {
   "id": "nell_4",
-  "s": 41.452,
-  "e": 42.982,
+  "s": 42.843,
+  "e": 44.374,
   "voice": "bf_emma",
   "text": "We watched him through the glass."
  },
  {
   "id": "nell_5",
-  "s": 44.282,
-  "e": 46.538,
+  "s": 45.674,
+  "e": 47.93,
   "voice": "bf_emma",
   "text": "He stopped mid-knock. Like something called him."
  },
  {
   "id": "nell_6",
-  "s": 49.938,
-  "e": 51.936,
+  "s": 51.33,
+  "e": 53.328,
   "voice": "bf_emma",
   "text": "Number twelve opened their door for him."
  },
  {
   "id": "bc8",
-  "s": 52.836,
-  "e": 55.617,
+  "s": 54.228,
+  "e": 57.009,
   "voice": "am_michael",
   "text": "A residence has violated the safety protocol."
  },
  {
   "id": "nell_7",
-  "s": 56.417,
-  "e": 58.469,
+  "s": 57.809,
+  "e": 59.861,
   "voice": "bf_emma",
   "text": "Then their lights went out. All at once."
  },
  {
   "id": "dad_d2",
-  "s": 58.769,
-  "e": 60.998,
+  "s": 60.161,
+  "e": 62.391,
   "voice": "bm_george",
   "text": "That's what happens when you don't listen."
  },
  {
   "id": "nell_9",
-  "s": 61.498,
-  "e": 62.78,
+  "s": 62.891,
+  "e": 64.174,
   "voice": "bf_emma",
   "text": "But nothing came for them."
  },
  {
   "id": "nell_10",
-  "s": 64.38,
-  "e": 66.634,
+  "s": 65.774,
+  "e": 68.028,
   "voice": "bf_emma",
   "text": "Dad checked the camera. The step was empty."
  },
  {
   "id": "nell_11",
-  "s": 67.634,
-  "e": 68.67,
+  "s": 69.028,
+  "e": 70.064,
   "voice": "bf_emma",
   "text": "It rang again."
  },
  {
   "id": "nell_12",
-  "s": 69.17,
-  "e": 70.527,
+  "s": 70.564,
+  "e": 71.928,
   "voice": "bf_emma",
   "text": "And this time he was there."
  },
  {
-  "id": "opt_a",
-  "s": 71.727,
-  "e": 72.907,
+  "id": "opt_a1",
+  "s": 73.128,
+  "e": 73.939,
   "voice": "bf_emma",
-  "text": "[A](/\u02c8e\u026a/). Open the door and let him in."
+  "text": "Option A."
  },
  {
-  "id": "opt_b",
-  "s": 73.157,
-  "e": 74.818,
+  "id": "opt_a2",
+  "s": 74.289,
+  "e": 75.803,
   "voice": "bf_emma",
-  "text": "[B](/\u02c8bi\u02d0/). Keep the door closed and follow the broadcast."
+  "text": "Open the door, and let him in."
+ },
+ {
+  "id": "opt_b1",
+  "s": 76.353,
+  "e": 77.133,
+  "voice": "bf_emma",
+  "text": "Option B."
+ },
+ {
+  "id": "opt_b2",
+  "s": 77.483,
+  "e": 79.699,
+  "voice": "bf_emma",
+  "text": "Keep the door closed, and follow the broadcast."
+ },
+ {
+  "id": "cta",
+  "s": 80.399,
+  "e": 83.437,
+  "voice": "bf_emma",
+  "text": "Comment A to open the door. Comment B to keep it closed."
  }
 ]

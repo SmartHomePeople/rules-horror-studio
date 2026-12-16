@@ -6,7 +6,7 @@
   {
    "id": "nell_h1",
    "voice": "bf_emma",
-   "text": "We were watching TV when the screen changed to an emergency broadcast.",
+   "text": "We were watching TV when the screen changed to an emergency broadcast. Then, someone knocked.",
    "pause": 0.5
   },
   {
@@ -142,18 +142,39 @@
    "pause": 0.6
   },
   {
-   "id": "opt_a",
+   "id": "opt_a1",
    "voice": "bf_emma",
-   "text": "[A](/ˈeɪ/). Open the door and let him in.",
-   "pause": 0.12,
-   "speed": 1.5
+   "text": "Option A.",
+   "pause": 0.35,
+   "speed": 1.0
   },
   {
-   "id": "opt_b",
+   "id": "opt_a2",
    "voice": "bf_emma",
-   "text": "[B](/ˈbiː/). Keep the door closed and follow the broadcast.",
+   "text": "Open the door, and let him in.",
+   "pause": 0.55,
+   "speed": 1.12
+  },
+  {
+   "id": "opt_b1",
+   "voice": "bf_emma",
+   "text": "Option B.",
+   "pause": 0.35,
+   "speed": 1.0
+  },
+  {
+   "id": "opt_b2",
+   "voice": "bf_emma",
+   "text": "Keep the door closed, and follow the broadcast.",
+   "pause": 0.7,
+   "speed": 1.12
+  },
+  {
+   "id": "cta",
+   "voice": "bf_emma",
+   "text": "Comment A to open the door. Comment B to keep it closed.",
    "pause": 0.3,
-   "speed": 1.5
+   "speed": 1.15
   }
  ]
 }

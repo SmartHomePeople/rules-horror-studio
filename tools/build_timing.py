@@ -23,7 +23,9 @@ for c in cues["cues"]:
     r, edge, off = c["ref"]
     s = E[r]["s" if edge == "s" else "e"] + off
     E[c["id"]] = {"id": c["id"], "s": round(s, 3), "e": round(s + c.get("dur", 0.0), 3), "text": "", "voice": None}
-vote = E["vote"]["s"]; end = round(vote + cues["vote_hold"], 3)
+vote = E["vote"]["s"]
+if "end_ref" in cues: _r, _edge, _off = cues["end_ref"]; end = round(E[_r]["s" if _edge == "s" else "e"] + _off, 3)
+else: end = round(vote + cues["vote_hold"], 3)
 E["end"] = {"id": "end", "s": end, "e": end, "text": "", "voice": None}
 
 # ---- captions: script spelling, whisper timing

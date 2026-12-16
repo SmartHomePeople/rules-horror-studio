@@ -1,6 +1,5 @@
 {
  "_doc": "Non-voice beats and shot anchors, placed relative to the spoken lines (voice/lines_timed.json) so a new voice take re-times the film. ref = [lineOrCueId, 's'|'e', offsetSeconds]. dur is the length of the cue. tools/build_timing.py resolves these into studio/src/videos/broadcast/timing.json.",
- "vote_hold": 8.0,
  "black_after_vote": 0.0,
  "cues": [
   {
@@ -195,7 +194,7 @@
   {
    "id": "optA",
    "ref": [
-    "opt_a",
+    "opt_a1",
     "s",
     -0.05
    ],
@@ -204,11 +203,25 @@
   {
    "id": "optB",
    "ref": [
-    "opt_b",
+    "opt_b1",
+    "s",
+    -0.05
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "ctaon",
+   "ref": [
+    "cta",
     "s",
     -0.05
    ],
    "dur": 0.3
   }
+ ],
+ "end_ref": [
+  "cta",
+  "e",
+  1.6
  ]
 }

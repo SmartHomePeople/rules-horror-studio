@@ -12,7 +12,7 @@ import { Pen, bodyFront, bodySide, fxContact, Outfit, Expr, SKINS, FrontOpts, Si
 import { GradeParams } from "../bridge/grade";
 import {
   FPS, V3, LightName, SHOTS, ROOM, DOOR, WINDOW, LOCK, LANTERN, STEP, T12, SOFA, SEAT, NELL_WINDOW, NELL_HALL, DAD_HALL, DAD_STAND,
-  camAt, shotAt, ls, le, smooth, walkAt, EASTON_WALK,
+  camAt, shotAt, ls, le, smooth, walkAt, EASTON_WALK, WORDS,
 } from "./story";
 
 // ---------------- light presets ----------------
@@ -109,6 +109,12 @@ const blinkAt = (f: number, seed: number) => {
   let s = Math.round(20 * hh(seed));
   for (let n = 0; s <= f && n < 200; n++) { const k = f - s; if (k >= 0 && k < 4) return [0.5, 1, 1, 0.5][k]; s += Math.round(45 + 60 * hh(seed * 31 + n)); }
   return 0;
+};
+/** the mouth of whoever is speaking moves while each of their words is being said (0 closed/expression, 1 small, 2 wide) */
+const whoSays = (line: string): Who | null => (line.startsWith("nell") ? "nell" : line.startsWith("dad") ? "dad" : line.startsWith("easton") ? "easton" : null);
+const talkLevel = (who: Who, f: number): number => {
+  const t = f / FPS, w = WORDS.find((x) => t >= x.s && t < x.e && whoSays(x.line) === who);
+  return w ? [2, 1, 2, 0, 1, 2, 1][(f + Math.round(w.s * 97)) % 7] : 0;
 };
 const q2 = (x: number) => Math.round(x * 100) / 100;
 const walker = (who: Who, w: typeof EASTON_WALK, t: number, stepLen: number, expr: Expr): Pose => {
@@ -309,7 +315,7 @@ export class BroadcastWorld {
     fw(DOOR.z1, z1, floor, h); fw(DOOR.z0, DOOR.z1, DOOR.h, h);
     // the wall's outer skin, so the outside of the house is not paper-thin from the step
     const outer = lam("bcouter", () => ({ color: "#7c8fb0", side: THREE.DoubleSide }));
-    const ow = (za: number, zb: number, ya: number, yb: number) => b.add(boxGeo(V(x0 - 0.12, ya, za), V(x0, yb, zb)), outer);
+    const ow = (za: number, zb: number, ya: number, yb: number) => b.add(boxGeo(V(x0 - 0.12, ya, za), V(x0 - 0.015, yb, zb)), outer);
     ow(z0 - 0.2, WINDOW.z0, 0, h + 0.4); ow(WINDOW.z1, DOOR.z0, 0, h + 0.4); ow(WINDOW.z0, WINDOW.z1, 0, WINDOW.y0); ow(WINDOW.z0, WINDOW.z1, WINDOW.y1, h + 0.4);
     ow(DOOR.z1, z1 + 0.2, 0, h + 0.4); ow(DOOR.z0, DOOR.z1, DOOR.h, h + 0.4);
     ow(DOOR.z0, DOOR.z1, 0, 0.02);
@@ -475,10 +481,10 @@ export class BroadcastWorld {
       const phase = p.dist !== undefined && p.stepLen ? q2((p.dist / (2 * p.stepLen)) % 1) : 0;
       let key: string, draw: (pen: Pen) => void;
       if (view === "side") {
-        const so: SideOpts = { mode: "stand", ...p.so, phase, blink, light: mirror ? Math.PI - light : light, seed: K.seed, stride: q2((p.stepLen ?? 0.8) / 0.83 * Math.max(0.35, fs)) };
+        const so: SideOpts = { mode: "stand", ...p.so, talk: talkLevel(p.kid, f), phase, blink, light: mirror ? Math.PI - light : light, seed: K.seed, stride: q2((p.stepLen ?? 0.8) / 0.83 * Math.max(0.35, fs)) };
         key = `S|${p.kid}|${JSON.stringify(so)}`; draw = (pen) => bodySide(pen, K.o, so);
       } else {
-        const fo: FrontOpts = { mode: "stand", ...p.fo, phase, blink: p.fo?.blink ?? blink, light, seed: K.seed, facing: 0, back: view === "back" || p.fo?.back };
+        const fo: FrontOpts = { mode: "stand", ...p.fo, talk: talkLevel(p.kid, f), phase, blink: p.fo?.blink ?? blink, light, seed: K.seed, facing: 0, back: view === "back" || p.fo?.back };
         if (fo.back) { fo.blink = 0; fo.expr = "neutral"; }
         key = `F|${p.kid}|${JSON.stringify(fo)}`; draw = (pen) => bodyFront(pen, K.o, fo);
         mirror = false;
