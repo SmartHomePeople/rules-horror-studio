@@ -89,9 +89,10 @@ const GROUPS: Grp[] = (() => {
 const Caption: React.FC<{ t: number }> = ({ t }) => {
   const g = GROUPS.find((x, i) => { const nx = GROUPS[i + 1], end = Math.max(x.e + 0.1, x.s + 0.3); return t >= x.s - 0.04 && t < (nx ? Math.min(end, nx.s - 0.04) : end); });
   if (!g) return null;
+  const fix = g.text.replace(/\bbela\b/i, "Béla").replace(/\bbarenyi\b/i, "Barényi");
   return (
-    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1560 }}>
-      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 54, color: "#fff", textShadow: outline(3), letterSpacing: 0.5, textTransform: "uppercase", textAlign: "center", padding: "0 80px" }}>{g.text}</div>
+    <AbsoluteFill style={{ justifyContent: "flex-start", alignItems: "center", top: 1480 }}>
+      <div style={{ fontFamily: FONT, fontWeight: 900, fontSize: 54, color: "#fff", textShadow: outline(3), letterSpacing: 0.5, textTransform: "uppercase", textAlign: "center", padding: "0 80px" }}>{fix}</div>
     </AbsoluteFill>
   );
 };
@@ -103,13 +104,14 @@ export const WhyShort: React.FC = () => {
   const dark = f >= TOTAL - BLACK;
   return (
     <AbsoluteFill style={{ background: "#000" }}>
-      <AbsoluteFill style={{ filter: blur > 0.02 ? `blur(${(blur * 70).toFixed(1)}px) brightness(${(1 + 0.5 * blur).toFixed(2)})` : undefined }}>
+      <svg width={0} height={0} style={{ position: "absolute" }}><filter id="whip" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation={`${(blur * 110).toFixed(1)} ${(blur * 6).toFixed(1)}`} /></filter></svg>
+      <AbsoluteFill style={{ filter: blur > 0.02 ? `url(#whip) brightness(${(1 + 0.4 * blur).toFixed(2)})` : undefined }}>
         <ThreeCanvas width={1080} height={1920} {...(dpr ? { dpr } : {})} shadows gl={{ antialias: false, stencil: false, powerPreference: "high-performance", toneMappingExposure: 1.0 }}
           camera={{ fov: 40, near: 0.05, far: 1500 }}>
           <Inner />
         </ThreeCanvas>
       </AbsoluteFill>
-      {blur > 0.02 && <AbsoluteFill style={{ background: `rgba(244,240,232,${(0.8 * blur).toFixed(2)})`, pointerEvents: "none" }} />}
+      {blur > 0.02 && <AbsoluteFill style={{ background: `rgba(244,240,232,${(0.45 * blur).toFixed(2)})`, pointerEvents: "none" }} />}
       {P.overlays !== false && !dark && <Caption t={t} />}
       {dark && <AbsoluteFill style={{ background: "#000" }} />}
       {P.audio && <Audio src={staticFile("why/voice.wav")} />}

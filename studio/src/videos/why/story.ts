@@ -35,7 +35,7 @@ export const at = (s: SetName, x: number, y: number, z: number): V3 => [SETS[s][
 export type Cam = { pos: V3; look: V3; fov: number };
 export type ShotDef = {
   id: string; set: SetName; t0: number; t1: number; light: LightName; dof: number;
-  a: Cam; b: Cam; mid?: [number, Cam];
+  a: Cam; b: Cam; mid?: [number, Cam]; mids?: [number, Cam][];
   whipIn?: boolean; whipOut?: boolean; hard?: boolean; note: string;
 };
 const c = (s: SetName, pos: V3, look: V3, fov = 40): Cam => ({ pos: at(s, ...pos), look: at(s, ...look), fov });
@@ -54,7 +54,7 @@ export const SHOTS: ShotDef[] = [
   { id: "macro", set: "yard", t0: T_CUT1, t1: ls("n2") - 0.02, light: "day", dof: 3, whipOut: true, note: "extreme macro of the front wing folding",
     a: c("yard", [5.8, 1.3, 4.3], [2.1, 0.6, 0.7], 34), b: c("yard", [4.8, 1.0, 3.4], [2.2, 0.58, 0.75], 32) },
   { id: "street", set: "street", t0: ls("n2") - 0.02, t1: ls("n3") - 0.02, light: "day", dof: 6, whipIn: true, whipOut: true, note: "1952: calendar, steel, frames, chrome",
-    a: c("street", [-1.5, 3.0, -0.3], [-1.5, 2.9, -5.8], 40), mid: [wt("n2", "steel", "s"), c("street", [-1.8, 1.7, 7.5], [1.5, 0.9, 0], 44)],
+    a: c("street", [-1.5, 3.0, 0.9], [-1.5, 2.9, -5.8], 44), mid: [wt("n2", "steel", "s"), c("street", [-1.8, 1.7, 7.5], [1.5, 0.9, 0], 44)],
     b: c("street", [5.6, 0.85, 3.0], [4.3, 0.5, 0.7], 28) },
   { id: "engineer", set: "office", t0: ls("n3") - 0.02, t1: ls("n4") - 0.02, light: "office", dof: 5, whipIn: true, note: "one engineer, the patent on the desk",
     a: c("office", [-0.4, 1.7, 7.5], [0.2, 1.2, 0], 42), b: c("office", [0.1, 1.45, 3.4], [0.2, 1.05, 0], 36) },
@@ -69,15 +69,19 @@ export const SHOTS: ShotDef[] = [
   { id: "crumple", set: "lab", t0: ls("n7") - 0.02, t1: ls("n9") - 0.02, light: "day", dof: 5, whipIn: true, whipOut: true, note: "room to crush: the stop stretches, the colour eases",
     a: c("lab", [4.8, 2.0, 12], [5.5, 0.9, 0], 44), mid: [T_CRUMPLE_HIT + 0.6, c("lab", [5.6, 1.5, 8.5], [6.9, 0.9, 0], 38)],
     b: c("lab", [6.8, 1.0, 4.6], [7.5, 0.6, 0], 32) },
-  { id: "board", set: "lab", t0: ls("n9") - 0.02, t1: ls("n11") - 0.02, light: "day", dof: 4, whipIn: true, whipOut: true, note: "the crash-test board: worked example",
-    a: c("lab", [14, 2.2, 9.5], [14, 2.1, 0], 42), mid: [wt("n9", "elephants", "s") - 0.2, c("lab", [13.2, 2.2, 6.6], [13.2, 2.2, 0], 40)],
-    b: c("lab", [14.7, 1.8, 4.4], [14.7, 1.4, 0], 30) },
+  { id: "board", set: "lab", t0: ls("n9") - 0.02, t1: ls("n11") - 0.02, light: "day", dof: 4, whipIn: true, whipOut: true, note: "the crash-test board: worked example, 200 g then 20 g",
+    a: c("lab", [14, 2.6, 11], [14, 2.4, 0], 44),
+    mids: [[wt("n9", "stopping", "s"), c("lab", [13.6, 2.0, 8.6], [13.6, 1.9, 0], 44)],
+           [wt("n9", "three", "s") - 0.1, c("lab", [13.0, 3.6, 9.2], [13.0, 3.8, 0], 46)],
+           [wt("n9", "give", "s"), c("lab", [14.6, 1.9, 8.0], [14.6, 1.9, 0], 42)],
+           [ls("n10"), c("lab", [14, 2.1, 9.8], [14, 2.1, 0], 44)]],
+    b: c("lab", [14, 2.0, 7.4], [14, 1.9, 0], 40) },
   { id: "show", set: "show", t0: ls("n11") - 0.02, t1: ls("n13") - 0.02, light: "day", dof: 6, whipIn: true, whipOut: true, note: "1959: the W111, the brochure, the man",
     a: c("show", [-3.2, 2.2, 10.8], [0.6, 0.9, 0], 46), mid: [ls("n12") - 0.3, c("show", [1.2, 1.5, 5.8], [2.6, 1.1, 0.4], 38)],
     b: c("show", [2.9, 1.5, 5.6], [3.3, 1.1, 1.4], 30) },
   { id: "ending", set: "wall", t0: ls("n13") - 0.02, t1: END_T, light: "overcast", dof: 6, whipIn: true, hard: true, note: "two cars, same wall: the crew run to the one that looks fine",
-    a: c("wall", [1.0, 3.0, 11], [5.0, 0.9, 0], 46), mid: [wt("n13", "made", "s"), c("wall", [1.8, 2.2, 9.5], [5.2, 0.9, -1.2], 40)],
-    b: c("wall", [3.6, 2.6, 7.8], [5.7, 0.9, -1.8], 34) },
+    a: c("wall", [1.0, 3.0, 12], [5.0, 0.9, 0], 46), mid: [wt("n13", "made", "s"), c("wall", [2.6, 2.2, 9.5], [5.4, 0.9, -1.2], 40)],
+    b: c("wall", [3.4, 2.4, 7.6], [5.7, 0.9, -2.2], 34) },
 ];
 export const SHOT_START = SHOTS.map((s) => Math.round(s.t0 * FPS));
 export const shotAt = (f: number) => { let i = 0; for (let k = 0; k < SHOTS.length; k++) if (f >= SHOT_START[k]) i = k; return i; };
@@ -88,37 +92,40 @@ export const ease = (x: number) => { const t = clamp01(x); return t * t * (3 - 2
 /** push profile: mostly linear (the camera never rests), a little smoothing so the end of a push releases */
 const push = (u: number) => 0.72 * clamp01(u) + 0.28 * ease(u);
 const lerp3 = (a: V3, b: V3, t: number): V3 => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
-const WHIP_ANG = 1.25;     // rad swung over the last/first 4 frames of a whipped shot
+const HW = 0.17;     // half-length (s) of a seam: the camera really travels from one set to the next in ~10 frames
 
-export const whipAmount = (f: number): { out: number; inn: number } => {
-  const i = shotAt(f), s = SHOTS[i], t = f / FPS;
-  const out = s.whipOut ? smooth((t - (s.t1 - W)) / W) : 0;
-  const inn = s.whipIn ? 1 - smooth((t - s.t0) / W) : 0;
-  return { out, inn };
-};
-/** 0..1 blur strength for the whip: peaks at the seam between two shots */
-export const whipBlur = (f: number): number => { const { out, inn } = whipAmount(f); return Math.max(out, inn) ** 1.5; };
-
-export const camAt = (f: number): Cam => {
-  const i = shotAt(f), s = SHOTS[i], t = f / FPS;
+/** the shot's own camera at time t (clamped to the shot), push profile and drift included */
+const camShot = (k: number, t: number, f: number): Cam => {
+  const s = SHOTS[k], tt = Math.max(s.t0, Math.min(s.t1, t));
   const keys: [number, Cam][] = [[s.t0, s.a]];
   if (s.mid) keys.push(s.mid);
+  if (s.mids) keys.push(...s.mids);
+  keys.sort((x, y) => x[0] - y[0]);
   keys.push([s.t1, s.b]);
-  let k = 0;
-  for (let j = 0; j < keys.length - 1; j++) if (t >= keys[j][0]) k = j;
-  const [ta, ca] = keys[k], [tb, cb] = keys[k + 1];
-  const u = push((t - ta) / Math.max(0.05, tb - ta));
+  let q = 0;
+  for (let j = 0; j < keys.length - 1; j++) if (tt >= keys[j][0]) q = j;
+  const [ta, ca] = keys[q], [tb, cb] = keys[q + 1];
+  const u = push((tt - ta) / Math.max(0.05, tb - ta));
   const drift: V3 = [Math.sin(f * 0.023) * 0.03, Math.sin(f * 0.019 + 1) * 0.02, Math.sin(f * 0.015 + 2) * 0.022];
   const pos = lerp3(ca.pos, cb.pos, u), look = lerp3(ca.look, cb.look, u);
-  const p: V3 = [pos[0] + drift[0], pos[1] + drift[1], pos[2] + drift[2]];
-  let fov = ca.fov + (cb.fov - ca.fov) * u;
-  // whip: swing the view direction about the vertical axis, so two frames either side of the seam share nothing
-  const { out, inn } = whipAmount(f);
-  let l = look;
-  if (out > 0 || inn > 0) {
-    const ang = WHIP_ANG * out - WHIP_ANG * inn, dx = look[0] - p[0], dz = look[2] - p[2];
-    l = [p[0] + dx * Math.cos(ang) - dz * Math.sin(ang), look[1] - 0.2 * Math.max(out, inn), p[2] + dz * Math.cos(ang) + dx * Math.sin(ang)];
-    fov += 6 * Math.max(out, inn);
+  return { pos: [pos[0] + drift[0], pos[1] + drift[1], pos[2] + drift[2]], look, fov: ca.fov + (cb.fov - ca.fov) * u };
+};
+/** seam j joins shot j-1 to shot j (not the hard cut at 0.8 s): returns 0..1 across the travel, or -1 when not in one */
+const seamAt = (f: number): { j: number; u: number } | null => {
+  const t = f / FPS;
+  for (let j = 1; j < SHOTS.length; j++) {
+    if (j === 1) continue;                          // the 0.8 s slam is the one planned hard cut
+    if (Math.abs(t - SHOTS[j].t0) < HW) return { j, u: smooth((t - (SHOTS[j].t0 - HW)) / (2 * HW)) };
   }
-  return { pos: p, look: l, fov };
+  return null;
+};
+/** 0..1 blur strength for the whip: peaks mid-travel */
+export const whipBlur = (f: number): number => { const s = seamAt(f); return s ? Math.sin(Math.PI * s.u) ** 1.2 : 0; };
+export const camAt = (f: number): Cam => {
+  const t = f / FPS, sm = seamAt(f);
+  if (sm) {
+    const A = camShot(sm.j - 1, t, f), B = camShot(sm.j, t, f);
+    return { pos: lerp3(A.pos, B.pos, sm.u), look: lerp3(A.look, B.look, sm.u), fov: A.fov + (B.fov - A.fov) * sm.u + 8 * Math.sin(Math.PI * sm.u) };
+  }
+  return camShot(shotAt(f), t, f);
 };

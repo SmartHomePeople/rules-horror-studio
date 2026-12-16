@@ -2,91 +2,91 @@
  {
   "id": "n1",
   "s": 0.0,
-  "e": 3.362,
+  "e": 3.353,
   "voice": "af_heart",
   "text": "He designed a car with a nose built to crush like a drinks can."
  },
  {
   "id": "n2",
-  "s": 3.482,
-  "e": 11.511,
+  "s": 3.473,
+  "e": 11.503,
   "voice": "af_heart",
   "text": "You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend."
  },
  {
   "id": "n3",
-  "s": 11.651,
-  "e": 13.994,
+  "s": 11.843,
+  "e": 14.186,
   "voice": "af_heart",
   "text": "But one engineer did the exact opposite."
  },
  {
   "id": "n4",
-  "s": 14.094,
-  "e": 18.621,
+  "s": 14.286,
+  "e": 18.813,
   "voice": "af_heart",
   "text": "He wanted the middle of the car to stay strong, while the front and back were designed to crush."
  },
  {
   "id": "n5",
-  "s": 18.761,
-  "e": 21.701,
+  "s": 18.953,
+  "e": 21.892,
   "voice": "af_heart",
   "text": "It sounds backwards. Half a car designed to fall apart."
  },
  {
   "id": "n6",
-  "s": 22.051,
-  "e": 28.93,
+  "s": 22.242,
+  "e": 29.122,
   "voice": "af_heart",
   "text": "When a car hits a wall, the car stops. You don't. Your body keeps flying forward until something inside the car stops it."
  },
  {
   "id": "n7",
-  "s": 29.07,
-  "e": 33.215,
+  "s": 29.442,
+  "e": 33.589,
   "voice": "af_heart",
   "text": "So he gave the front room to crush, stretching the stop over a longer distance."
  },
  {
   "id": "n8",
-  "s": 33.315,
-  "e": 35.31,
+  "s": 33.689,
+  "e": 35.684,
   "voice": "af_heart",
   "text": "The faster you stop, the harder the hit."
  },
  {
   "id": "n9",
-  "s": 35.43,
-  "e": 45.602,
+  "s": 35.804,
+  "e": 45.977,
   "voice": "af_heart",
   "text": "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
  },
  {
   "id": "n10",
-  "s": 45.742,
-  "e": 48.18,
+  "s": 46.117,
+  "e": 48.554,
   "voice": "af_heart",
   "text": "Ten times the distance, one-tenth the force."
  },
  {
   "id": "n11",
-  "s": 48.63,
-  "e": 54.43,
+  "s": 49.004,
+  "e": 54.805,
   "voice": "af_heart",
   "text": "In 1959, Mercedes introduced the W111, built around this very idea."
  },
  {
   "id": "n12",
-  "s": 54.53,
-  "e": 56.337,
+  "s": 54.905,
+  "e": 56.721,
   "voice": "af_heart",
   "text": "The engineer was B\u00e9la Bar\u00e9nyi."
  },
  {
   "id": "n13",
-  "s": 56.787,
-  "e": 63.346,
+  "s": 57.171,
+  "e": 63.73,
   "voice": "af_heart",
   "text": "He didn't make cars safer by making them impossible to break. He made them safer by deciding exactly how they should"
  }

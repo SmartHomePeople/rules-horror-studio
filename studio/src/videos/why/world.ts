@@ -55,7 +55,6 @@ const calendarTex = (year: string) => ctex("cal" + year, 512, 640, (g) => {
   g.fillStyle = "#fff"; g.font = "bold 190px 'Arial Black', Arial, sans-serif"; g.textAlign = "center"; g.fillText(year, 256, 190);
   g.fillStyle = INK; g.font = "bold 34px Arial, sans-serif";
   for (let r = 0; r < 5; r++) for (let c = 0; c < 7; c++) { g.fillText(String(r * 7 + c + 1 > 31 ? "" : r * 7 + c + 1), 56 + c * 66, 300 + r * 62); }
-  g.fillStyle = "#c0353a"; g.beginPath(); g.arc(56 + 66 * 3, 292 + 62 * 2, 28, 0, 7); g.globalAlpha = 0.45; g.fill(); g.globalAlpha = 1;
 });
 /** three boxes in side view: soft / rigid / soft, drawn as the patent diagram (a stand-in, not a copy of the document) */
 const threeBoxes = (g: CanvasRenderingContext2D, x: number, y: number, w: number, h: number) => {
@@ -82,7 +81,7 @@ const boardTex = () => ctex("board", 768, 540, (g) => {
   g.fillStyle = "#f2efe4"; g.font = "bold 46px Arial, sans-serif"; g.fillText("50 km/h", 384, 128);
   g.strokeStyle = "#f2efe4"; g.lineWidth = 4; g.beginPath(); g.moveTo(384, 160); g.lineTo(384, 500); g.stroke();
   // left: 5 cm (violent, magenta); right: 50 cm (easy, yellow)
-  g.fillStyle = heatHex(1); g.fillRect(40, 190, 70, 70); g.fillStyle = heatHex(0.22); g.fillRect(420, 190, 330, 70);
+  g.fillStyle = heatHex(1); g.fillRect(110, 170, 160, 110); g.fillStyle = heatHex(0.22); g.fillRect(490, 262, 160, 18);
   g.fillStyle = "#f2efe4"; g.font = "bold 44px Arial, sans-serif"; g.fillText("5 cm", 190, 330); g.fillText("50 cm", 560, 330);
   g.font = "bold 76px 'Arial Black', Arial, sans-serif"; g.fillStyle = heatHex(1); g.fillText("≈ 200 g", 190, 440);
   g.fillStyle = heatHex(0.25); g.fillText("≈ 20 g", 560, 440);
@@ -113,7 +112,7 @@ const LOOKS: Record<string, Look> = {
   engineer: { coat: "#8a5a3a", pants: "#3b3f52", hair: "#3a2a22", skin: "#f5c9a0", glasses: true, stache: true },
   boss: { coat: "#6b7280", pants: "#3a3d48", hair: "#cfcfcf", skin: "#ecd0b6", tie: "#c0353a", bald: true },
   driver: { coat: "#3f7fd6", pants: "#2e3446", hair: "#5a3b2a", skin: "#ffe2c2", hat: "#e2453c" },
-  crew: { coat: "#ffcf2e", pants: "#3a4358", hair: "#2a2020", skin: "#c99067", hat: "#ffcf2e" },
+  crew: { coat: "#ff7a1a", pants: "#3a4358", hair: "#2a2020", skin: "#c99067", hat: "#ff7a1a" },
 };
 const drawFace = (g: CanvasRenderingContext2D, cx: number, cy: number, face: Face, L: Look) => {
   g.strokeStyle = INK; g.fillStyle = INK; g.lineWidth = 7; g.lineCap = "round";
@@ -269,13 +268,13 @@ class Car {
       nb(0.2, 0.42, -0.35, 0.9, 0.75, 0.35, lam("engine", () => ({ color: "#4b4f5e" })));      // engine block, folds with the nose
       for (const z of [-0.48, 0.48]) for (let i = 0; i < 8; i++) { const r = mesh(boxGeo(V(-0.5, -0.5, -0.5), V(0.5, 0.5, 0.5)), this.railMat, this.nose); r.position.set(0.12 + i * 0.15, 0.54, z); this.railMesh.push(r); }
     } else {
-      for (let i = 0; i < 3; i++) { const p = mesh(boxGeo(V(-0.04, 0, -0.78), V(0.04, 0.07, 0.78)), body, this.nose); p.position.set(0.35 + i * 0.3, 0.9 * h, 0); this.pleats.push(p); }
+      for (let i = 0; i < 5; i++) { const p = mesh(boxGeo(V(-0.05, 0, -0.78), V(0.05, 0.09, 0.78)), body, this.nose); p.position.set(0.2 + i * 0.22, 0.9 * h, 0); this.pleats.push(p); }
     }
     this.g.traverse((m) => { if ((m as THREE.Mesh).isMesh) { (m as THREE.Mesh).castShadow = true; } });
   }
   /** u: 0 intact .. 1 folded back to the screen. heat: 0..1 body tint (data colour). rail: 0..1 stress colour of the crush rails */
   pose(u: number, heat: number, rail: number, cage = 0) {
-    this.nose.scale.x = 1 - 0.7 * u; this.nose.scale.y = 1 + 0.06 * u; this.nose.rotation.z = (this.o.cut ? 0.02 : 0.16) * u;
+    this.nose.scale.x = 1 - 0.7 * u; this.nose.scale.y = 1 + 0.06 * u; this.nose.rotation.z = (this.o.cut ? 0.02 : 0.3) * u;
     this.nose.position.y = 0.2 * u * (this.o.cut ? 0 : 1);
     this.pleats.forEach((p, i) => { p.scale.y = 1 + 7 * u; p.position.y = (this.o.heavy ? 1.0 : 0.9) + 0.02 * i * u; p.rotation.z = 0.5 * u * (i % 2 ? 1 : -1); });
     const a = 0.03 + 0.16 * u;
@@ -366,8 +365,8 @@ export class WhyWorld {
     plane(patentTex(), 0.9, 0.65, at("office", 0.2, 0.8, 1.35), 0, -1.12);
     plane(patentTex(), 2.2, 1.58, at("office", -5.2, 2.7, -4.28));
     this.wallBoard = plane(boardTex(), 2.8, 1.97, at("lab", 14, 1.85, 0.02));
-    plane(brochureTex(), 0.8, 1.12, at("show", -2.9, 0.78, 2.7), 0.45, -0.12);
-    const bst = new THREE.Mesh(boxGeo(V(-0.04, 0, -0.02), V(0.04, 0.32, 0.02)), lam("ink", () => ({ color: "#3a3d4a" }))); bst.position.set(...at("show", -2.9, 0.0, 2.7)); R.add(bst);
+    plane(brochureTex(), 0.8, 1.12, at("show", 0.9, 0.78, 3.6), -0.25, -0.1);
+    const bst = new THREE.Mesh(boxGeo(V(-0.04, 0, -0.02), V(0.04, 0.32, 0.02)), lam("ink", () => ({ color: "#3a3d4a" }))); bst.position.set(...at("show", 0.9, 0.0, 3.6)); R.add(bst);
 
     // ---- cars ----
     const mk = (k: string, o: Omit<CarOpts, "key">, set: SetName, x: number, z: number, yaw = 0) => { const c = new Car({ key: k, ...o }); c.g.position.set(...at(set, x, 0, z)); c.g.rotation.y = yaw; R.add(c.g); this.cars[k] = c; return c; };
@@ -380,8 +379,8 @@ export class WhyWorld {
     mk("rigid", { color: "#a9b3c4", heavy: true, cut: true }, "track", -10, 0);
     mk("crumple", { color: "#d8d2c4", cut: true, fin: true }, "lab", -4, 0);
     mk("w111", { color: "#2f5f8f", fin: true }, "show", 0, 0, -0.45);
-    mk("endW111", { color: "#2f5f8f", fin: true }, "wall", 6.6, 2.9);
-    mk("endTank", { color: "#4d6a63", heavy: true }, "wall", 5.7, -2.9);
+    mk("endW111", { color: "#e8c040", fin: true }, "wall", 6.6, 3.2);
+    mk("endTank", { color: "#4d6a63", heavy: true }, "wall", 5.7, -3.2);
     this.cars.w111.g.position.y = 0.22;
 
     // can prop next to the wing (the drinks can of the hook)
@@ -406,7 +405,7 @@ export class WhyWorld {
   private pu: { q: Puff; ev: number; k: number }[] = [];
   private makePlan() {
     const P = (t: number, p: V3, n = 6, spread = 2.2, up = 1.3, s = 0.9) => this.plan.push({ t, p, n, spread, up, s });
-    P(T_CRUSH + 0.05, at("yard", 3.3, 0.5, 0.9), 6, 1.6, 1.0, 0.7);
+    P(wt("n1", "can", "s"), at("yard", 3.6, 0.35, 0.3), 5, 1.4, 0.9, 0.6);
     P(T_HIT, at("track", 7.6, 0.8, 0.0), 8, 2.6, 1.6, 1.1);
     P(T_CRUMPLE_HIT, at("lab", 7.6, 0.8, 0.0), 6, 1.4, 1.0, 0.9);
     P(ls("n13") + 0.3, at("wall", 7.4, 0.9, 2.9), 8, 3.0, 1.8, 1.2);
@@ -444,9 +443,9 @@ export class WhyWorld {
 
     const camp = cam as THREE.Camera;
     // ---------------- yard: the hook ----------------
-    const u1 = smooth((t - T_CRUSH) / 0.75), heatA = (1 - smooth((t - T_CRUSH - 0.15) / 1.2)) * smooth((t - T_CRUSH + 0.02) / 0.1);
+    const u1 = smooth((t - 1.05) / 1.5), heatA = (1 - smooth((t - 2.25) / 1.2)) * smooth((t - 2.0) / 0.12);
     this.cars.hero.pose(u1, Math.min(0.55, heatA * 0.6), 0);
-    this.can.scale.set(1 + 0.25 * u1, 1 - 0.7 * u1, 1 + 0.25 * u1); this.can.position.y = 0.275 * (1 - 0.7 * u1);
+    const uCan = smooth((t - wt("n1", "can", "s")) / 0.2); this.can.scale.set(1 + 0.25 * uCan, 1 - 0.7 * uCan, 1 + 0.25 * uCan); this.can.position.y = 0.275 * (1 - 0.7 * uCan);
     // ---------------- street: nothing moves but the camera; the steel is still ----------------
     for (const k of ["t1", "t2", "t3"]) this.cars[k].pose(0, 0, 0);
     // ---------------- office: the model, the engineer, the boss ----------------
@@ -459,7 +458,7 @@ export class WhyWorld {
     const bossFace: Face = t < ls("n5") ? "neutral" : "frown";
     cc.boss.set(personTex("boss", bossFace, 0), at("office", 4.2, 0, 0), camp, 1);
     // ---------------- track: rigid car vs the wall ----------------
-    const speed = 10, xHit = 5.7, rc = this.cars.rigid;
+    const speed = 4.5, xHit = 5.7, rc = this.cars.rigid;
     const preX = xHit - speed * Math.max(0, T_HIT - t);
     rc.g.position.x = SETS.track[0] + (t < T_HIT ? preX : xHit);
     const since = t - T_HIT, hotR = t < T_HIT ? 0 : 1 - 0.35 * smooth(since / 4);
@@ -476,7 +475,7 @@ export class WhyWorld {
     const xC = t < T_CRUMPLE_HIT ? 5.7 - 6 * (T_CRUMPLE_HIT - t) : 5.7 + 0.98 * uC;
     lc.g.position.x = SETS.lab[0] + xC;
     const railStress = t < T_CRUMPLE_HIT ? 0 : clamp01(1.02 - 0.82 * smooth((t - T_CRUMPLE_HIT) / Tn));
-    lc.pose(t < T_CRUMPLE_HIT ? 0 : uC, 0, t < T_CRUMPLE_HIT ? 0 : railStress, 0);
+    lc.pose(t < T_CRUMPLE_HIT ? 0 : uC, t < T_CRUMPLE_HIT ? 0 : Math.max(0.22, railStress), t < T_CRUMPLE_HIT ? 0 : railStress, 0);
     lc.wheels.forEach((w) => (w.rotation.z = -xC / 0.4));
     const slide2 = ease((t - T_CRUMPLE_HIT - 0.05) / 2.0), dx2 = -0.4 + 0.3 * (t < T_CRUMPLE_HIT ? 0 : slide2);
     const face2: Face = t < T_CRUMPLE_HIT ? "neutral" : t < T_CRUMPLE_HIT + 1.7 ? "worried" : "relief";
@@ -485,18 +484,19 @@ export class WhyWorld {
     const te = wt("n9", "three", "s");
     this.eles.forEach((el, k) => {
       const age = t - te - k * 0.12, on = age > 0 ? ease(age / 0.18) : 0;
-      el.set(on > 0 ? elephantTex(clamp01((age - 0.2) * 1.2)) : null, at("lab", 12.95 + 0.08 * (k % 2), 2.84 + 0.6 * k - (1 - on) * 2.0, 0.06), camp, 0.5 * (0.6 + 0.4 * on));
+      const off = smooth((t - wt("n9", "give", "s")) / 0.35);
+      el.set(on > 0 && off < 1 ? elephantTex(clamp01((age - 0.2) * 1.2)) : null, at("lab", 12.95 + 0.08 * (k % 2), 2.84 + 1.0 * k - (1 - on) * 2.5 + 3.0 * off, 0.06), camp, 0.85 * (0.6 + 0.4 * on));
     });
     // ---------------- show: 1959, the engineer by the car ----------------
-    cc.barenyi.set(t > wt("n12", "was", "s") - 0.05 ? personTex("engineer", "smile", 0) : null, at("show", 3.4, 0, 1.4), camp, 1);
+    cc.barenyi.set(t > ls("n11") + 0.6 ? personTex("engineer", "smile", 0) : null, at("show", 3.4, 0, 1.4), camp, 1);
     this.cars.w111.pose(0, 0, 0);
     // ---------------- wall: the ending ----------------
     const tAfter = ls("n13"), tLook = wt("n13", "made", "s") - 0.2;
-    this.cars.endTank.pose(0.04, 0.0, 0, 0);
-    this.cars.endW111.pose(1.0, 0.2, 0.12, 0);
+    this.cars.endTank.pose(0.04, 0.8, 0, 0);
+    this.cars.endW111.pose(1.0, 0.18, 0.12, 0);
     this.crew.forEach((cw, k) => {
       const tk = t - tAfter - k * 0.18, walkU = clamp01(tk / (tLook - tAfter)), run = smooth((t - tLook) / 1.5);
-      const xw = 1.8 + 4.4 * walkU - 0.5 * run - k * 0.7 * (1 - 0.6 * run), zw = 0.4 - 2.1 * run + (k - 1) * 0.25;
+      const xw = 1.6 + 4.2 * walkU - 0.3 * run - k * 1.2 * (1 - 0.7 * run), zw = 0.4 - 2.4 * run + (k - 1) * 0.5 * (1 - 0.5 * run);
       cw.set(t >= tAfter ? personTex("crew", t > tLook ? "worried" : "neutral", 0, Math.sin(t * (t > tLook ? 14 : 7) + k) > 0 ? 1 : -1) : null,
         [SETS.wall[0] + xw, Math.abs(Math.sin(t * (t > tLook ? 14 : 7) + k)) * (t > tLook ? 0.1 : 0.04), SETS.wall[2] + zw], camp, 0.95);
     });
