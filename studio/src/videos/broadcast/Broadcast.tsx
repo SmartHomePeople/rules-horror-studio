@@ -91,7 +91,7 @@ const SCREENS: Record<string, Screen> = {
   screen_bc1: { line: "bc1", head: "EMERGENCY BROADCAST", tone: "red", sub: "ALL STATIONS  ·  ALL CHANNELS" },
   screen_bc5: { line: "bc5", head: "EMERGENCY BROADCAST", tone: "red", sub: "ALL STATIONS  ·  ALL CHANNELS" },
   screen_bc6: { line: "bc6", head: "EMERGENCY BROADCAST", tone: "red", sub: "ALL STATIONS  ·  ALL CHANNELS", emph: "Including" },
-  screen_bc7: { line: "bc7", head: "ADVISORY", tone: "amber", sub: "ALL STATIONS  ·  ALL CHANNELS" },
+  screen_bc7: { line: "bc7", head: "BROADCAST UPDATE", tone: "amber", sub: "ALL STATIONS  ·  ALL CHANNELS" },
   screen_bc8: { line: "bc8", head: "EMERGENCY BROADCAST", tone: "red", sub: "12 HALLOWAY ROAD" },
 };
 const TvScreen: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, f }) => {

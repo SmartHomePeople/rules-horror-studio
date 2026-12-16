@@ -323,12 +323,12 @@ export class BroadcastWorld {
     // the front door: slab with a glass pane, frame, foot gap, lock, hooks
     const doorM = lam("bcdoor", () => ({ color: "#6e2f3c" })), pane = DOOR.pane;
     const slab = (za: number, zb: number, ya: number, yb: number) => b.add(boxGeo(V(x0 - 0.02, ya, za), V(x0 + 0.07, yb, zb)), doorM);
-    slab(DOOR.z0, DOOR.z1, 0.045, pane.y0); slab(DOOR.z0, DOOR.z1, pane.y1, DOOR.h); slab(DOOR.z0, pane.z0, pane.y0, pane.y1); slab(pane.z1, DOOR.z1, pane.y0, pane.y1);
+    slab(DOOR.z0, DOOR.z1, floor + 0.05, pane.y0); slab(DOOR.z0, DOOR.z1, pane.y1, DOOR.h); slab(DOOR.z0, pane.z0, pane.y0, pane.y1); slab(pane.z1, DOOR.z1, pane.y0, pane.y1);
     for (const [za, zb, ya, yb] of [[DOOR.z0 - 0.1, DOOR.z0, 0, DOOR.h + 0.1], [DOOR.z1, DOOR.z1 + 0.1, 0, DOOR.h + 0.1], [DOOR.z0 - 0.1, DOOR.z1 + 0.1, DOOR.h, DOOR.h + 0.1]])
       b.add(boxGeo(V(x0 - 0.04, ya, za), V(x0 + 0.1, yb, zb)), trim);
     // glazing bars across the pane (they read as "through glass" in every shot taken through it)
     const pm = (pane.z0 + pane.z1) / 2, py = (pane.y0 + pane.y1) / 2;
-    b.add(boxGeo(V(x0 - 0.01, pane.y0, pm - 0.02), V(x0 + 0.05, pane.y1, pm + 0.02)), doorM); b.add(boxGeo(V(x0 - 0.01, py - 0.02, pane.z0), V(x0 + 0.05, py + 0.02, pane.z1)), doorM);
+    void pm; void py; b.add(boxGeo(V(x0 - 0.01, pane.y0, pane.z1 - 0.1), V(x0 + 0.05, pane.y1, pane.z1 - 0.06)), doorM); b.add(boxGeo(V(x0 - 0.01, 1.26, pane.z0), V(x0 + 0.05, 1.30, pane.z1)), doorM);
     // coat hooks with coats on the south wall by the door, a shoe rack
     const coat = (z: number, col: string) => b.add(boxGeo(V(x0 + 0.1, 0.9, z - 0.2), V(x0 + 0.34, 1.9, z + 0.2)), lam("coat" + col, () => ({ color: col })));
     b.add(boxGeo(V(x0 + 0.02, 1.95, 3.5), V(x0 + 0.1, 2.0, 4.3)), trim); coat(3.7, "#3a4a6a"); coat(4.05, "#7a5a3a");
@@ -340,7 +340,7 @@ export class BroadcastWorld {
     b.add(boxGeo(V(6.1, 0.88, 4.0), V(6.34, 0.895, 4.2)), lam("bcphone", () => ({ color: "#14161e" })));
     this.phoneScreen.color.set("#05060a"); const ps = new THREE.Mesh(new THREE.PlaneGeometry(0.2, 0.13).rotateX(-Math.PI / 2), this.phoneScreen); ps.position.set(6.22, 0.9, 4.1); ps.layers.set(NOINK); I.add(ps);
     // sofa facing the TV (-z), rug, TV unit, bookcase, picture frames
-    const sofa = lam("bcsofa", () => ({ color: "#7a4b52" })), sofaD = lam("bcsofaD", () => ({ color: "#5d3840" }));
+    const sofa = lam("bcsofa", () => ({ color: "#b0646f" })), sofaD = lam("bcsofaD", () => ({ color: "#8a4a56" }));
     const sx0 = SOFA.x - 1.9, sx1 = SOFA.x + 1.9;
     b.add(boxGeo(V(sx0, floor, SOFA.z - 0.3), V(sx1, floor + 0.42, SOFA.z + 0.55)), sofa);                       // seat
     b.add(boxGeo(V(sx0, floor + 0.42, SOFA.z + 0.35), V(sx1, floor + 1.0, SOFA.z + 0.6)), sofaD);               // back
@@ -373,8 +373,8 @@ export class BroadcastWorld {
     this.bolt.position.set(LOCK[0] + 0.03, LOCK[1], LOCK[2]); I.add(this.bolt);
     // the gap at the foot of the door: pale light from outside, and the two dark bars of a visitor's feet
     this.gapLight.color.set("#9db6e8").multiplyScalar(1.7);
-    const gap = new THREE.Mesh(new THREE.PlaneGeometry(DOOR.z1 - DOOR.z0, 0.045), this.gapLight); gap.position.set(ROOM.x0 + 0.075, 0.0225, (DOOR.z0 + DOOR.z1) / 2); gap.rotation.y = Math.PI / 2; gap.layers.set(NOINK); I.add(gap);
-    for (const z of [2.72, 3.05]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.05), new THREE.MeshBasicMaterial({ color: "#05060c" })); m.position.set(ROOM.x0 + 0.078, 0.0225, z); m.rotation.y = Math.PI / 2; m.layers.set(NOINK); m.visible = false; I.add(m); this.feet.push(m); }
+    const gap = new THREE.Mesh(new THREE.PlaneGeometry(DOOR.z1 - DOOR.z0, 0.05), this.gapLight); gap.position.set(ROOM.x0 + 0.075, floor + 0.025, (DOOR.z0 + DOOR.z1) / 2); gap.rotation.y = Math.PI / 2; gap.layers.set(NOINK); I.add(gap);
+    for (const z of [2.95, 3.1]) { const m = new THREE.Mesh(new THREE.PlaneGeometry(0.16, 0.05), new THREE.MeshBasicMaterial({ color: "#05060c" })); m.position.set(ROOM.x0 + 0.078, floor + 0.025, z); m.rotation.y = Math.PI / 2; m.layers.set(NOINK); m.visible = false; I.add(m); this.feet.push(m); }
     I.traverse((o) => { o.castShadow = false; });
   }
 
@@ -437,7 +437,7 @@ export class BroadcastWorld {
     this.bolt.rotation.x = (boltT * 0.5 + tryTurn) * Math.PI; this.bolt.position.x = LOCK[0] + 0.03;
     // ---- feet in the gap while he stands at the door ----
     const there = t >= ls("knock1") - 0.1 && t < ls("cross") + 0.4;
-    this.feet.forEach((m, k) => { m.visible = there; m.position.z = (k ? 3.05 : 2.72) + 0.012 * Math.sin(t * 1.7 + k); });
+    this.feet.forEach((m, k) => { m.visible = there; m.position.z = (k ? 3.1 : 2.95) + 0.012 * Math.sin(t * 1.7 + k); });
     this.gapLight.color.set("#9db6e8").multiplyScalar(there ? 1.5 : 1.8);
     // ---- the phone on the console table lights when the bell rings ----
     const lit1 = (t >= ls("bell1") && t < ls("bell1") + 0.9) || (t >= ls("bell2") && t < ls("bell2") + 0.8) ? 1 : 0;
@@ -502,7 +502,7 @@ export class BroadcastWorld {
       const e3 = this.fx(fi++); this.hand = e3;
       const turn = s.id === "lock" ? boltT : 0.12 * Math.sin(smooth((t - le("easton1") - 0.8) / 0.5) * Math.PI) / 0.12 * 0.12;
       const ang = q2(-turn * Math.PI * 0.5), fall = s.id === "hand" ? 1 : 0;
-      e3.r = this.pool.req(`hand|${ang}|${fall}`, 512, 512, 2, (pen) => drawHand(pen, ang, fall));
+      e3.r = this.pool.req(`hand|${ang}|${fall}`, 512, 512, 1, (pen) => drawHand(pen, ang, fall));
       e3.use(false); e3.mesh.visible = true; e3.mesh.position.set(LOCK[0] + 0.2, LOCK[1] - 0.02, LOCK[2] + 0.02); e3.mesh.rotation.set(0, Math.PI / 2, 0); e3.mesh.scale.set(0.5, 0.5, 1);
       fused.push(e3);
     }
@@ -515,18 +515,15 @@ export class BroadcastWorld {
   }
 }
 
-/** an ink-drawn forearm in a green cardigan cuff and a hand pinching the thumb-turn, rotated about the lock (centre of the card) */
-const INKC = "#241726";
-const drawHand = (pen: Pen, ang: number, fall: number) => {
-  const cx = 150 + 60, cy = 256, skin = "#f5c9a0", sleeve = "#4f7a5a";
-  pen.rot = null;
-  // forearm comes in from the left-bottom (the +z side of the door, screen-left)
-  pen.rot = [ang, cx, cy];
-  pen.stroke([[-40, 430], [90, 350], [196, 300]], 70, sleeve);
-  pen.stroke([[160, 312], [200, 296]], 74, "#3c5f46");      // cuff
-  pen.poly([[196, 262], [250, 246], [286, 262], [292, 292], [250, 312], [204, 312]], skin, 10);   // back of the hand
-  pen.stroke([[258, 252], [292, 250], [318, 256]], 22, skin); pen.stroke([[258, 270], [296, 268], [320, 270]], 20, skin);   // fingers reaching the lever
-  pen.stroke([[250, 300], [286, 300], [312, 288]], 22, skin);                                                               // thumb under it
-  pen.dot(cx + 28, cy + 4, 6, INKC);
-  void fall;
+/** an ink-drawn forearm in a green cardigan cuff and a hand pinching the thumb-turn; the card is 512 logical px for 0.5 m, lock at its centre */
+const drawHand = (pen: Pen, ang: number, _fall: number) => {
+  const skin = "#f5c9a0", sleeve = "#4f7a5a", cuff = "#3c5f46";
+  pen.ol = 7;
+  pen.rot = [ang, 256, 256, -110, -40];
+  pen.line([[40, 500], [120, 420], [190, 340]], sleeve, 96);
+  pen.line([[168, 362], [204, 326]], cuff, 104);
+  pen.poly([[196, 322], [222, 276], [262, 250], [300, 262], [306, 296], [270, 330], [226, 352]], skin);
+  pen.line([[268, 262], [292, 246], [312, 244]], skin, 26);
+  pen.line([[276, 284], [304, 276], [322, 276]], skin, 24);
+  pen.line([[258, 322], [286, 316], [306, 296]], skin, 26);
 };

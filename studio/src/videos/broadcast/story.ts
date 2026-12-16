@@ -30,10 +30,10 @@ export const wordAt = (line: string, word: string, edge: "s" | "e" = "s") => {
 /** road |x| < 3.0. Nell's house on the +x side: front wall at x = 4.6, one open room behind it (x 4.6..13, z -4.4..4.4). */
 export const X0 = 4.6;
 export const ROOM = { x0: 4.6, x1: 13.0, z0: -4.4, z1: 4.4, h: 2.7, floor: 0.16 };
-export const DOOR = { z0: 2.45, z1: 3.35, h: 2.1, pane: { z0: 2.52, z1: 3.28, y0: 1.05, y1: 2.0 } };   // a clear glass pane in the door itself
+export const DOOR = { z0: 2.45, z1: 3.35, h: 2.1, pane: { z0: 2.74, z1: 3.30, y0: 1.05, y1: 2.0 } };   // a clear glass pane in the door itself
 export const WINDOW = { z0: -3.8, z1: -0.9, y0: 0.85, y1: 2.25 };
 export const LOCK: V3 = [4.69, 1.25, 2.62];
-export const STEP: V3 = [3.75, 0, 2.9];          // where Easton stands to knock: square in front of the door
+export const STEP: V3 = [3.75, 0, 3.02];          // where Easton stands to knock: square in front of the door
 export const LANTERN: V3 = [4.0, 2.05, 2.45];    // the porch lantern, hung low beside the step
 export const T12 = { x: -4.9, z0: -1.5, z1: 6.5, door: 2.9 };   // number twelve, across the road: two floors, door at z = 2.9
 export const T12_DOOR: V3 = [-4.15, 0, 2.9];
@@ -86,7 +86,7 @@ export const SHOTS: ShotDef[] = [
   S(11, "knocks", A("knock1") - 0.25, "dim", "hall", 7, "the door in the dark; three knocks, sound only, 1.6 s",
     [A("knock1") - 0.25, c([7.5, 1.2, 2.9], [4.65, 1.1, 2.9], 44)], [A("easton1") - 0.05, c([6.7, 1.2, 2.9], [4.65, 1.1, 2.9], 40)]),
   S(12, "gap", A("easton1") - 0.05, "dim", "hall", 4, "low on the door: the gap at its foot, his shadow in it",
-    [A("easton1") - 0.05, c([5.95, 0.3, 3.0], [4.66, 0.1, 2.9], 36)], [A("nell_3") - 0.1, c([5.6, 0.26, 2.95], [4.66, 0.08, 2.9], 34)]),
+    [A("easton1") - 0.05, c([5.95, 0.36, 3.0], [4.66, 0.19, 2.9], 36)], [A("nell_3") - 0.1, c([5.6, 0.33, 2.95], [4.66, 0.19, 2.9], 34)]),
   S(13, "frozen", A("nell_3") - 0.1, "alert", "hall", 6, "Nell and Dad frozen in the hall",
     [A("nell_3") - 0.1, c([5.75, 1.3, -0.9], [5.75, 1.0, 2.9], 54)], [A("easton2") - 0.1, c([5.75, 1.3, -0.6], [5.75, 1.0, 2.9], 52)]),
   S(14, "hand", A("easton2") - 0.1, "dim", "hall", 5, "Dad's hand back on the lock; it does not turn; creep in",
@@ -98,9 +98,9 @@ export const SHOTS: ShotDef[] = [
   S(17, "backing", A("nell_4") - 0.2, "alert", "hall", 6, "Dad pulls Nell back by the shoulder; the door recedes",
     [A("nell_4") - 0.2, c([7.7, 1.5, 2.55], [5.7, 1.2, 2.55], 66)], [le("nell_4") - 0.05, c([9.1, 1.55, 2.55], [7.0, 1.2, 2.55], 66)]),
   S(18, "glass", le("nell_4") - 0.05, "tvfront", "out", 6, "Easton on the step through the glass, lit by the TV behind us",
-    [le("nell_4") - 0.05, c([5.95, 1.5, 2.9], [3.75, 1.2, 2.9], 48)], [A("nell_5") - 0.05, c([5.8, 1.5, 2.9], [3.75, 1.2, 2.9], 46)]),
+    [le("nell_4") - 0.05, c([5.95, 1.5, 3.02], [3.75, 1.2, 3.02], 48)], [A("nell_5") - 0.05, c([5.8, 1.5, 3.02], [3.75, 1.2, 3.02], 46)]),
   S(19, "midknock", A("nell_5") - 0.05, "tvfront", "out", 6, "his arm is raised; it stays raised; then he turns",
-    [A("nell_5") - 0.05, c([5.8, 1.5, 2.9], [3.75, 1.2, 2.9], 46)], [A("cross") - 0.1, c([5.65, 1.5, 2.9], [3.75, 1.2, 2.9], 44)]),
+    [A("nell_5") - 0.05, c([5.8, 1.5, 3.02], [3.75, 1.2, 3.02], 46)], [A("cross") - 0.1, c([5.65, 1.5, 3.02], [3.75, 1.2, 3.02], 44)]),
   S(20, "leaves", A("cross") - 0.1, "night", "out", 5, "he crosses the road in the dark; hold on the empty step",
     [A("cross") - 0.1, c([5.65, 1.5, 2.9], [2.2, 1.2, 3.0], 44)], [A("t12open") - 0.3, c([5.5, 1.5, 2.9], [-1.0, 1.1, 3.0], 40)]),
   S(21, "twelve_opens", A("nell_6") - 0.05, "night", "out", 6, "number twelve's door opens: warm light; he steps in; it closes",
