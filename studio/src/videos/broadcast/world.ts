@@ -116,7 +116,7 @@ const walker = (who: Who, w: typeof EASTON_WALK, t: number, stepLen: number, exp
   return { kid: who, p: a.p, view: "auto", heading: a.dir, dist: a.dist, stepLen, fo: { mode: "march", expr, lift: 55 }, so: { mode: "march", expr } };
 };
 const sofaPose = (who: Who, x: number, t: number, expr: Expr, extra: Partial<FrontOpts> = {}): Pose => ({
-  kid: who, p: [x, ROOM.floor + 0.02, SOFA.z - 0.05], view: "front", noBlob: true, fo: { mode: "sit", expr, look: 0.7, ...extra },
+  kid: who, p: [x, ROOM.floor + 0.15, SOFA.z - 0.37], view: "front", noBlob: true, fo: { mode: "sit", expr, look: 0.7, ...extra },
 });
 /** who stands where, per shot */
 const castFor = (shot: string, t: number): Pose[] => {
@@ -142,7 +142,7 @@ const castFor = (shot: string, t: number): Pose[] => {
       const a = smooth((t - turn) / 0.55) * Math.PI;                 // 0 = facing the house, pi = back to us, facing the road
       const heading: [number, number] = [Math.cos(a), Math.sin(a) * 0.9];
       return [{ kid: "easton", p: STEP, view: a > 0.05 ? "auto" : "front", heading: a > 0.05 ? heading : undefined,
-        fo: { mode: "stand", expr: t < ls("easton1") + 1 ? "neutral" : "nervous", wave: a > 1.2 ? undefined : q2(tap), look: a > 0.05 ? -0.6 * Math.sin(a) : 0 }, so: { mode: "stand", expr: "nervous" } }];
+        fo: { mode: "stand", expr: t >= ls("stopped") ? "flat" : t < ls("easton1") + 1 ? "neutral" : "nervous", wave: a > 1.2 ? undefined : q2(tap), look: a > 0.05 ? -0.6 * Math.sin(a) : 0 }, so: { mode: "stand", expr: t >= ls("stopped") ? "flat" : "nervous" } }];
     }
     case "leaves": case "twelve_opens": {
       const w = EASTON_WALK, a = walkAt(w, t);
@@ -342,9 +342,9 @@ export class BroadcastWorld {
     // sofa facing the TV (-z), rug, TV unit, bookcase, picture frames
     const sofa = lam("bcsofa", () => ({ color: "#b0646f" })), sofaD = lam("bcsofaD", () => ({ color: "#8a4a56" }));
     const sx0 = SOFA.x - 1.9, sx1 = SOFA.x + 1.9;
-    b.add(boxGeo(V(sx0, floor, SOFA.z - 0.3), V(sx1, floor + 0.42, SOFA.z + 0.55)), sofa);                       // seat
-    b.add(boxGeo(V(sx0, floor + 0.42, SOFA.z + 0.35), V(sx1, floor + 1.0, SOFA.z + 0.6)), sofaD);               // back
-    for (const x of [sx0 - 0.12, sx1 - 0.0]) b.add(boxGeo(V(x, floor, SOFA.z - 0.3), V(x + 0.12, floor + 0.62, SOFA.z + 0.6)), sofaD);   // arms
+    b.add(boxGeo(V(sx0, floor, SOFA.z - 0.3), V(sx1, floor + 0.25, SOFA.z + 0.55)), sofa);                       // seat
+    b.add(boxGeo(V(sx0, floor + 0.25, SOFA.z + 0.35), V(sx1, floor + 0.95, SOFA.z + 0.6)), sofaD);               // back
+    for (const x of [sx0 - 0.12, sx1 - 0.0]) b.add(boxGeo(V(x, floor, SOFA.z - 0.3), V(x + 0.12, floor + 0.5, SOFA.z + 0.6)), sofaD);   // arms
     b.add(quad(V(SOFA.x - 2.6, floor + 0.01, SOFA.z - 2.8), V(SOFA.x + 2.6, floor + 0.01, SOFA.z - 2.8), V(SOFA.x + 2.6, floor + 0.01, SOFA.z + 0.8), V(SOFA.x - 2.6, floor + 0.01, SOFA.z + 0.8)), lam("bcrug", () => ({ color: "#3f4a6a" })));
     b.add(boxGeo(V(7.8, floor, z0), V(10.3, 0.55, z0 + 0.5)), lam("bctvunit", () => ({ color: "#4a3a30" })));
     b.add(boxGeo(V(8.1, 0.55, z0 + 0.12), V(9.9, 1.4, z0 + 0.22)), lam("bctv", () => ({ color: "#15161c" })));

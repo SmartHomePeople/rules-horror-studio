@@ -1,12 +1,10 @@
 {
  "_doc": "broadcast ep01. Facts are what reaches the household (and the audience); events act on them. Written alongside the storyboard (phase 4) and checked against the real voice timings with tools: python3 skills/animated-short-studio/scripts/continuity_map.py episodes/broadcast/ep01/continuity.json --timing studio/src/videos/broadcast/timing.json",
  "facts": {
-  "early_broadcast": "the household received the broadcast ten minutes before anyone else on Halloway Road (clue 1)",
   "threat": "an unidentified threat has been reported in the area",
   "rule_lock": "lock all doors and windows",
   "rule_lights": "turn off all exterior lights",
   "rule_name": "do not respond to anyone calling your name from outside",
-  "rule_admit": "admit no one, including persons known to you",
   "why_lights": "nell's question: why does it want the lights off? (clue 2)",
   "caller": "someone is knocking at the front door",
   "easton_id": "the caller says he is Alan Easton from number nine",
@@ -20,14 +18,15 @@
   "nothing_came": "nothing came for number twelve: the dark house is untouched (clue 3, second half)",
   "bell_empty": "the doorbell rang and the camera shows an empty step",
   "bell_again": "it rang again",
-  "easton_on_cam": "Easton is on the camera feed looking into the lens"
+  "easton_on_cam": "Easton is on the camera feed looking into the lens",
+  "tv_interrupted": "the family was watching TV when the screen changed to an emergency broadcast"
  },
  "events": [
   {
    "id": "nell_h1",
    "actor": "nell",
    "delivers": [
-    "early_broadcast"
+    "tv_interrupted"
    ],
    "to": [
     "*"
@@ -73,13 +72,6 @@
    "actor": "broadcast",
    "delivers": [
     "rule_name"
-   ]
-  },
-  {
-   "id": "bc6",
-   "actor": "broadcast",
-   "delivers": [
-    "rule_admit"
    ]
   },
   {
@@ -133,8 +125,7 @@
    "id": "hesitate",
    "actor": "dad",
    "requires": [
-    "easton_known",
-    "rule_admit"
+    "easton_known"
    ]
   },
   {
@@ -150,9 +141,7 @@
   {
    "id": "bc7",
    "actor": "broadcast",
-   "requires": [
-    "rule_admit"
-   ],
+   "requires": [],
    "delivers": [
     "imitate"
    ]
@@ -279,11 +268,10 @@
    "requires": [
     "nothing_came",
     "easton_on_cam",
-    "rule_admit",
     "easton_known",
     "imitate",
     "why_lights",
-    "early_broadcast"
+    "tv_interrupted"
    ]
   }
  ]

@@ -90,7 +90,6 @@ type Screen = { line: string; head: string; tone: "red" | "amber"; sub?: string;
 const SCREENS: Record<string, Screen> = {
   screen_bc1: { line: "bc1", head: "EMERGENCY BROADCAST", tone: "red", sub: "ALL STATIONS  ·  ALL CHANNELS" },
   screen_bc5: { line: "bc5", head: "EMERGENCY BROADCAST", tone: "red", sub: "ALL STATIONS  ·  ALL CHANNELS" },
-  screen_bc6: { line: "bc6", head: "EMERGENCY BROADCAST", tone: "red", sub: "ALL STATIONS  ·  ALL CHANNELS", emph: "Including" },
   screen_bc7: { line: "bc7", head: "BROADCAST UPDATE", tone: "amber", sub: "ALL STATIONS  ·  ALL CHANNELS" },
   screen_bc8: { line: "bc8", head: "EMERGENCY BROADCAST", tone: "red", sub: "12 HALLOWAY ROAD" },
 };
@@ -99,7 +98,7 @@ const TvScreen: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, f
   const t0 = S.t0, age = t - t0, tone = sc.tone === "red" ? { bar: "#c4202c", ink: "#fff", glow: "rgba(255,60,70,0.35)" } : { bar: "#e9a416", ink: "#1a1204", glow: "rgba(255,190,60,0.3)" };
   const words = spoken(sc.line, t), all = lineText(sc.line);
   const k = interpolate(age, [0, 0.18], [0, 1], { extrapolateRight: "clamp" });
-  const creep = 1 + 0.1 * clamp(age / Math.max(1.5, le(sc.line) - t0 + 0.8)) + (S.id === "screen_bc6" ? 0.05 * clamp((t - ls("bc6")) / 4) : 0);
+  const creep = 1 + 0.1 * clamp(age / Math.max(1.5, le(sc.line) - t0 + 0.8));
   const glitch = 6 * Math.sin(t * 1.3);
   const whip = age < 0.13 ? (1 - age / 0.13) : 0;
   // the text, split so the emphasised phrase can take its own line
@@ -184,9 +183,9 @@ const PhoneFeed: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, 
   const S = SHOTS[shot], age = t - S.t0;
   const appear = ls("appear"), man = t >= appear ? 1 : 0;
   const burst = t >= appear - 0.07 && t < appear + 0.13 ? 1 : 0;     // the feed tears for a moment as he arrives
-  const push = shot === 28 ? clamp((t - appear) / (ls("vote") - appear)) : 0;       // 0 until the reveal, then in on the lens until only grain is left
+  const sid = SHOTS[shot].id, push = sid === "reveal" ? clamp((t - appear) / (ls("vote") - appear)) : 0;       // 0 until the reveal, then in on the lens until only grain is left
   const scale = 1 + 5.2 * (push * push * (3 - 2 * push)), grainK = 0.25 + 0.75 * push;
-  const bellT = t - ls("bell2"), ring = shot === 27 && bellT > -0.1 && bellT < 0.9 ? Math.sin(bellT * 38) * 8 * (1 - clamp(bellT)) : 0;
+  const bellT = t - ls("bell2"), ring = sid === "feed_again" && bellT > -0.1 && bellT < 0.9 ? Math.sin(bellT * 38) * 8 * (1 - clamp(bellT)) : 0;
   const stamp = `10:${String(27 + Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(40 + (t % 60))).padStart(2, "0")}`;
   const intro = clamp(age / 0.18);
   return (
@@ -216,7 +215,7 @@ const PhoneFeed: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, 
             <div style={{ width: 190, height: 190, borderRadius: 95, background: "#1d2233", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 40, fontWeight: 700 }}>Lights</div>
           </div>
           {/* the bell: a banner that drops in with a buzz while it rings */}
-          {(shot === 26 || shot === 27) && ((t >= ls("bell1") && t < ls("bell1") + 1.0) || (t >= ls("bell2") && t < ls("bell2") + 1.2)) && (
+          {(sid === "feed_empty" || sid === "feed_again") && ((t >= ls("bell1") && t < ls("bell1") + 1.0) || (t >= ls("bell2") && t < ls("bell2") + 1.2)) && (
             <div style={{ position: "absolute", left: 40, right: 40, top: 96 + ring, background: "rgba(246,246,250,0.96)", borderRadius: 44, padding: "26px 34px", display: "flex", gap: 24, alignItems: "center", boxShadow: "0 24px 60px rgba(0,0,0,0.5)" }}>
               <div style={{ width: 88, height: 88, borderRadius: 22, background: "linear-gradient(#5aa0ff,#2f6fe0)", flexShrink: 0 }} />
               <div style={{ fontFamily: UI }}><div style={{ fontSize: 34, color: "#6d6f7a" }}>DOORBELL · now</div><div style={{ fontSize: 46, fontWeight: 800, color: "#15161c" }}>Someone is at your door</div></div>
@@ -247,9 +246,10 @@ const VoteCard: React.FC<{ t: number }> = ({ t }) => {
   const t0 = ls("vote");
   if (t < t0) return null;
   const k = (d: number) => interpolate(t, [t0 + d, t0 + d + 0.35], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const card = (letter: string, head: string, sub: string) => (
+  const kAt = (ts: number) => interpolate(t, [ts, ts + 0.22], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const card = (letter: string, head: string, sub: string, ka: number) => (
     <div style={{ width: 470, height: 720, boxSizing: "border-box", background: "rgba(14,18,34,0.92)", border: "6px solid #f2f4ff", borderRadius: 34, padding: "44px 36px", display: "flex", flexDirection: "column", alignItems: "center", textAlign: "center",
-      opacity: k(0.5), transform: `translateY(${(1 - k(0.5)) * 40}px)`, boxShadow: "0 18px 50px rgba(0,0,0,0.55)" }}>
+      opacity: ka, transform: `translateY(${(1 - ka) * 40}px)`, boxShadow: "0 18px 50px rgba(0,0,0,0.55)" }}>
       <div style={{ fontFamily: FONT, fontSize: 190, color: "#fff", lineHeight: 1, textShadow: outline(5) }}>{letter}</div>
       <div style={{ fontFamily: FONT, fontSize: 64, color: "#fff", lineHeight: 1.08, marginTop: 40, textShadow: outline(4) }}>{head}</div>
       <div style={{ fontFamily: UI, fontWeight: 700, fontSize: 44, color: "#dfe5ff", lineHeight: 1.25, marginTop: 36 }}>{sub}</div>
@@ -260,10 +260,10 @@ const VoteCard: React.FC<{ t: number }> = ({ t }) => {
       <div style={{ width: 1000, transform: `scale(${1 + 0.035 * clamp((t - t0) / 8)}) translateY(${-14 * clamp((t - t0) / 8)}px)`, transformOrigin: "50% 40%" }}>
         <div style={{ fontFamily: FONT, fontSize: 82, color: "#fff", textAlign: "center", textShadow: outline(6), opacity: k(0), marginBottom: 56 }}>WHAT SHOULD THEY DO?</div>
         <div style={{ display: "flex", justifyContent: "space-between" }}>
-          {card("A", "OPEN THE DOOR", "Let him in, despite the broadcast.")}
-          {card("B", "KEEP THE DOOR CLOSED", "Follow the broadcast and refuse him.")}
+          {card("A", "OPEN THE DOOR", "Let him in.", kAt(ls("optA")))}
+          {card("B", "KEEP THE DOOR CLOSED", "Follow the broadcast.", kAt(ls("optB")))}
         </div>
-        <div style={{ fontFamily: FONT, fontSize: 52, color: "#fff", textAlign: "center", textShadow: outline(5), opacity: k(1.2), marginTop: 64 }}>COMMENT A OR B</div>
+        <div style={{ fontFamily: FONT, fontSize: 52, color: "#fff", textAlign: "center", textShadow: outline(5), opacity: kAt(ls("optB") + 1.4), marginTop: 64 }}>COMMENT A OR B</div>
       </div>
     </AbsoluteFill>
   );

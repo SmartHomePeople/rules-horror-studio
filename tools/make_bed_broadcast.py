@@ -97,12 +97,18 @@ n = int(1.6 * SR); t_ = np.arange(n) / SR
 hum = (np.sin(2 * np.pi * 120 * t_) + 0.3 * np.sin(2 * np.pi * 240 * t_)) * np.clip((1.6 - t_) / 1.4, 0, 1) * 0.14
 put(sfx, hum, s("lights_f2") - 0.6, db(-26), -0.45)
 # the doorbell on the phone: a two-note chime and a buzz, the second a little louder
-def chime(): return tone(midi(88), 0.9, ((1, 1), (2.4, 0.25)), 0.002, 0.25) + np.concatenate([np.zeros(int(0.11 * SR)), tone(midi(93), 0.8, ((1, 1), (2.4, 0.2)), 0.002, 0.3)])[: int(0.9 * SR)]
-def buzz(dur=0.5):
-    n = int(dur * SR); t_ = np.arange(n) / SR; on = ((t_ % 0.25) < 0.17).astype(float)
-    return lp((np.sin(2 * np.pi * 172 * t_) + 0.15 * np.sign(np.sin(2 * np.pi * 86 * t_))) * on, 2200) * 0.7
-put(sfx, chime(), s("bell1"), db(-17), 0.35); put(sfx, buzz(), s("bell1") - 0.02, db(-21), 0.35)
-put(sfx, chime(), s("bell2"), db(-15), 0.35); put(sfx, buzz(), s("bell2") - 0.02, db(-19), 0.35)
+def bellnote(f, dur=1.3):
+    n = int(dur * SR); t_ = np.arange(n) / SR
+    parts = [(1.0, 1.0, 0.55), (2.0, 0.45, 0.4), (2.76, 0.3, 0.25), (4.1, 0.15, 0.15), (5.4, 0.08, 0.1)]   # struck-tube partials, upper ones die first
+    x = sum(g * np.sin(2 * np.pi * f * k * t_ + 0.3 * k) * np.exp(-t_ / (r * dur / 1.6)) for k, g, r in parts)
+    x += 0.5 * np.sin(2 * np.pi * f * 1.004 * t_) * np.exp(-t_ / 0.35)                                          # a slow beat in the ring
+    return x * np.clip(t_ / 0.002, 0, 1) + 0.25 * lp(rng.standard_normal(n), 6000) * np.exp(-t_ / 0.012)           # and the strike
+def doorbell():   # a plain two-note ding-dong: E5 then C5 (a falling major sixth is the classic chime)
+    d = np.zeros(int(2.4 * SR)); a = bellnote(659.3, 1.3); b = bellnote(523.3, 1.6)
+    d[: len(a)] += a; d[int(0.55 * SR): int(0.55 * SR) + len(b)] += 0.9 * b
+    return reverb(d, 0.7, 0.18)
+put(sfx, doorbell(), s("bell1"), db(-9), 0.3)
+put(sfx, doorbell(), s("bell2"), db(-9), 0.3)
 # the reveal: a hard low hit, grain noise swelling to the vote
 ap = s("appear"); n = int(3.0 * SR); t_ = np.arange(n) / SR
 imp = np.sin(2 * np.pi * np.cumsum(52 * np.exp(-t_ / 0.5) + 30) / SR) * np.exp(-t_ / 1.0) + 0.5 * lp(rng.standard_normal(n), 400) * np.exp(-t_ / 0.25)

@@ -2,176 +2,176 @@
  {
   "id": "nell_h1",
   "s": 0.3,
-  "e": 3.184,
+  "e": 3.988,
   "voice": "bf_emma",
-  "text": "Our house got the emergency broadcast ten minutes early."
- },
- {
-  "id": "nell_h2",
-  "s": 3.434,
-  "e": 5.674,
-  "voice": "bf_emma",
-  "text": "Nobody else on Halloway Road had it yet."
+  "text": "We were watching TV when the screen changed to an emergency broadcast."
  },
  {
   "id": "bc1",
-  "s": 6.124,
-  "e": 9.306,
+  "s": 4.488,
+  "e": 7.676,
   "voice": "am_michael",
   "text": "This is an emergency broadcast. Remain indoors."
  },
  {
   "id": "bc2",
-  "s": 9.505,
-  "e": 12.83,
+  "s": 7.876,
+  "e": 11.2,
   "voice": "am_michael",
   "text": "An unidentified threat has been reported in your area."
  },
  {
   "id": "bc3",
-  "s": 13.13,
-  "e": 14.815,
+  "s": 11.501,
+  "e": 13.188,
   "voice": "am_michael",
   "text": "Lock all doors and windows."
  },
  {
   "id": "bc4",
-  "s": 15.065,
-  "e": 16.822,
+  "s": 13.438,
+  "e": 15.194,
   "voice": "am_michael",
   "text": "Turn off all exterior lights."
  },
  {
   "id": "bc5",
-  "s": 17.122,
-  "e": 20.065,
+  "s": 15.494,
+  "e": 18.435,
   "voice": "am_michael",
   "text": "Do not respond to anyone calling your name from outside."
  },
  {
-  "id": "bc6",
-  "s": 20.315,
-  "e": 24.37,
-  "voice": "am_michael",
-  "text": "Do not admit any person to your home. Including persons known to you."
- },
- {
   "id": "nell_d1",
-  "s": 24.87,
-  "e": 26.369,
+  "s": 18.685,
+  "e": 20.184,
   "voice": "bf_emma",
   "text": "Why does it want the lights off?"
  },
  {
   "id": "dad_d1",
-  "s": 26.719,
-  "e": 29.242,
+  "s": 20.534,
+  "e": 23.057,
   "voice": "bm_george",
   "text": "It's a warning, Nell. It doesn't want anything."
  },
  {
   "id": "easton1",
-  "s": 30.942,
-  "e": 34.575,
+  "s": 24.757,
+  "e": 28.39,
   "voice": "bm_lewis",
   "text": "It's Alan Easton. From number nine. Please, open the door."
  },
  {
   "id": "nell_3",
-  "s": 34.825,
-  "e": 37.066,
+  "s": 28.64,
+  "e": 30.88,
   "voice": "bf_emma",
   "text": "Mr Easton fixed our fence last summer."
  },
  {
   "id": "easton2",
-  "s": 37.366,
-  "e": 39.567,
+  "s": 31.18,
+  "e": 33.381,
   "voice": "bm_lewis",
   "text": "I know what it's telling you. It's lying."
  },
  {
   "id": "easton3",
-  "s": 39.917,
-  "e": 41.409,
+  "s": 33.731,
+  "e": 35.223,
   "voice": "bm_lewis",
   "text": "Don't make me stand out here."
  },
  {
   "id": "bc7",
-  "s": 41.809,
-  "e": 47.338,
+  "s": 35.623,
+  "e": 41.151,
   "voice": "am_michael",
   "text": "Advisory. Subjects outside may imitate familiar voices and faces to gain entry."
  },
  {
   "id": "nell_4",
-  "s": 47.638,
-  "e": 49.169,
+  "s": 41.451,
+  "e": 42.982,
   "voice": "bf_emma",
   "text": "We watched him through the glass."
  },
  {
   "id": "nell_5",
-  "s": 50.469,
-  "e": 52.725,
+  "s": 44.282,
+  "e": 46.538,
   "voice": "bf_emma",
   "text": "He stopped mid-knock. Like something called him."
  },
  {
   "id": "nell_6",
-  "s": 56.125,
-  "e": 58.123,
+  "s": 49.938,
+  "e": 51.936,
   "voice": "bf_emma",
   "text": "Number twelve opened their door for him."
  },
  {
   "id": "bc8",
-  "s": 59.023,
-  "e": 61.804,
+  "s": 52.836,
+  "e": 55.617,
   "voice": "am_michael",
   "text": "A residence has violated the safety protocol."
  },
  {
   "id": "nell_7",
-  "s": 62.604,
-  "e": 64.656,
+  "s": 56.417,
+  "e": 58.469,
   "voice": "bf_emma",
   "text": "Then their lights went out. All at once."
  },
  {
   "id": "dad_d2",
-  "s": 64.956,
-  "e": 67.186,
+  "s": 58.769,
+  "e": 60.999,
   "voice": "bm_george",
   "text": "That's what happens when you don't listen."
  },
  {
   "id": "nell_9",
-  "s": 67.686,
-  "e": 68.969,
+  "s": 61.499,
+  "e": 62.782,
   "voice": "bf_emma",
   "text": "But nothing came for them."
  },
  {
   "id": "nell_10",
-  "s": 70.569,
-  "e": 72.824,
+  "s": 64.382,
+  "e": 66.636,
   "voice": "bf_emma",
   "text": "Dad checked the camera. The step was empty."
  },
  {
   "id": "nell_11",
-  "s": 73.824,
-  "e": 74.859,
+  "s": 67.636,
+  "e": 68.672,
   "voice": "bf_emma",
   "text": "It rang again."
  },
  {
   "id": "nell_12",
-  "s": 75.359,
-  "e": 76.722,
+  "s": 69.172,
+  "e": 70.529,
   "voice": "bf_emma",
   "text": "And this time he was there."
+ },
+ {
+  "id": "opt_a",
+  "s": 71.729,
+  "e": 72.909,
+  "voice": "bf_emma",
+  "text": "[A](/\u02c8e\u026a/). Open the door and let him in."
+ },
+ {
+  "id": "opt_b",
+  "s": 73.009,
+  "e": 74.669,
+  "voice": "bf_emma",
+  "text": "[B](/\u02c8bi\u02d0/). Keep the door closed and follow the broadcast."
  }
 ]

@@ -82,14 +82,14 @@ need the numeric framing pass and 0.5-scale stills on the Mac. Do not treat thes
 
 | # | Beat | Shot intent | Line |
 |---|---|---|---|
-| 1 | Hook | Television light on a dark living-room ceiling. Push in slowly. We do not see the screen yet. | `nell_h1` "Our house got the emergency broadcast ten minutes early." |
-| 2 | | Wide: the family on the sofa, lit only by the film they are watching. Arlo asleep. | `nell_h2` "Nobody else on Halloway Road had it yet." |
+| 1 | Hook | Television light on a dark living-room ceiling, then the TV itself (the film is on). | `nell_h1` "We were watching TV when the screen changed to an emergency broadcast." |
+| 2 | | Wide: the family on the sofa, lit only by the film they are watching. Arlo asleep. | (continues `nell_h1`, then the screen cuts to the broadcast) |
 | 3 | Broadcast cuts in | Hard cut to the screen filling frame. The film is gone. Banner bar. | `bc1` "This is an emergency broadcast. Remain indoors." |
 | 4 | | Nell and Dad lit by the new, harder light. Their faces change colour. | `bc2` "An unidentified threat has been reported in your area." |
 | 5 | Rule 1 | Cut to the front door. Dad's hand turns the deadbolt. Camera on the lock, not on him. | `bc3` "Lock all doors and windows." |
 | 6 | Rule 2 | Porch light through the window glass — then out. The street goes black. | `bc4` "Turn off all exterior lights." |
 | 7 | Rule 3 | Back to the screen. Hold. | `bc5` "Do not respond to anyone calling your name from outside." |
-| 8 | The extra warning | Tighter on the screen. | `bc6` "Do not admit any person to your home. Including persons known to you." |
+| 8 | ~~The extra warning~~ | **REMOVED by the owner**: the "do not admit any person to your home. Including persons known to you." rule is cut from the script, the voice and the scenes. | — |
 | 9 | **Clue 2** | Nell at the dark window, her reflection in it. | `nell_d1` "Why does it want the lights off?" |
 | 10 | | Dad, not looking at her, still watching the TV. | `dad_d1` "It's a warning, Nell. It doesn't want anything." |
 | 11 | Knocking | Door in the dark. Three knocks. Nobody speaks over them. **Sound only — hold 1.6 s.** | — |
@@ -120,8 +120,8 @@ WHAT SHOULD THEY DO?
 
    A                          B
    OPEN THE DOOR              KEEP THE DOOR CLOSED
-   Let him in, despite        Follow the broadcast
-   the broadcast.             and refuse him.
+   Let him in.                Follow the broadcast
+   (the vote is also NARRATED, fast, in Nell's voice: `opt_a` "A. Open the door and let him in." `opt_b` "B. Keep the door closed and follow the broadcast." each card appears as it is spoken)
 ```
 
 Equal weight. A on the left. No tick, no highlight, no implied answer.
