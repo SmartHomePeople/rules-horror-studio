@@ -32,8 +32,16 @@ python3 $S/reference_study.py study/all $VIDS --width 240 --sheets
 echo "== every-frame pass on v1"
 python3 $S/qa_video.py refs/video/v1.mp4 study/v1 --sheets --width 200
 
-# sheets out of the tracked tree, zipped for easy upload
-find study -name 'sheet_*.jpg' -exec mv {} refs/sheets/ \; 2>/dev/null || true
+# sheets out of the tracked tree, zipped for easy upload.
+# Keep each source's sheets in its own folder -- a flat move collides on identical
+# filenames and silently loses every set but the last.
+for d in study/*/; do
+  n=$(basename "$d")
+  if ls "$d"sheet_*.jpg >/dev/null 2>&1; then
+    mkdir -p "refs/sheets/$n"
+    mv "$d"sheet_*.jpg "refs/sheets/$n/"
+  fi
+done
 rm -f refs/sheets.zip && (cd refs && zip -qr sheets.zip sheets)
 
 echo
