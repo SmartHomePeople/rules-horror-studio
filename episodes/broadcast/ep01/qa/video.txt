@@ -7,7 +7,7 @@ DECODED 2581 frames at 180x320 (86.03 s of frames)
 HARD CUTS (unplanned) 6: 0:52.80(f1584), 0:52.93(f1588), 1:13.40(f2202), 1:14.60(f2238), 1:15.87(f2276), 1:16.07(f2282)
 FAST/TRANSITION RUNS (decorrelated >2 f -- crossfade, flash or whip, NOT cuts) 5
   0:06.10-0:06.20 (3 f)
-  0:17.00-0:17.17 (5 f)
+  0:17.00-0:17.20 (6 f)
   0:20.23-0:20.37 (4 f)
   0:41.57-0:41.77 (6 f)
   0:58.90-0:59.07 (5 f)
@@ -16,127 +16,127 @@ FROZEN RUNS (>=12 f with no change) 0
 ONE-FRAME ANOMALIES 0
 
 == IMAGE ==
-LUMA mean 0.219 (min 0.056 @1:18.30, max 0.480 @0:02.30)
-CONTRAST (std) mean 0.202; p2 0.034; p98 0.746
-SATURATION mean 0.502 (min 0.255, max 0.793)
+LUMA mean 0.229 (min 0.054 @1:18.30, max 0.563 @0:01.73)
+CONTRAST (std) mean 0.213; p2 0.031; p98 0.794
+SATURATION mean 0.497 (min 0.253, max 0.776)
 NEAR-BLACK frames 0
 BLOWN frames 0
 SHADOW CRUSH (>25% of frame under 2% luma) 0 frames
 HIGHLIGHT CLIP (>12% of frame over 98% luma) 0 frames
-LUMA FLICKER (sign-reversing frame to frame) 35 frames
-  0:25.40 (f762) amplitude 0.0065
-  0:25.70 (f771) amplitude 0.0046
+LUMA FLICKER (sign-reversing frame to frame) 33 frames
+  0:25.40 (f762) amplitude 0.0064
+  0:25.70 (f771) amplitude 0.0047
   0:25.73 (f772) amplitude 0.0054
-  0:26.07 (f782) amplitude 0.0046
+  0:26.07 (f782) amplitude 0.0047
   0:26.10 (f783) amplitude 0.0042
-  0:26.27 (f788) amplitude 0.0066
+  0:26.27 (f788) amplitude 0.0065
   0:39.70 (f1191) amplitude 0.0055
-  0:39.73 (f1192) amplitude 0.0060
-  0:39.77 (f1193) amplitude 0.0040
+  0:39.73 (f1192) amplitude 0.0059
+  0:39.87 (f1196) amplitude 0.0042
   0:40.03 (f1201) amplitude 0.0060
-  0:40.07 (f1202) amplitude 0.0047
-  0:40.33 (f1210) amplitude 0.0049
+  0:40.07 (f1202) amplitude 0.0049
   0:40.43 (f1213) amplitude 0.0081
-  0:40.47 (f1214) amplitude 0.0042
-  0:40.50 (f1215) amplitude 0.0042
-  0:40.73 (f1222) amplitude 0.0081
-  0:40.77 (f1223) amplitude 0.0080
-  0:40.83 (f1225) amplitude 0.0040
-  0:40.90 (f1227) amplitude 0.0046
-  0:41.03 (f1231) amplitude 0.0056
-  0:47.60 (f1428) amplitude 0.0054
+  0:40.47 (f1214) amplitude 0.0043
+  0:40.50 (f1215) amplitude 0.0043
+  0:40.73 (f1222) amplitude 0.0079
+  0:40.77 (f1223) amplitude 0.0072
+  0:40.90 (f1227) amplitude 0.0047
+  0:41.03 (f1231) amplitude 0.0054
+  0:47.60 (f1428) amplitude 0.0053
   0:47.63 (f1429) amplitude 0.0097
   0:47.67 (f1430) amplitude 0.0048
   0:47.77 (f1433) amplitude 0.0049
   0:48.53 (f1456) amplitude 0.0058
+  0:48.63 (f1459) amplitude 0.0066
+  0:51.57 (f1547) amplitude 0.0041
 
 == CAMERA ==
-MOTION MIX still 1518 (59%), drift 679 (26%), glide 263 (10%), snap 68 (3%), fast 23 (1%), cut 29 (1%)
+MOTION MIX still 1549 (60%), drift 656 (25%), glide 250 (10%), snap 72 (3%), fast 24 (1%), cut 29 (1%)
   measured at 180 px wide; 1 px here = 6.0 px at output
-  camera is moving in 40% of frame gaps
+  camera is moving in 39% of frame gaps
   NOTE: a mean-difference metric reports most of 'drift' as still. Trust this split, not that one.
-SPEED median 0.053 px/f, p90 1.388, max 118.88 @0:14.97
-  of which PAN median 0.015 px/f, ZOOM median 0.032 px/f at the frame edge
-  zoom-only frames (pan < 0.08 but zoom >= 0.08): 544 -- these are push-ins a translation-only metric would call 'still'
-STATIC HOLDS (>=8 f with a dead camera) 40
+SPEED median 0.052 px/f, p90 1.409, max 128.99 @0:03.10
+  of which PAN median 0.015 px/f, ZOOM median 0.031 px/f at the frame edge
+  zoom-only frames (pan < 0.08 but zoom >= 0.08): 498 -- these are push-ins a translation-only metric would call 'still'
+STATIC HOLDS (>=8 f with a dead camera) 39
   0:01.10 for 0.33 s
   0:01.57 for 0.43 s
   0:02.13 for 0.27 s
   0:02.80 for 0.27 s
   0:05.67 for 0.37 s
   0:06.27 for 3.10 s
-  0:09.40 for 0.77 s
+  0:09.70 for 0.47 s
   0:12.37 for 0.57 s
   0:15.80 for 0.33 s
   0:16.23 for 0.47 s
-  0:17.23 for 2.93 s
+  0:17.20 for 2.97 s
   0:20.40 for 4.20 s
-  0:26.60 for 0.33 s
   0:31.47 for 0.40 s
   0:33.67 for 0.30 s
   0:34.27 for 0.27 s
   0:34.73 for 0.47 s
   0:36.57 for 0.67 s
-  0:41.13 for 0.37 s
+  0:41.13 for 0.30 s
   0:41.80 for 5.60 s
-  0:47.77 for 0.40 s
   0:50.30 for 0.30 s
   0:50.93 for 0.63 s
   0:52.07 for 0.70 s
   0:59.13 for 2.73 s
-CAMERA JUMPS (>12 px/f, no cut) 27
-  0:00.30 77.7 px/f
-  0:00.67 33.5 px/f
-  0:00.87 12.3 px/f
-  0:01.03 91.2 px/f
-  0:01.47 34.0 px/f
-  0:02.03 78.4 px/f
-  0:02.43 63.8 px/f
-  0:02.70 47.3 px/f
-  0:03.10 19.4 px/f
+  1:01.90 for 0.70 s
+  1:03.40 for 0.40 s
+CAMERA JUMPS (>12 px/f, no cut) 25
+  0:00.87 20.0 px/f
+  0:01.03 15.4 px/f
+  0:01.47 19.1 px/f
+  0:02.03 51.2 px/f
+  0:02.43 67.2 px/f
+  0:02.70 45.2 px/f
+  0:03.10 129.0 px/f
   0:06.20 12.6 px/f
-  0:15.70 29.2 px/f
-  0:16.17 41.7 px/f
-  0:16.73 28.0 px/f
-  0:17.13 12.3 px/f
-  0:20.33 12.1 px/f
-  0:31.90 15.6 px/f
-  0:32.50 20.1 px/f
-  0:33.40 18.5 px/f
-  0:33.57 17.7 px/f
-  0:34.00 23.1 px/f
+  0:15.20 13.5 px/f
+  0:15.70 69.8 px/f
+  0:16.17 21.1 px/f
+  0:16.73 26.9 px/f
+  0:31.90 32.0 px/f
+  0:32.27 12.2 px/f
+  0:32.50 33.9 px/f
+  0:33.40 18.6 px/f
+  0:33.57 33.8 px/f
+  0:34.00 18.9 px/f
+  0:34.20 15.0 px/f
+  0:34.57 31.5 px/f
 
 == PER SHOT ==
-  ceiling    0:00.00-0:03.30  3.30s luma 0.404 sat 0.616 cam 0.01 px/f  still 55%
-  family     0:03.30-0:06.07  2.77s luma 0.263 sat 0.669 cam 0.11 px/f  still 24%
-  screen_bc1 0:06.07-0:09.40  3.33s luma 0.219 sat 0.303 cam 0.03 px/f  still 94%  <-- DEAD CAMERA
-  faces      0:09.40-0:12.97  3.57s luma 0.272 sat 0.561 cam 0.10 px/f  still 39%
-  lock       0:12.97-0:14.97  2.00s luma 0.167 sat 0.744 cam 0.17 px/f  still 14%
-  porchlight 0:14.97-0:17.03  2.07s luma 0.187 sat 0.741 cam 0.05 px/f  still 66%  <-- DEAD CAMERA
-  screen_bc5 0:17.03-0:20.20  3.17s luma 0.214 sat 0.272 cam 0.04 px/f  still 94%  <-- DEAD CAMERA
-  screen_bc6 0:20.20-0:24.63  4.43s luma 0.228 sat 0.282 cam 0.04 px/f  still 95%  <-- DEAD CAMERA
-  window     0:24.63-0:26.60  1.97s luma 0.307 sat 0.525 cam 0.33 px/f  still 10%
-  dad        0:26.60-0:29.30  2.70s luma 0.303 sat 0.565 cam 0.13 px/f  still 24%
-  knocks     0:29.30-0:30.90  1.60s luma 0.157 sat 0.724 cam 0.81 px/f  still 9%
-  gap        0:30.90-0:34.73  3.83s luma 0.077 sat 0.705 cam 0.13 px/f  still 46%
-  frozen     0:34.73-0:37.27  2.53s luma 0.216 sat 0.611 cam 0.07 px/f  still 53%
-  hand       0:37.27-0:39.47  2.20s luma 0.178 sat 0.747 cam 0.38 px/f  still 14%
-  harder     0:39.47-0:41.60  2.13s luma 0.228 sat 0.632 cam 0.14 px/f  still 44%
-  screen_bc7 0:41.60-0:47.43  5.83s luma 0.252 sat 0.319 cam 0.02 px/f  still 97%  <-- DEAD CAMERA
-  backing    0:47.43-0:49.13  1.70s luma 0.214 sat 0.605 cam 0.08 px/f  still 46%
-  glass      0:49.13-0:50.43  1.30s luma 0.225 sat 0.633 cam 0.14 px/f  still 21%
-  midknock   0:50.43-0:53.07  2.63s luma 0.242 sat 0.591 cam 0.06 px/f  still 82%  <-- DEAD CAMERA
-  leaves     0:53.07-0:56.07  3.00s luma 0.242 sat 0.619 cam 1.37 px/f  still 2%
-  twelve_opens 0:56.07-0:58.93  2.87s luma 0.296 sat 0.581 cam 0.12 px/f  still 28%
-  screen_bc8 0:58.93-1:01.90  2.97s luma 0.207 sat 0.281 cam 0.04 px/f  still 93%  <-- DEAD CAMERA
-  twelve_dark 1:01.90-1:04.80  2.90s luma 0.290 sat 0.618 cam 0.04 px/f  still 73%  <-- DEAD CAMERA
-  dad_certain 1:04.80-1:07.30  2.50s luma 0.250 sat 0.493 cam 0.09 px/f  still 49%
-  dark_house 1:07.30-1:09.10  1.80s luma 0.293 sat 0.613 cam 0.07 px/f  still 51%
-  bell       1:09.10-1:10.53  1.43s luma 0.100 sat 0.757 cam 1.33 px/f  still 2%
+  ceiling    0:00.00-0:03.30  3.30s luma 0.449 sat 0.592 cam 0.01 px/f  still 54%
+  family     0:03.30-0:06.07  2.77s luma 0.264 sat 0.667 cam 0.11 px/f  still 24%
+  screen_bc1 0:06.07-0:09.40  3.33s luma 0.216 sat 0.304 cam 0.03 px/f  still 94%  <-- DEAD CAMERA
+  faces      0:09.40-0:12.97  3.57s luma 0.272 sat 0.561 cam 0.09 px/f  still 39%
+  lock       0:12.97-0:14.97  2.00s luma 0.181 sat 0.728 cam 0.16 px/f  still 20%
+  porchlight 0:14.97-0:17.03  2.07s luma 0.193 sat 0.732 cam 0.04 px/f  still 69%  <-- DEAD CAMERA
+  screen_bc5 0:17.03-0:20.20  3.17s luma 0.249 sat 0.269 cam 0.03 px/f  still 95%  <-- DEAD CAMERA
+  screen_bc6 0:20.20-0:24.63  4.43s luma 0.253 sat 0.282 cam 0.05 px/f  still 95%  <-- DEAD CAMERA
+  window     0:24.63-0:26.60  1.97s luma 0.307 sat 0.526 cam 0.31 px/f  still 12%
+  dad        0:26.60-0:29.30  2.70s luma 0.303 sat 0.565 cam 0.10 px/f  still 30%
+  knocks     0:29.30-0:30.90  1.60s luma 0.173 sat 0.705 cam 0.79 px/f  still 6%
+  gap        0:30.90-0:34.73  3.83s luma 0.077 sat 0.705 cam 0.10 px/f  still 48%
+  frozen     0:34.73-0:37.27  2.53s luma 0.216 sat 0.611 cam 0.06 px/f  still 55%
+  hand       0:37.27-0:39.47  2.20s luma 0.188 sat 0.734 cam 0.37 px/f  still 18%
+  harder     0:39.47-0:41.60  2.13s luma 0.255 sat 0.610 cam 0.10 px/f  still 48%
+  screen_bc7 0:41.60-0:47.43  5.83s luma 0.288 sat 0.310 cam 0.03 px/f  still 97%  <-- DEAD CAMERA
+  backing    0:47.43-0:49.13  1.70s luma 0.215 sat 0.607 cam 0.09 px/f  still 46%
+  glass      0:49.13-0:50.43  1.30s luma 0.233 sat 0.625 cam 0.14 px/f  still 21%
+  midknock   0:50.43-0:53.07  2.63s luma 0.249 sat 0.586 cam 0.05 px/f  still 83%  <-- DEAD CAMERA
+  leaves     0:53.07-0:56.07  3.00s luma 0.264 sat 0.599 cam 1.38 px/f  still 2%
+  twelve_opens 0:56.07-0:58.93  2.87s luma 0.328 sat 0.547 cam 0.11 px/f  still 38%
+  screen_bc8 0:58.93-1:01.90  2.97s luma 0.205 sat 0.281 cam 0.04 px/f  still 93%  <-- DEAD CAMERA
+  twelve_dark 1:01.90-1:04.80  2.90s luma 0.291 sat 0.616 cam 0.04 px/f  still 73%  <-- DEAD CAMERA
+  dad_certain 1:04.80-1:07.30  2.50s luma 0.250 sat 0.494 cam 0.08 px/f  still 50%
+  dark_house 1:07.30-1:09.10  1.80s luma 0.275 sat 0.631 cam 0.08 px/f  still 49%
+  bell       1:09.10-1:10.53  1.43s luma 0.100 sat 0.759 cam 1.33 px/f  still 2%
   feed_empty 1:10.53-1:13.33  2.80s luma 0.139 sat 0.330 cam 0.03 px/f  still 92%  <-- DEAD CAMERA
   feed_again 1:13.33-1:15.30  1.97s luma 0.164 sat 0.318 cam 0.05 px/f  still 69%  <-- DEAD CAMERA
-  reveal     1:15.30-1:17.83  2.53s luma 0.203 sat 0.313 cam 0.08 px/f  still 56%
-  vote       1:17.83-1:26.00  8.17s luma 0.119 sat 0.367 cam 0.01 px/f  still 96%  <-- DEAD CAMERA
+  reveal     1:15.30-1:17.83  2.53s luma 0.203 sat 0.313 cam 0.07 px/f  still 57%
+  vote       1:17.83-1:26.00  8.17s luma 0.119 sat 0.370 cam 0.01 px/f  still 96%  <-- DEAD CAMERA
 
 CONTACT SHEETS 44 written to episodes/broadcast/ep01/qa/video/sheet_*.jpg (60 frames each, frame + timestamp burned in)
 
