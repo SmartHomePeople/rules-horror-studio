@@ -6,8 +6,8 @@
   {
    "id": "nell_h1",
    "voice": "bf_emma",
-   "text": "We were watching TV when the screen changed to an emergency broadcast. Then, someone knocked.",
-   "pause": 0.5
+   "text": "Someone knocked on our door tonight. We were watching TV when the screen changed to an emergency broadcast.",
+   "pause": 0.45
   },
   {
    "id": "bc1",
@@ -145,7 +145,7 @@
    "id": "opt_a1",
    "voice": "bf_emma",
    "text": "Option A.",
-   "pause": 0.35,
+   "pause": 0.5,
    "speed": 1.0
   },
   {
@@ -159,7 +159,7 @@
    "id": "opt_b1",
    "voice": "bf_emma",
    "text": "Option B.",
-   "pause": 0.35,
+   "pause": 0.5,
    "speed": 1.0
   },
   {

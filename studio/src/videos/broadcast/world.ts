@@ -69,10 +69,11 @@ const floorTex = () => ctex("bcFloor", 256, 512, (g, r) => {
     g.fillStyle = "rgba(20,10,10,0.45)"; g.fillRect(x, 0, 2, 512);
   }
 });
-const wallTex = () => ctex("bcWall", 256, 256, (g, r) => {
-  g.fillStyle = "#8f98ab"; g.fillRect(0, 0, 256, 256);
-  for (let x = 0; x < 256; x += 64) { g.fillStyle = "rgba(255,255,255,0.05)"; g.fillRect(x, 0, 32, 256); }
-  for (let i = 0; i < 300; i++) { g.fillStyle = `rgba(40,50,80,${0.03 + r() * 0.05})`; g.fillRect(r() * 256, r() * 256, 3, 3); }
+const wallTex = () => ctex("bcWall", 512, 512, (g, r) => {
+  // smooth plaster: a flat base with a few very soft blotches. No hard-edged specks or stripes: this wall fills the frame in the
+  // close shots, and anything with an edge in it reads as blocky "glitching" once it is magnified (owner feedback).
+  g.fillStyle = "#8f98ab"; g.fillRect(0, 0, 512, 512);
+  const lg = g.createLinearGradient(0, 0, 0, 512); lg.addColorStop(0, "rgba(255,255,255,0.04)"); lg.addColorStop(1, "rgba(30,40,80,0.05)"); g.fillStyle = lg; g.fillRect(0, 0, 512, 512);
 });
 const lawnTex = () => ctex("bcLawn", 512, 512, (g, r) => {
   g.fillStyle = "#3d5a52"; g.fillRect(0, 0, 512, 512);
@@ -255,14 +256,14 @@ export class BroadcastWorld {
     for (const s of [-1, 1]) b.add(boxGeo(V(s * 3.0 - 0.1, 0, -200), V(s * 3.0 + 0.1, 0.12, 200)), lam("bckerb", () => ({ color: "#6d7488" })));
     b.add(quad(V(3.2, 0.014, 200), V(4.6, 0.014, 200), V(4.6, 0.014, -200), V(3.2, 0.014, -200)), lam("bcwalk", () => ({ color: "#59607a" })));
     // the front path and the step: poured slabs, each clear of the lawn in y
-    b.add(boxGeo(V(3.2, 0, STEP[2] - 0.55), V(4.6, 0.14, STEP[2] + 0.55)), lam("bcstep", () => ({ color: "#767c92" })));
-    b.add(boxGeo(V(3.55, 0.14, 2.1), V(4.6, 0.3, 3.7)), lam("bcstep2", () => ({ color: "#838aa0" })));
+    b.add(boxGeo(V(3.2, 0, STEP[2] - 0.55), V(4.58, 0.14, STEP[2] + 0.55)), lam("bcstep", () => ({ color: "#767c92" })));
+    b.add(boxGeo(V(3.55, 0.14, 2.1), V(4.58, 0.3, 3.7)), lam("bcstep2", () => ({ color: "#838aa0" })));
     // picket fence along the front of Nell's garden with a gap at the gate (Mr Easton fixed it last summer)
     const fence = lam("bcfence", () => ({ color: "#aeb4c8" }));
     for (let z = -8; z <= 8; z += 0.28) { if (z > 1.9 && z < 3.9) continue; b.add(boxGeo(V(3.28, 0, z - 0.04), V(3.34, 0.85, z + 0.04)), fence); }
     b.add(boxGeo(V(3.28, 0.55, -8), V(3.34, 0.62, 1.9)), fence); b.add(boxGeo(V(3.28, 0.55, 3.9), V(3.34, 0.62, 8)), fence);
     // Nell's own porch lantern bracket + the little canopy over the step
-    b.add(boxGeo(V(3.9, 2.35, 2.2), V(4.6, 2.42, 3.6)), lam("bccanopy", () => ({ color: "#5a5f78" })));
+    b.add(boxGeo(V(3.9, 2.35, 2.2), V(4.58, 2.42, 3.6)), lam("bccanopy", () => ({ color: "#5a5f78" })));
     b.add(boxGeo(V(3.96, 2.2, 2.42), V(4.04, 2.35, 2.48)), lam("bciron", () => ({ color: "#222633" })));
     // neighbours: +x side then -x side. Number twelve is built separately (its own glass per floor, door that opens)
     const glassDim = () => { const m = new THREE.MeshBasicMaterial({ color: "#1b2748", side: THREE.DoubleSide }); this.nbr.push(m); return m; };
@@ -392,7 +393,7 @@ export class BroadcastWorld {
     // ---- camera ----
     const c = camAt(f);
     cam.position.set(...c.pos); cam.up.set(0, 1, 0); cam.lookAt(...c.look);
-    cam.fov = c.fov; cam.near = 0.05; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
+    cam.fov = c.fov; cam.near = 0.35; cam.far = 1500; cam.updateProjectionMatrix(); cam.updateMatrixWorld();
     cam.layers.enable(NOINK);
     const focus = V(...c.look);
     // ---- the television's colour sets the light in the room (the film, then the broadcast) ----

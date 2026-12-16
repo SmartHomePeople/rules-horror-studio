@@ -263,7 +263,7 @@ const VoteCard: React.FC<{ t: number }> = ({ t }) => {
           {card("A", "OPEN THE DOOR", "Let him in.", kAt(ls("optA")))}
           {card("B", "KEEP THE DOOR CLOSED", "Follow the broadcast.", kAt(ls("optB")))}
         </div>
-        <div style={{ fontFamily: FONT, fontSize: 52, color: "#fff", textAlign: "center", textShadow: outline(5), opacity: kAt(ls("ctaon")), marginTop: 64 }}>COMMENT A OR B</div>
+        <div style={{ fontFamily: FONT, fontSize: 52, color: "#fff", textAlign: "center", textShadow: outline(5), opacity: kAt(ls("ctaon")) * (0.8 + 0.2 * Math.sin(t * 5)), marginTop: 64 }}>COMMENT A OR B</div>
       </div>
     </AbsoluteFill>
   );
