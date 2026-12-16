@@ -6,7 +6,9 @@ EP="$1"; COMP_DIR="$2"; COMP="$3"; EXTRA="${4:-}"
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"; cd "$ROOT"
 mkdir -p "studio/public/$COMP_DIR" out-shared
 cp "$EP/voice/voice.wav" "studio/public/$COMP_DIR/voice.wav"
-if [ -f "$EP/timeline.json" ]; then  # v2 episodes: sound to the timeline cues (timing.json is synced by voice_v2.sh)
+if [ -f "tools/make_bed_$COMP_DIR.py" ]; then  # per-series bed script
+  .venv/bin/python "tools/make_bed_$COMP_DIR.py" "studio/src/videos/$COMP_DIR/timing.json" "studio/public/$COMP_DIR/bed.wav"
+elif [ -f "$EP/timeline.json" ]; then  # v2 episodes: sound to the timeline cues (timing.json is synced by voice_v2.sh)
   .venv/bin/python tools/make_bed2.py "studio/src/videos/$COMP_DIR/timing.json" "studio/public/$COMP_DIR/bed.wav"
 else
   .venv/bin/python tools/make_bed.py "$EP" "studio/public/$COMP_DIR/bed.wav"
