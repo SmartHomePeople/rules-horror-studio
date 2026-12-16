@@ -5,14 +5,14 @@ outro. Modelled on the measured reference set in `study/` (not copied: our own w
 
 Status: **SCRIPT FOR APPROVAL. Nothing rendered.**
 
-## Narration v2 (193 words, target ~3 w/s = ~64 s). Owner's rewrite, trimmed for length and fact
+## Narration v2 (191 words, target ~3 w/s = ~64 s). Owner's rewrite, trimmed for length and fact
 
 One narrator voice only. No other character speaks; the boss is a picture, never a voice.
 
 | id | text | words |
 |---|---|---|
 | n1 | He designed a car with a nose built to crush like a drinks can. | 14 |
-| n2 | You see, back in 1952, the prevailing thinking was that a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend. | 22 |
+| n2 | You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend. | 20 |
 | n3 | But one engineer did the exact opposite. | 7 |
 | n4 | He wanted the middle of the car to stay strong, while the front and back were designed to crush. | 19 |
 | n5 | It sounds backwards. Half a car designed to fall apart. | 10 |
@@ -32,7 +32,7 @@ n13 stops mid-phrase on "should", and the picture stops with it. Nothing after.
 | Owner v2 | Now | Reason |
 |---|---|---|
 | 228 words (~76 s) | 193 words | Brief fixes 63-65 s and ~190-200 words. Cut: "knew something everyone else was missing", the repeated "in a crash", and merged lines. |
-| "everyone thought" | "the prevailing thinking was" | Sources: "the opinion that had prevailed until then". "Everyone" is unverifiable. |
+| "everyone thought" | "most people thought" (owner's choice) | Sources say "the opinion that had prevailed until then" among engineers; "most people" is the owner's wording and is a looser, not separately sourced, quantifier. Accepted by owner. |
 | "His boss couldn't understand it. Why would anyone spend years building a car..." | **Narration cut.** Boss kept as a *visual* only, listening to n5 "It sounds backwards." | No source for any boss, any reaction, or "years". The visual scene is illustrative: a cartoon boss frowns at the patent diagram. It is never captioned or voiced as a recorded event. **Owner: say if you want it removed entirely.** |
 | Ending clean: "...how they should break." | Cut after "should" | Brief: every reference ends mid-sentence, held, no CTA. Owner's v2 text ends complete. Easy to restore. |
 | Two-cars ending (brief) | Kept as **picture only** under n13, no narration about it | Illustration of the physics, never claimed as an event. |
