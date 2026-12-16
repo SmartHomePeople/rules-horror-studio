@@ -181,6 +181,12 @@ if timing and os.path.exists(timing):
                 R.append(f"  quietest line {rows[0][1]['id']}; median {np.median([m for m, _ in rows]):+.1f} dB")
 
         # dead air: fraction of the running time with nobody speaking
+        if "gaps" not in dir():
+            gaps = []; _prev = 0.0
+            for _e in sorted(evs, key=lambda e: e["s"]):
+                if _e["s"] - _prev > 0.35: gaps.append((_prev, _e["s"]))
+                _prev = max(_prev, _e["e"])
+            if dur - _prev > 0.35: gaps.append((_prev, dur))
         spoken = np.zeros(int(dur * 100), bool)
         for e in evs:
             spoken[int(e["s"] * 100):int(min(e["e"], dur) * 100)] = True

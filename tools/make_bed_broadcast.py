@@ -48,9 +48,9 @@ def pad(freqs, dur, a=1.5, r=1.0, cutoff=1100):
 film = pad([midi(57), midi(60), midi(64), midi(67)], s("bc1") - 0.9, 0.8, 0.1)
 film = film / rms(film) * db(-38); put(mus, film, 0.0)
 # ---- the alert tone: two-tone, the one bright sound in the film ----
-n = int(1.0 * SR); t_ = np.arange(n) / SR
-alert = (np.sin(2 * np.pi * 853 * t_) + np.sin(2 * np.pi * 960 * t_)) * np.clip(t_ / 0.01, 0, 1) * np.clip((1.0 - t_) / 0.05, 0, 1)
-put(sfx, alert, s("bc1") - 1.05, db(-17))
+n = int(0.42 * SR); t_ = np.arange(n) / SR
+alert = (np.sin(2 * np.pi * 853 * t_) + np.sin(2 * np.pi * 960 * t_)) * np.clip(t_ / 0.01, 0, 1) * np.clip((0.42 - t_) / 0.03, 0, 1)
+put(sfx, alert, s("bc1") - 0.45, db(-17))   # after nell_h2 has finished, so it never sits under her words
 # ---- from the broadcast on: a low dread drone that builds and never resolves ----
 d0 = s("bc1") - 0.2; n = int((END - d0) * SR); t_ = np.arange(n) / SR; u = t_ / t_[-1]
 drone = (np.sin(2 * np.pi * 43.65 * t_) + 0.6 * np.sin(2 * np.pi * 65.4 * t_ + 0.3 * np.sin(2 * np.pi * 0.2 * t_)) + 0.25 * lp(rng.standard_normal(n), 260)) * np.clip(t_ / 3, 0, 1) * (0.5 + 0.9 * u ** 1.3)
@@ -77,7 +77,7 @@ put(sfx, thud(60, 0.4, 0.07), po - 0.02, db(-13), 0.3)
 for k in range(3): put(sfx, click(2500, 0.03), po + 0.04 + 0.05 * k, db(-24), 0.3)
 for k in ("knock1", "knock2", "knock3"): put(sfx, knock(), s(k), db(-6), 0.05)              # three knocks: the first is the most open
 kf = s("knockfast")
-for j in range(9): put(sfx, knock(), kf + 0.065 * j, db(-6 + 1.2 * j / 8) if j < 9 else db(-5), 0.05)   # harder, faster
+for j in range(6): put(sfx, knock(), kf + 0.065 * j, db(-6 + 1.2 * j / 5), 0.05)   # harder, faster
 put(sfx, thud(48, 1.0, 0.25), s("stopped") - 0.05, db(-20))                               # it stops: one low tail, then the room
 # footsteps on tarmac: his walk to number twelve, soft heel taps
 w0, w1 = s("cross") + 0.05, s("t12open") + 0.35
@@ -106,9 +106,9 @@ put(sfx, chime(), s("bell2"), db(-15), 0.35); put(sfx, buzz(), s("bell2") - 0.02
 # the reveal: a hard low hit, grain noise swelling to the vote
 ap = s("appear"); n = int(3.0 * SR); t_ = np.arange(n) / SR
 imp = np.sin(2 * np.pi * np.cumsum(52 * np.exp(-t_ / 0.5) + 30) / SR) * np.exp(-t_ / 1.0) + 0.5 * lp(rng.standard_normal(n), 400) * np.exp(-t_ / 0.25)
-put(sfx, reverb(imp, 1.6, 0.3), ap - 0.02, db(-10))
+put(sfx, reverb(imp, 1.6, 0.3), ap - 0.02, db(-17))
 n = int((s("vote") - ap + 0.4) * SR); t_ = np.arange(n) / SR; sw = bp(rng.standard_normal(n), 800, 5000) * (t_ / t_[-1]) ** 2
-put(sfx, sw / rms(sw), ap, db(-34))
+put(sfx, sw / rms(sw), ap, db(-42))
 # the vote: a slow heartbeat, then nothing
 t = s("vote")
 while t < END - 0.8:
@@ -120,7 +120,7 @@ for ev in T["events"]:
     if "voice" in ev:
         a, b = int((ev["s"] - 0.12) * SR), int((ev["e"] + 0.25) * SR); voice[max(0, a):b] = 0.0
 k = int(0.12 * SR); voice = np.convolve(voice, np.ones(k) / k, "same")
-mus_g = db(-4) + (1 - db(-4)) * voice; sfx_g = db(-3) + (1 - db(-3)) * voice
+mus_g = db(-4) + (1 - db(-4)) * voice; sfx_g = db(-8) + (1 - db(-8)) * voice
 mix = mus * mus_g[:, None] + sfx * sfx_g[:, None]
 pk = np.abs(mix).max(); mix = mix * min(1.0, db(-3) / pk)
 pcm = (np.clip(mix, -1, 1) * 32767).astype("<i2")

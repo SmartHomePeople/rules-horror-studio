@@ -51,13 +51,13 @@ LUMA FLICKER (sign-reversing frame to frame) 35 frames
   0:48.53 (f1456) amplitude 0.0058
 
 == CAMERA ==
-MOTION MIX still 1519 (59%), drift 678 (26%), glide 263 (10%), snap 68 (3%), fast 23 (1%), cut 29 (1%)
+MOTION MIX still 1518 (59%), drift 679 (26%), glide 263 (10%), snap 68 (3%), fast 23 (1%), cut 29 (1%)
   measured at 180 px wide; 1 px here = 6.0 px at output
   camera is moving in 40% of frame gaps
   NOTE: a mean-difference metric reports most of 'drift' as still. Trust this split, not that one.
 SPEED median 0.053 px/f, p90 1.388, max 118.88 @0:14.97
   of which PAN median 0.015 px/f, ZOOM median 0.032 px/f at the frame edge
-  zoom-only frames (pan < 0.08 but zoom >= 0.08): 543 -- these are push-ins a translation-only metric would call 'still'
+  zoom-only frames (pan < 0.08 but zoom >= 0.08): 544 -- these are push-ins a translation-only metric would call 'still'
 STATIC HOLDS (>=8 f with a dead camera) 40
   0:01.10 for 0.33 s
   0:01.57 for 0.43 s
@@ -135,7 +135,7 @@ CAMERA JUMPS (>12 px/f, no cut) 27
   bell       1:09.10-1:10.53  1.43s luma 0.100 sat 0.757 cam 1.33 px/f  still 2%
   feed_empty 1:10.53-1:13.33  2.80s luma 0.139 sat 0.330 cam 0.03 px/f  still 92%  <-- DEAD CAMERA
   feed_again 1:13.33-1:15.30  1.97s luma 0.164 sat 0.318 cam 0.05 px/f  still 69%  <-- DEAD CAMERA
-  reveal     1:15.30-1:17.83  2.53s luma 0.203 sat 0.313 cam 0.08 px/f  still 57%
+  reveal     1:15.30-1:17.83  2.53s luma 0.203 sat 0.313 cam 0.08 px/f  still 56%
   vote       1:17.83-1:26.00  8.17s luma 0.119 sat 0.367 cam 0.01 px/f  still 96%  <-- DEAD CAMERA
 
 CONTACT SHEETS 44 written to episodes/broadcast/ep01/qa/video/sheet_*.jpg (60 frames each, frame + timestamp burned in)

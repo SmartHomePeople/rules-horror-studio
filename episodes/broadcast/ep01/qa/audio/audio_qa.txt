@@ -2,12 +2,12 @@ AUDIO QA final.mp4
 DECODED 86.08 s mono @ 48000 Hz
 
 == LEVEL ==
-INTEGRATED -14.5 LUFS   (target -14.0 LUFS)
-RANGE      6.5 LU
-TRUE PEAK  -2.4 dBFS   (ceiling -1.0 dBTP)
-VERDICT loudness is 0.5 LU under target  (ok)
-SAMPLE PEAK +0.61 dBFS
-CLIPPED SAMPLES 1751  <-- FIX
+INTEGRATED -14.6 LUFS   (target -14.0 LUFS)
+RANGE      6.6 LU
+TRUE PEAK  -1.5 dBFS   (ceiling -1.0 dBTP)
+VERDICT loudness is 0.6 LU under target  (ok)
+SAMPLE PEAK +1.41 dBFS
+CLIPPED SAMPLES 1723  <-- FIX
   NOTE a low-bitrate preview copy can overshoot on decode even when the master is clean.
   Check the deliverable itself before treating this as a mix defect.
 
@@ -16,22 +16,39 @@ DIGITAL-SILENCE runs >=0.2 s below -60 dB: 0
 NEAR-SILENCE runs >=0.2 s below -45 dB: 0
 
 == NOISE FLOOR ==
-quietest 10% of the file: 60-340 Hz +20.2 dB, 2-20 kHz -13.9 dB
-HISS MARGIN low band is +34.1 dB above the high band
+quietest 10% of the file: 60-340 Hz +20.6 dB, 2-20 kHz -24.5 dB
+HISS MARGIN low band is +45.1 dB above the high band
   (ok) the quiet passages are low-frequency room, not hiss.
 
 == VOICE AGAINST THE BED ==
-INDICATIVE ONLY -- no stems given (--voice / --bed).
-  Against the UN-DUCKED bed in the gaps. If the mix ducks the bed under speech, the true
-  margin is this figure PLUS the duck depth. Do not raise a defect from this number alone;
-  re-run with stems, or judge the line by ear.
-  un-ducked bed (median of 15 gaps) -24.5 dB
-  bc1          6.12s line is  +8.2 dB over the un-ducked bed
-  bc2          9.51s line is  +8.6 dB over the un-ducked bed
-  bc7         41.81s line is  +8.6 dB over the un-ducked bed
-  bc8         59.02s line is  +8.7 dB over the un-ducked bed
-  bc5         17.12s line is  +8.8 dB over the un-ducked bed
-  quietest line bc1; median +11.5 dB
+measured from stems: voice.wav against bed.wav
+  bc8         59.02s margin +12.6 dB
+  easton2     37.37s margin +12.6 dB
+  nell_12     75.36s margin +13.1 dB
+  nell_7      62.60s margin +14.3 dB
+  bc7         41.81s margin +14.5 dB
+  bc4         15.06s margin +15.0 dB
+  nell_10     70.57s margin +15.2 dB
+  dad_d2      64.96s margin +15.3 dB
+  nell_11     73.82s margin +15.3 dB
+  easton3     39.92s margin +15.4 dB
+  nell_9      67.69s margin +16.1 dB
+  easton1     30.94s margin +16.2 dB
+  nell_5      50.47s margin +16.7 dB
+  bc6         20.32s margin +16.8 dB
+  nell_6      56.12s margin +16.9 dB
+  bc5         17.12s margin +17.1 dB
+  bc3         13.13s margin +18.1 dB
+  bc2          9.51s margin +18.1 dB
+  nell_4      47.64s margin +18.5 dB
+  nell_3      34.83s margin +19.1 dB
+  dad_d1      26.72s margin +19.4 dB
+  nell_d1     24.87s margin +20.9 dB
+  nell_h1      0.30s margin +21.8 dB
+  bc1          6.12s margin +22.0 dB
+  nell_h2      3.43s margin +22.8 dB
+WORST LINE bc8 at +12.6 dB over the bed; median +16.7 dB
+  guide: under +6 dB the bed competes with the words; +9 dB and up is comfortable.
 
 SPEECH COVERAGE 70% of the running time
 DEAD AIR 30%
