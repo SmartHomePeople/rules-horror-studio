@@ -1,0 +1,35 @@
+CAPTION QA
+195 caption words across 13 lines
+
+  [HIGH    ]   4.22s  'nineteen' is on screen but is not in the script line n2: "You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend."
+  [HIGH    ]   4.32s  'fifty' is on screen but is not in the script line n2: "You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend."
+  [HIGH    ]   4.70s  '-two,' is on screen but is not in the script line n2: "You see, back in 1952, most people thought a safer car meant a stronger car. Thick steel. Heavy frames. Nothing should bend."
+  [HIGH    ]  35.59s  'fifty' is on screen but is not in the script line n9: "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
+  [HIGH    ]  37.97s  'five' is on screen but is not in the script line n9: "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
+  [HIGH    ]  41.67s  'fifty' is on screen but is not in the script line n9: "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
+  [HIGH    ]  44.03s  'twenty' is on screen but is not in the script line n9: "At 50 kilometres an hour, stopping in 5 centimetres is like three elephants sitting on you. Give it 50 centimetres, and that drops to around 20 times your body weight."
+  [HIGH    ]  47.18s  'one' is on screen but is not in the script line n10: "Ten times the distance, one-tenth the force."
+  [HIGH    ]  47.28s  'tenth' is on screen but is not in the script line n10: "Ten times the distance, one-tenth the force."
+  [MEDIUM  ]   1.06s  'a' is on screen 120 ms (3.6 frames) -- too brief to read
+  [MEDIUM  ]   3.48s  line n2 has 1 scripted word(s) with no caption: 1952
+  [MEDIUM  ]   3.48s  'You' is on screen 120 ms (3.6 frames) -- too brief to read
+  [MEDIUM  ]   4.22s  'nineteen' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]   8.60s  'Thick' is on screen 60 ms (1.8 frames) -- too brief to read
+  [MEDIUM  ]   9.50s  'heavy' is on screen 120 ms (3.6 frames) -- too brief to read
+  [MEDIUM  ]  12.81s  'the' is on screen 120 ms (3.6 frames) -- too brief to read
+  [MEDIUM  ]  14.95s  'the' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  20.16s  'half' is on screen 80 ms (2.4 frames) -- too brief to read
+  [MEDIUM  ]  22.05s  'When' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  22.15s  'a' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  23.37s  'the' is on screen 60 ms (1.8 frames) -- too brief to read
+  [MEDIUM  ]  34.48s  'the' is on screen 80 ms (2.4 frames) -- too brief to read
+  [MEDIUM  ]  35.43s  line n9 has 4 scripted word(s) with no caption: 50 5 50 20
+  [MEDIUM  ]  41.43s  'Give' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  45.74s  line n10 has 1 scripted word(s) with no caption: onetenth
+  [MEDIUM  ]  47.18s  'one' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  54.53s  'The' is on screen 120 ms (3.6 frames) -- too brief to read
+  [MEDIUM  ]  56.79s  'He' is on screen 100 ms (3.0 frames) -- too brief to read
+  [MEDIUM  ]  60.55s  'He' is on screen 81 ms (2.4 frames) -- too brief to read
+  [LOW     ]  56.79s  line n13 ends without punctuation: "ding exactly how they should"
+
+SUMMARY high 9, medium 20, low 1
