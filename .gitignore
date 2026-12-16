@@ -4,7 +4,12 @@ node_modules/
 out/
 *.mp4
 *.wav
-references/
+# The other creator's study frames must never be committed. Keep that protection narrow:
+# a bare 'references/' matches ANY directory of that name at any depth, which silently swallowed
+# the skill's own reference docs. Ignore the top-level folder and any frames/sheets images instead.
+/references/
+**/references/frames/
+**/references/sheets/
 .DS_Store
 voices/refs/
 out-shared/voice_lab/*.wav
