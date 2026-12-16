@@ -37,9 +37,9 @@ python3 $S/qa_video.py refs/video/v1.mp4 study/v1 --sheets --width 200
 # filenames and silently loses every set but the last.
 for d in study/*/; do
   n=$(basename "$d")
-  if ls "$d"sheet_*.jpg >/dev/null 2>&1; then
+  if ls "$d"*sheet*.jpg >/dev/null 2>&1; then
     mkdir -p "refs/sheets/$n"
-    mv "$d"sheet_*.jpg "refs/sheets/$n/"
+    mv "$d"*sheet*.jpg "refs/sheets/$n/"
   fi
 done
 rm -f refs/sheets.zip && (cd refs && zip -qr sheets.zip sheets)

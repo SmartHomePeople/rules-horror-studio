@@ -21,3 +21,6 @@ out-shared/*.zip
 
 # reference videos and extracted frames: another creator's work, private study only
 refs/
+
+# contact sheets are extracted frames, never tracked
+**/*sheet*.jpg
