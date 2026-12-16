@@ -74,7 +74,7 @@ export const SHOTS: ShotDef[] = [
   S(5, "lock", A("bc3") - 0.15, "dim", "hall", 5, "the deadbolt turns: camera on the lock, a hand",
     [A("bc3") - 0.15, c([6.2, 1.3, 3.15], [4.7, 1.22, 2.66], 38)], [A("bc4") - 0.1, c([5.95, 1.29, 3.05], [4.7, 1.22, 2.66], 34)]),
   S(6, "porchlight", A("bc4") - 0.1, "night", "out", 5, "through the door's glass: the porch lantern, then out",
-    [A("bc4") - 0.1, c([5.9, 1.55, 2.95], [3.4, 1.8, 2.5], 46)], [A("bc5") - 0.1, c([5.6, 1.55, 2.95], [3.4, 1.8, 2.5], 44)]),
+    [A("bc4") - 0.1, c([5.9, 1.55, 2.95], [3.4, 1.8, 2.5], 46)], [A("bc5") - 0.1, c([5.45, 1.55, 2.95], [3.4, 1.8, 2.5], 43)]),
   S(7, "screen_bc5", A("bc5") - 0.1, "alert", "screen", 0, "back to the screen, hold",
     [A("bc5") - 0.1, c([9, 1, -1], [9, 1, -4], 40)], [A("bc6") - 0.1, c([9, 1, -1], [9, 1, -4], 40)]),
   S(8, "screen_bc6", A("bc6") - 0.1, "alert", "screen", 0, "tighter on the screen: persons known to you",
@@ -92,7 +92,7 @@ export const SHOTS: ShotDef[] = [
   S(14, "hand", A("easton2") - 0.1, "dim", "hall", 5, "Dad's hand back on the lock; it does not turn; creep in",
     [A("easton2") - 0.1, c([6.1, 1.36, 3.15], [4.7, 1.24, 2.6], 36)], [A("knockfast") - 0.05, c([5.8, 1.31, 3.0], [4.7, 1.24, 2.6], 32)]),
   S(15, "harder", A("knockfast") - 0.05, "dim", "hall", 6, "knocking harder, faster; dust off the door frame",
-    [A("knockfast") - 0.05, c([5.9, 1.7, 2.7], [4.65, 1.95, 2.9], 44)], [A("bc7") - 0.2, c([5.65, 1.7, 2.75], [4.65, 1.95, 2.9], 40)]),
+    [A("knockfast") - 0.05, c([5.9, 1.7, 2.7], [4.65, 1.95, 2.9], 44)], [A("bc7") - 0.2, c([5.7, 1.7, 2.75], [4.65, 1.95, 2.9], 44)]),
   S(16, "screen_bc7", A("bc7") - 0.2, "alert", "screen", 0, "whip to the screen: the advisory",
     [A("bc7") - 0.2, c([9, 1, -1], [9, 1, -4], 40)], [A("nell_4") - 0.2, c([9, 1, -1], [9, 1, -4], 40)]),
   S(17, "backing", A("nell_4") - 0.2, "alert", "hall", 6, "Dad pulls Nell back by the shoulder; the door recedes",
@@ -100,7 +100,7 @@ export const SHOTS: ShotDef[] = [
   S(18, "glass", le("nell_4") - 0.05, "tvfront", "out", 6, "Easton on the step through the glass, lit by the TV behind us",
     [le("nell_4") - 0.05, c([5.95, 1.5, 3.02], [3.75, 1.2, 3.02], 48)], [A("nell_5") - 0.05, c([5.8, 1.5, 3.02], [3.75, 1.2, 3.02], 46)]),
   S(19, "midknock", A("nell_5") - 0.05, "tvfront", "out", 6, "his arm is raised; it stays raised; then he turns",
-    [A("nell_5") - 0.05, c([5.8, 1.5, 3.02], [3.75, 1.2, 3.02], 46)], [A("cross") - 0.1, c([5.65, 1.5, 3.02], [3.75, 1.2, 3.02], 44)]),
+    [A("nell_5") - 0.05, c([5.8, 1.5, 3.02], [3.75, 1.2, 3.02], 46)], [A("cross") - 0.1, c([5.55, 1.5, 3.02], [3.75, 1.2, 3.02], 46)]),
   S(20, "leaves", A("cross") - 0.1, "night", "out", 5, "he crosses the road in the dark; hold on the empty step",
     [A("cross") - 0.1, c([5.65, 1.5, 2.9], [2.2, 1.2, 3.0], 44)], [A("t12open") - 0.3, c([5.5, 1.5, 2.9], [-1.0, 1.1, 3.0], 40)]),
   S(21, "twelve_opens", A("nell_6") - 0.05, "night", "out", 6, "number twelve's door opens: warm light; he steps in; it closes",
@@ -108,7 +108,7 @@ export const SHOTS: ShotDef[] = [
   S(22, "screen_bc8", A("bc8") - 0.1, "alert", "screen", 0, "the notice: the banner carries it",
     [A("bc8") - 0.1, c([9, 1, -1], [9, 1, -4], 40)], [le("bc8") + 0.1, c([9, 1, -1], [9, 1, -4], 40)]),
   S(23, "twelve_dark", le("bc8") + 0.1, "night", "out", 7, "number twelve: lights out floor by floor, then all at once (clue 3)",
-    [le("bc8") + 0.1, c([6.6, 1.65, -2.9], [-4.9, 2.55, 2.3], 60)], [A("dad_d2") - 0.15, c([6.5, 1.65, -2.85], [-4.9, 2.5, 2.3], 56)]),
+    [le("bc8") + 0.1, c([6.6, 1.65, -2.9], [-4.9, 2.55, 2.3], 60)], [A("dad_d2") - 0.15, c([6.3, 1.65, -2.8], [-4.9, 2.45, 2.3], 57)]),
   S(24, "dad_certain", A("dad_d2") - 0.15, "alert", "room", 6, "Dad in profile, certain",
     [A("dad_d2") - 0.15, c([6.7, 1.45, 2.8], [6.6, 1.36, 0.3], 36)], [le("dad_d2") + 0.1, c([6.7, 1.43, 2.55], [6.6, 1.36, 0.3], 34)]),
   S(25, "dark_house", le("dad_d2") + 0.1, "night", "out", 7, "hold on the dark house; it creeps; nothing happens to it",
@@ -142,7 +142,7 @@ export const camAt = (f: number): Cam => {
   for (let k = 0; k < K.length - 1; k++) if (t >= K[k][0]) { a = K[k]; b = K[k + 1]; }
   if (t < K[0][0]) b = a;
   const u = b === a ? 0 : ease((t - a[0]) / Math.max(0.01, b[0] - a[0]));
-  const drift: V3 = [Math.sin(f * 0.021) * 0.012, Math.sin(f * 0.017 + 1) * 0.008, Math.sin(f * 0.013 + 2) * 0.008];
+  const drift: V3 = [Math.sin(f * 0.023) * 0.03, Math.sin(f * 0.019 + 1) * 0.02, Math.sin(f * 0.015 + 2) * 0.022];
   const pos = lerp3(a[1].pos, b[1].pos, u);
   return { pos: [pos[0] + drift[0], pos[1] + drift[1], pos[2] + drift[2]], look: lerp3(a[1].look, b[1].look, u), fov: a[1].fov + (b[1].fov - a[1].fov) * u };
 };

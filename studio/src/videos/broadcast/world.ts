@@ -47,14 +47,14 @@ export const gradeOf = (n: LightName) => LIGHTS[n].grade;
 const hh = (i: number) => { const v = Math.sin(i * 127.1) * 43758.5453; return v - Math.floor(v); };
 /** the television's colour at time t (multiplies the preset's lit colour): the film cuts between teal and amber scenes; the broadcast is steady and hard */
 export const tvColor = (f: number, mode: LightName): C3 => {
-  const t = f / FPS, jit = 1 + 0.07 * (hh(f * 1.3) - 0.5);
+  const t = f / FPS, jit = 1 + 0.025 * (hh(Math.floor(f / 3) * 1.3) - 0.5);
   if (mode === "film") {
-    const seg = Math.floor(t / 1.15), warm = hh(seg * 3.7) > 0.55 ? 1 : 0, br = 0.7 + 0.5 * hh(seg * 5.1) + 0.12 * Math.sin(t * 2.3);
-    const c: C3 = warm ? [1.5, 0.95, 0.55] : [0.55, 1.0, 1.35];
-    return [c[0] * br * jit, c[1] * br * jit, c[2] * br * jit];
+    const sc = (seg: number): C3 => { const warm = hh(seg * 3.7) > 0.55 ? 1 : 0, br = 0.7 + 0.5 * hh(seg * 5.1); const c: C3 = warm ? [1.5, 0.95, 0.55] : [0.55, 1.0, 1.35]; return [c[0] * br, c[1] * br, c[2] * br]; };
+    const seg = Math.floor(t / 1.15), x = Math.min(1, (t / 1.15 - seg) / 0.22), A0 = sc(seg - 1), B0 = sc(seg), m = 0.94 + 0.06 * Math.sin(t * 2.3);
+    return [(A0[0] + (B0[0] - A0[0]) * x) * m * jit, (A0[1] + (B0[1] - A0[1]) * x) * m * jit, (A0[2] + (B0[2] - A0[2]) * x) * m * jit];
   }
   if (mode === "alert" || mode === "tvfront") {
-    const dip = hh(Math.floor(f / 2) * 9.1) > 0.965 ? 0.7 : 1;      // a rare two-frame dip
+    const dip = 1;
     const red = 0.05 * Math.max(0, Math.sin(t * 5.2));                // the banner pulses very slightly
     return [(1 + red * 3) * jit * dip, (1 - red) * jit * dip, (1 - red) * jit * dip];
   }

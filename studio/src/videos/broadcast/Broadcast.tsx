@@ -99,8 +99,8 @@ const TvScreen: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, f
   const t0 = S.t0, age = t - t0, tone = sc.tone === "red" ? { bar: "#c4202c", ink: "#fff", glow: "rgba(255,60,70,0.35)" } : { bar: "#e9a416", ink: "#1a1204", glow: "rgba(255,190,60,0.3)" };
   const words = spoken(sc.line, t), all = lineText(sc.line);
   const k = interpolate(age, [0, 0.18], [0, 1], { extrapolateRight: "clamp" });
-  const creep = 1 + 0.045 * clamp(age / Math.max(0.5, le(sc.line) - t0 + 0.5)) + (S.id === "screen_bc6" ? 0.05 * clamp((t - ls("bc6")) / 4) : 0);
-  const glitch = hh(Math.floor(f / 2) * 3.1) > 0.97 ? (hh(f) - 0.5) * 26 : 0;
+  const creep = 1 + 0.1 * clamp(age / Math.max(1.5, le(sc.line) - t0 + 0.8)) + (S.id === "screen_bc6" ? 0.05 * clamp((t - ls("bc6")) / 4) : 0);
+  const glitch = 6 * Math.sin(t * 1.3);
   const whip = age < 0.13 ? (1 - age / 0.13) : 0;
   // the text, split so the emphasised phrase can take its own line
   const emIdx = sc.emph ? all.findIndex((w) => w.toLowerCase() === sc.emph!.toLowerCase()) : -1;
@@ -108,7 +108,7 @@ const TvScreen: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, f
   const roll = ((t * 60) % 1920);
   return (
     <AbsoluteFill style={{ background: "#05070f", overflow: "hidden", transform: `translateX(${whip * 160}px) scaleX(${1 + whip * 0.25})`, filter: whip > 0 ? `blur(${whip * 14}px)` : undefined }}>
-      <AbsoluteFill style={{ transform: `scale(${creep}) translateX(${glitch}px)`, transformOrigin: "50% 58%" }}>
+      <AbsoluteFill style={{ transform: `scale(${creep}) translate(${glitch}px, ${3 * Math.sin(t * 0.9)}px)`, transformOrigin: "50% 58%" }}>
         {/* test-card colour bars, muted, along the top */}
         <div style={{ position: "absolute", left: 0, right: 0, top: 130, height: 150, display: "flex", opacity: 0.55 }}>
           {["#c8c8c8", "#c8c800", "#00c8c8", "#00c800", "#c800c8", "#c80000", "#0000c8"].map((c) => <div key={c} style={{ flex: 1, background: c }} />)}
@@ -192,7 +192,7 @@ const PhoneFeed: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, 
   return (
     <AbsoluteFill style={{ background: "#03060a" }}>
       <AbsoluteFill style={{ background: "radial-gradient(circle at 50% 40%, #0e1630 0%, #03060a 70%)" }} />
-      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${0.96 + 0.04 * intro + 0.02 * clamp(age / 3)})` }}>
+      <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", transform: `scale(${0.96 + 0.04 * intro + 0.06 * clamp(age / 3.5)}) translateY(${4 * Math.sin(t * 0.8)}px)` }}>
         <div style={{ width: 930, height: 1620, borderRadius: 96, background: "#0a0c12", border: "10px solid #1b1f2c", padding: 22, boxShadow: "0 40px 120px rgba(0,0,0,0.8)", position: "relative", overflow: "hidden" }}>
           <div style={{ position: "absolute", top: 34, left: "50%", marginLeft: -90, width: 180, height: 48, borderRadius: 24, background: "#000" }} />
           <div style={{ marginTop: 100, display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0 40px", fontFamily: UI, color: "#dfe6ff" }}>
@@ -257,7 +257,7 @@ const VoteCard: React.FC<{ t: number }> = ({ t }) => {
   );
   return (
     <AbsoluteFill style={{ alignItems: "center", top: 250 }}>
-      <div style={{ width: 1000 }}>
+      <div style={{ width: 1000, transform: `scale(${1 + 0.035 * clamp((t - t0) / 8)}) translateY(${-14 * clamp((t - t0) / 8)}px)`, transformOrigin: "50% 40%" }}>
         <div style={{ fontFamily: FONT, fontSize: 82, color: "#fff", textAlign: "center", textShadow: outline(6), opacity: k(0), marginBottom: 56 }}>WHAT SHOULD THEY DO?</div>
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           {card("A", "OPEN THE DOOR", "Let him in, despite the broadcast.")}
@@ -284,6 +284,7 @@ export const BroadcastShort: React.FC = () => {
         </ThreeCanvas>
       </AbsoluteFill>
       {voteOn && <AbsoluteFill style={{ background: `rgba(3,5,12,${0.86 * interpolate(t, [ls("vote"), ls("vote") + 0.4], [0, 1], { extrapolateRight: "clamp" })})` }} />}
+      {voteOn && <Grain f={f} opacity={0.18} freq={0.8} id={`gv${f % 3}`} />}
       {showOver && S.stage === "screen" && <TvScreen shot={si} t={t} f={f} />}
       {showOver && S.stage === "phone" && !voteOn && <PhoneFeed shot={si} t={t} f={f} />}
       {showOver && <VoteCard t={t} />}
