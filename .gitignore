@@ -10,3 +10,6 @@ voices/refs/
 out-shared/voice_lab/*.wav
 .venv-cb/
 __pycache__/
+
+# packaged skill: a build artifact, rebuilt from skills/ on demand
+out-shared/*.zip
