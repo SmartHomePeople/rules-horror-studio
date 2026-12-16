@@ -1,0 +1,7 @@
+CAPTION QA
+188 caption words across 25 lines
+suppressed on purpose (not checked for coverage): bc1, bc5, bc6, bc7, bc8
+
+no caption defects found
+
+SUMMARY clean
