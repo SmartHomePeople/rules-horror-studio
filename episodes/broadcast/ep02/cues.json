@@ -1,0 +1,154 @@
+{
+ "_doc": "Part 2 cues and shot anchors, relative to the spoken lines. ref=[line,'s'|'e',offset]. tools/build_timing.py resolves them into studio/src/videos/broadcast2/timing.json.",
+ "end_ref": [
+  "cta",
+  "e",
+  1.8
+ ],
+ "cues": [
+  {
+   "id": "turn",
+   "ref": [
+    "nell_2",
+    "s",
+    0.9
+   ],
+   "dur": 0.55
+  },
+  {
+   "id": "alert",
+   "ref": [
+    "bc1",
+    "s",
+    -0.45
+   ],
+   "dur": 0.42
+  },
+  {
+   "id": "grab",
+   "ref": [
+    "nell_4",
+    "s",
+    0.0
+   ],
+   "dur": 0.4
+  },
+  {
+   "id": "dooropen",
+   "ref": [
+    "nell_4",
+    "s",
+    1.1
+   ],
+   "dur": 0.5
+  },
+  {
+   "id": "gostairs",
+   "ref": [
+    "nell_4",
+    "e",
+    0.2
+   ],
+   "dur": 0.8
+  },
+  {
+   "id": "breeze",
+   "ref": [
+    "nell_6",
+    "s",
+    -0.2
+   ],
+   "dur": 1.5
+  },
+  {
+   "id": "scr1",
+   "ref": [
+    "nell_7",
+    "s",
+    1.35
+   ],
+   "dur": 0.5
+  },
+  {
+   "id": "scr2",
+   "ref": [
+    "nell_7",
+    "s",
+    1.75
+   ],
+   "dur": 0.5
+  },
+  {
+   "id": "scr3",
+   "ref": [
+    "nell_7",
+    "s",
+    2.15
+   ],
+   "dur": 0.6
+  },
+  {
+   "id": "handon",
+   "ref": [
+    "nell_8",
+    "s",
+    1.45
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "reveal",
+   "ref": [
+    "nell_9",
+    "s",
+    -0.1
+   ],
+   "dur": 0.4
+  },
+  {
+   "id": "tv2",
+   "ref": [
+    "bc2",
+    "s",
+    -0.06
+   ],
+   "dur": 0.2
+  },
+  {
+   "id": "vote",
+   "ref": [
+    "opt_a1",
+    "s",
+    -0.9
+   ],
+   "dur": 0.0
+  },
+  {
+   "id": "optA",
+   "ref": [
+    "opt_a1",
+    "s",
+    -0.05
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "optB",
+   "ref": [
+    "opt_b1",
+    "s",
+    -0.05
+   ],
+   "dur": 0.3
+  },
+  {
+   "id": "ctaon",
+   "ref": [
+    "cta",
+    "s",
+    -0.05
+   ],
+   "dur": 0.3
+  }
+ ]
+}

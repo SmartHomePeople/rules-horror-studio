@@ -1,0 +1,21 @@
+{
+ "_doc": "Part 2 pacing. lead = room tone before the hook; pauses give the scored beats their picture time (Easton walking out of frame, the stairs, the breeze, the hand, the smile held in the corner).",
+ "lead": 0.3,
+ "pauses": {
+  "nell_h1": 0.5,
+  "nell_1": 0.7,
+  "nell_2": 0.3,
+  "nell_3": 2.0,
+  "bc1": 0.6,
+  "nell_4": 2.6,
+  "nell_5": 0.6,
+  "nell_6": 1.9,
+  "nell_7": 1.3,
+  "nell_8": 1.5,
+  "nell_9": 2.3,
+  "bc2": 0.8,
+  "nell_10": 1.7,
+  "opt_a1": 0.5,
+  "opt_b1": 0.5
+ }
+}
