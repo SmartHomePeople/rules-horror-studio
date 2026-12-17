@@ -76,12 +76,15 @@ const GROUPS: Grp[] = (() => {
   const flush = () => { if (cur.length) out.push({ text: cur.map((w) => w.w.replace(/[",.]/g, "").replace(/!/g, "").replace("-", " ")).join(" "), s: cur[0].s, e: cur[cur.length - 1].e }); cur = []; };
   const WS: typeof WORDS = [];
   for (const w of WORDS) { if (/^[-\u2013]/.test(w.w) && WS.length) { const p = WS[WS.length - 1]; WS[WS.length - 1] = { ...p, w: p.w + w.w.replace(/^[-\u2013]/, "-"), e: w.e }; } else WS.push(w); }
+  // whisper sometimes starts the word after a short content word too early (e.g. "thick"+"steel" 0.06 s apart): a content word gets 0.2 s before the next may appear
+  for (let i = 0; i < WS.length - 1; i++) { const a = WS[i], b = WS[i + 1], bare = a.w.replace(/[^a-z]/gi, ""); if (a.line === b.line && !SOFT.test(bare) && b.s - a.s < 0.2) WS[i + 1] = { ...b, s: Math.min(a.s + 0.2, b.e - 0.08) }; }
+  // one word at a time (exact sync); a short function word rides with the word it leads into (max 2 words)
   WS.forEach((w, i) => {
     cur.push(w);
-    const nx = WS[i + 1], end = /[.?!]$/.test(w.w) || /,$/.test(w.w), gap = nx ? nx.s - w.e > 0.25 : true;
-    const brk = cur.length >= 3 || end || gap;
-    if (brk && !end && !gap && SOFT.test(w.w) && cur.length > 1) { const last = cur.pop()!; flush(); cur = [last]; }
-    else if (brk) flush();
+    const nx = WS[i + 1], end = /[.?!,]$/.test(w.w), gap = nx ? nx.s - w.e > 0.25 : true;
+    const bare = w.w.replace(/[^a-z]/gi, "");
+    const lead = SOFT.test(bare) && bare.length <= 3 && cur.length === 1 && !end && !gap;
+    if (!lead) flush();
   });
   flush();
   return out;

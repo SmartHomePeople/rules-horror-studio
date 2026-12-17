@@ -106,7 +106,7 @@ export class Car {
       const star = mesh(new THREE.TorusGeometry(0.08, 0.016, 6, 16).rotateY(Math.PI / 2), cr, this.nose); star.position.set(1.3, 0.97 * h, 0);
       for (const a of [0, 2.1, 4.2]) { const sp = mesh(boxGeo(V(-0.01, 0, -0.012), V(0.01, 0.07, 0.012)), cr, this.nose); sp.position.set(1.3, 0.97 * h, 0); sp.rotation.x = a; }
       for (const s of [-1, 1]) { bx(-2.2, 0.76, s * 0.86 - 0.012, 1.0, 0.8, s * 0.86 + 0.012, cr); bx(-0.52, 0.45, s * 0.86 - 0.01, -0.5, 0.92, s * 0.86 + 0.01, dk2); bx(0.42, 0.45, s * 0.86 - 0.01, 0.44, 0.92, s * 0.86 + 0.01, dk2); bx(-0.3, 0.86, s * 0.87 - 0.02, -0.1, 0.89, s * 0.87 + 0.02, cr); }
-      for (const w of this.wheels) { const ww = mesh(new THREE.CylinderGeometry(0.31, 0.31, 0.25, 18).rotateX(Math.PI / 2), lam("whitewall", () => ({ color: "#efe9d6" })), w); ww.position.z = 0.0; const hc = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.27, 14).rotateX(Math.PI / 2), cr, w); hc.position.z = 0; }
+      for (const w of this.wheels) { const ty = mesh(new THREE.CylinderGeometry(0.33, 0.33, 0.27, 18).rotateX(Math.PI / 2), lam("tyreW", () => ({ color: "#1d1d24" })), w); ty.position.z = 0.0; const ww = mesh(new THREE.CylinderGeometry(0.25, 0.25, 0.285, 18).rotateX(Math.PI / 2), lam("whitewall", () => ({ color: "#efe9d6" })), w); ww.position.z = 0.0; const hc = mesh(new THREE.CylinderGeometry(0.2, 0.2, 0.27, 14).rotateX(Math.PI / 2), cr, w); hc.position.z = 0; }
     }
     if (o.skin) {   // the near-side panel of the prototype: a thin slab the crew lift away
       this.g.add(this.skinG);
@@ -495,11 +495,11 @@ export class WhyWorld {
     mk("fin1", { color: "#5a7a9a", fin: true }); mk("fin2", { color: "#a85a4a", heavy: true });
     mk("proto", { color: "#e8d9a8", cut: true, fin: true });
     mk("A", { color: "#a3adc0", heavy: true }); mk("B", { color: "#e1d6a8", cut: true, fin: true });
-    mk("w111", { color: "#d9d0ae", cut: true, fin: true, w111: true });
+    mk("w111", { color: "#e9dfb8", cut: true, fin: true, w111: true });
     mk("mp0", { color: "#7a5a4a", heavy: true }); mk("mp1", { color: "#86886a" });
     mk("tst0", { color: "#b4443a", heavy: true });
     this.people = new CardPool(R, 150);
-    for (let k = 0; k < 2; k++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), new THREE.MeshBasicMaterial({ color: "#171326", transparent: true, opacity: 0.45, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.layers.set(NOINK); m.visible = false; R.add(m); this.blobs.push(m); }
+    for (let k = 0; k < 2; k++) { const m = new THREE.Mesh(new THREE.CircleGeometry(1, 20), new THREE.MeshBasicMaterial({ color: "#0d0a18", transparent: true, opacity: 0.8, depthWrite: false })); m.rotation.x = -Math.PI / 2; m.layers.set(NOINK); m.visible = false; R.add(m); this.blobs.push(m); }
     const bm = (tex: THREE.Texture, add = false) => new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false, opacity: 0, blending: add ? THREE.AdditiveBlending : THREE.NormalBlending, side: THREE.DoubleSide });
     const pg = new THREE.PlaneGeometry(1, 1);
     for (let i = 0; i < 110; i++) { const m = new THREE.Mesh(pg, bm(puffTex())); m.layers.set(NOINK); m.renderOrder = 4; m.visible = false; R.add(m); this.fxPuff.push(m); }
@@ -771,7 +771,7 @@ export class WhyWorld {
       const tStop = ls("n11") + 4.7, wx = 507.5, vx = 3.6;
       const x = t < tStop ? wx - vx * (tStop - t) : wx;
       const W = car("w111", x, 0, 0); W.spin(t < tStop ? vx * t : 0);
-      const lift = smooth((t - T_SKIN_FIN) / 0.6); W.ext.position.y = -lift * 1.5; W.ext.visible = lift < 0.99; W.st.cage.forEach((m) => (m.visible = lift > 0.02));
+      const lift = smooth((t - T_SKIN_FIN) / 1.1); W.ext.position.y = -lift * 1.7; W.ext.visible = lift < 0.99; W.st.cage.forEach((m) => (m.visible = lift > 0.02));
       const tC = T_SKIN_FIN + 0.6, uC = smooth((t - tC) / 1.0) * 0.55, uTt = smooth((t - tC - 0.15) / 1.0) * 0.45;
       W.pose(uC, uTt, 0, clamp01(0.2 + 0.6 * smooth((t - tC) / 0.8)), 0);
       if (t >= ls("n11")) EM({ p: [x - 2.6, 0.45, 0], t0: ls("n11") + 0.2, t1: tStop, n: 5, life: 0.9, period: 0.45, steady: true, v: [-1.0, 0.5, 0], spread: 0.5, grav: 0, size: 0.4, kind: "puff", op: 0.4 });

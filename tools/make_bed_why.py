@@ -93,7 +93,7 @@ for ev in T["events"]:
     if "voice" in ev:
         a, b = int((ev["s"] - 0.12) * SR), int((ev["e"] + 0.25) * SR); voice[max(0, a):b] = 0.0
 k = int(0.12 * SR); voice = np.convolve(voice, np.ones(k) / k, "same")
-mus_g = db(-16) + (1 - db(-16)) * voice; sfx_g = db(-30) + (1 - db(-30)) * voice
+mus_g = db(-20) + (1 - db(-16)) * voice; sfx_g = db(-30) + (1 - db(-30)) * voice
 mix = mus * mus_g[:, None] + sfx * sfx_g[:, None]
 pk = np.abs(mix).max(); mix = mix * min(1.0, db(-3) / pk)
 pcm = (np.clip(mix, -1, 1) * 32767).astype("<i2")

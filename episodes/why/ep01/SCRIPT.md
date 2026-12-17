@@ -121,3 +121,8 @@ Captions 1-3 words, small, bottom-centre, white, thin dark outline. Face-card sw
 - n5 `The boss says,` and n5b `It sounds backwards! Half a car designed to fall apart!` (owner request). Boss scene is dramatised, not sourced.
 - n9 now states `about 200 times your body weight` (197 g from 13.9 m/s over 5 cm; 3 elephants about 15 t vs 75 kg = 200x), so the unit does not change between 3 elephants and 20x.
 - Scenes: factory assembly line, workshop build and barricade crash, boss office, test facility, forecourt with the W111. Length about 63.6 s.
+
+## v8 (after round 7)
+- Captions: one word at a time (a short function word rides with the word it leads into). Whisper timings were checked against the voice energy envelope and the final mix (audio is aligned to voice.wav within 3 ms); the caption problem was 3-word groups showing words up to 0.6 s early, plus whisper placing a word 0.06 s after a short content word ("thick"/"steel"). A content word now holds 0.2 s before the next appears.
+- Music duck deepened (-16 to -20 dB); final mix -14.3 LUFS, TP -2.8 dBTP, 1 clipped sample.
+- Ending: last shot sweeps 8 m and pushes in rather than sitting still. Body sink slowed (0.6 to 1.1 s). W111: black tyres with white walls, lighter paint. Roof blob shadows darker.
