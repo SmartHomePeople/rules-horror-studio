@@ -30,29 +30,25 @@ The broadcast being the only non-local accent is deliberate: a national voice on
 
 ## Canon
 
-Written down before the vote is published, per PRODUCTION_STANDARDS §7. **Not to be confirmed in public.**
+Written down before the vote is published, per PRODUCTION_STANDARDS §7. **Not to be confirmed in public by Part 1.**
 
-The broadcast is the threat. There is no intruder on Halloway Road.
+**Owner correction (Part 2 session): the broadcast is a genuine warning, and Option B (keep the door closed and follow
+the broadcast) is the correct choice.** An earlier version of this note said the opposite (that the broadcast was the
+threat and A was correct). That was wrong and is withdrawn. The rendered Part 1 video is unchanged; only how it is read
+changes.
 
-The instructions are not protection, they are preparation: a house that locks itself in and kills its
-exterior lights is a house that has been made ready. "Turn off all exterior lights" is the tell —
-no genuine warning about a prowler asks you to make yourself harder to see.
+Definite (the owner's words): the broadcast was a warning about a real threat; B is correct; A was never correct.
 
-Alan Easton has worked this out. He is not trying to get in to hurt anyone; he is trying to get
-someone to **break protocol**, because a household that breaks protocol stops being readable. When
-number twelve lets him in, `A RESIDENCE HAS VIOLATED THE SAFETY PROTOCOL` is not a punishment notice
-— it is the broadcast recording a loss. Their lights going out is that house going dark *to the
-broadcast*. They are the only people on the road who are safe.
-
-The two doorbells are two different callers. The first is the broadcast's own instrument, which the
-camera cannot hold because there is nothing there for a camera to hold. The second is the real Alan
-Easton, come back to try once more.
-
-**Option A — open the door — is canonically correct.** Never say so. Part 1 resolves nothing.
+Proposed reading of the Part 1 beats under this canon (not yet approved, change freely): the threat is outside and imitates
+familiar faces and voices to gain entry (the `bc7` advisory is literal). The instructions are protection: lock up, lights off
+so there is nothing to see, do not answer a voice calling your name. The "Easton" at the door is the imitation: it stops
+mid-knock when something calls it away. Number twelve opened their door, the broadcast recorded the breach, and their lights
+went out; "nothing came for them" is the quiet after it was already inside. Nell's "Why does it want the lights off?" has a
+plain answer; Dad's "It's a warning, Nell" is simply true. Part 1 itself resolves nothing.
 
 ## The three placed clues
 
-The audience must be able to get it and still argue. All three are on screen; none is explained.
+The audience must be able to get it and still argue. All three are on screen; none is explained. (Read under the corrected canon above: clue 3 reads as the reverse of the original note: the dark house is a house that already lost.)
 
 1. **The hook.** Their house got the broadcast ten minutes before anyone else's. A public warning
    that arrives privately, first, is not a public warning.
@@ -67,7 +63,7 @@ episode.
 ## Hard rules for this episode
 
 - The impersonated person is **the neighbour**, never a member of the family.
-- **No smile, grin, or "don't smile back" as a tell, ever.** That belongs to another creator.
+- **No "don't smile back" rule, and nothing named or built like the Smiler (Read The Rules).** (Part 1 as rendered has no smiling figure. Part 2 uses one on the owner's instruction; see ep02.)
 - Nothing is resolved. The camera discrepancy is presented, not explained.
 - Both vote options carry real risk by the final frame. A is not a trap and B is not a trap.
 - The vote card gives neither option more visual weight: equal glow, equal size, **A on the left**.

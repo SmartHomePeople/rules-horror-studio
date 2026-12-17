@@ -2,7 +2,7 @@
 
 Series: `broadcast` · Episode 2 · Target 86–92 s vertical · Interactive (A/B vote)
 **Source: the owner's own script** (pasted in chat). This file is that script put into the episode format, wording kept
-as far as possible. My first draft is kept for reference as `SCRIPT_draft_v1_claude.md` and is **not** the plan.
+as far as possible, with the canon corrected and the hand/smile reveal restaged as the owner directed. My first draft is kept for reference as `SCRIPT_draft_v1_claude.md` and is **not** the plan.
 Status: awaiting the owner's answers to the open items below; nothing is built.
 
 ---
@@ -17,7 +17,7 @@ something was already there.
 | Voice | Who | Register |
 |---|---|---|
 | `nell` | Nell, 15. Narrator and POV, as in Part 1. | Flat, quiet, reporting. |
-| `broadcast` | The emergency broadcast. | **Deliberately flat and even: a machine reading** (overrides PRODUCTION_STANDARDS §2 on purpose). |
+| `broadcast` | The emergency broadcast: a real warning bulletin. | **Deliberately flat and even: a machine reading** (overrides PRODUCTION_STANDARDS §2 on purpose). |
 
 Silent on screen: Dad (grabs Arlo, leads them down), Arlo (carried, asleep or half-awake, never speaks), and the
 neighbour, **Alan Easton**, who stands at the camera, then walks away. No dialogue for any of them in this script.
@@ -40,7 +40,7 @@ Every hold creeps (no flat holds).
 | # | Beat | Shot intent | Line |
 |---|---|---|---|
 | 1 | Recap hook | The doorbell feed on the phone: Easton at the lens, exactly Part 1's last frame, slow push. | `nell_h1` "You chose to keep the door closed. And that may have just saved our lives." |
-| 2 | The neighbour | The phone feed, close. He stares straight into the lens. He does not knock. He does not move. | `nell_1` "The neighbour stood outside, staring straight into the camera. His face didn't move. He didn't knock again. He just stood there." |
+| 2 | The neighbour | The phone feed, close. He stares straight into the lens. He does not knock. He does not move. | `nell_1` "The neighbour stood outside, staring straight into the camera. His smile didn't move. He didn't knock again. He just stood there." |
 | 3 | Turns away | He turns slowly and walks out of the frame. | `nell_2` "Then, without warning, he turned around and walked away." |
 | 4 | Quiet | The empty step on the feed, then the dark window. Sound: the clock, the room. | `nell_3` "We watched him disappear into the dark." |
 | 5 | The broadcast again | Hard cut to the television, full-frame banner. | `bc1` "Attention. If you are still inside your home, proceed to your basement immediately. Do not use the front entrance. Do not look outside." |
@@ -48,8 +48,8 @@ Every hold creeps (no flat holds).
 | 7 | The window | The basement: a low room, a small window high in the wall, **open**, a curtain moving. | `nell_5` "But at the basement door, something was wrong. The small window was open. I was certain it had been locked." |
 | 8 | The breeze | The curtain lifting. Hold, creeping. | `nell_6` "A cold breeze moved the curtains." |
 | 9 | The scratching | Close on the window. Sound only: a soft scratch on the glass frame. | `nell_7` "Then I heard it. A soft scratching, from the other side of the window." |
-| 10 | The hand | Nell steps closer. Through the glass, a hand. | `nell_8` "I stepped closer. And through the glass, I saw a hand." |
-| 11 | Inside | Wider, behind Nell: the dark basement, and the hand now on the *inner* sill. | `nell_9` "Someone was already inside the basement." |
+| 10 | The hand | Nell steps closer to the window. On the **other side of the glass**, a hand pressed flat against the pane. Close, creeping in. | `nell_8` "I stepped closer. And through the glass, I saw a hand." |
+| 11 | **Inside** | Pull back and turn: there is no glass in the frame, **the window is open**, the "hand" is gone from the sill. Behind Nell, in the dark corner of the basement, someone is standing close with them: a face lit by the moon from the window, **smiling**, perfectly still. Nobody else reacts yet. Hold, creeping. | `nell_9` "Someone was already inside the basement." |
 | 12 | Contradiction | Back upstairs, as the television switches itself on again over the open basement door. | `bc2` "Attention. If you are hearing this message, do not enter your basement." |
 | 13 | Too late | The basement, from the stairs: the three of them at the bottom, the open window behind them. | `nell_10` "But it was too late. We were already there." |
 | 14 | Vote | The A/B card over a dimmed frame, A left, equal weight. | opt_a1 "Option A." · opt_a2 "Hide in the basement." · opt_b1 "Option B." · opt_b2 "Escape through the basement window." · cta "Comment A to hide. Comment B to escape." |
@@ -68,25 +68,30 @@ Equal weight, A on the left, no tick, no highlight. Each card appears as its opt
 are equal; "COMMENT A OR B" appears with the closing prompt. Captions are suppressed on the banner lines (`bc1`, `bc2`)
 and the vote narration.
 
-## Open items (I chose a default for each so the file is complete; change any of them)
+## Canon for Part 2 (corrected by the owner)
 
-1. **"His smile didn't move" → "His face didn't move."** Part 1's approved hard rule says no smile or "don't smile back"
-   as a tell, ever, and `CLAUDE.md` forbids anything from Read The Rules (the Smiler, "never smile back"). A neighbour who
-   stares into the camera with a fixed smile is that device. Say if you want it back and I will put it back.
-2. **Narration person.** Your text says "you" (the viewers) throughout. Part 1 is Nell narrating as "we". I kept "You chose…"
-   for the recap line only and put the rest in Nell's "we/I", so the series stays in one voice. "Dad grabbed Arlo" replaces
-   "You grabbed your family". Tell me if you want the whole episode in second person.
-3. **Canon.** Part 1's canon said the broadcast is the threat and A (open the door) was correct. This script opens "that may
-   have just saved our lives" and then has the broadcast send the family into a basement where someone already is, followed by
-   a second broadcast warning them not to. As written, the broadcast now both sends them there and warns them away. I have
-   not explained that; it reads as the broadcast contradicting itself. Do you want a new canon note for Part 2 (is the
-   intruder the neighbour, the broadcast's instrument, or number twelve's)? I need an answer before the Mac pipeline,
-   because the continuity map and the clues depend on it.
-4. **"Someone was already inside the basement."** The window is open and the hand is seen "through the glass", so on the
-   page the hand is outside and also inside. I staged it as: a hand at the glass, then the hand on the inner sill. Confirm.
-5. **The house has no basement yet.** The Part 1 set is one living room and hall. Part 2 needs a stair door, a short stair
-   and a low basement room with a high window: a new set piece on the locked look, plus a hand card, a curtain, and the
-   scratching sound. Arlo is carried, so he is a card on Dad's arm.
+Part 1 canon, as corrected: **the broadcast is a real warning and B was the correct choice.** The first bulletin in Part 2
+("proceed to your basement") is the broadcast doing its job; the second ("do not enter your basement") is the broadcast
+catching up with a threat that is already in the house, which is why it says it too late. The "hand" and the figure that
+turns out to be inside are the thing the advisory described: something that gains entry by imitation. Part 2 therefore
+rewards B (the family is alive and together) and still leaves them in danger, so the next vote is not a free answer.
+
+## Decisions taken from the owner's messages
+- **The hand is first seen from the other side of the glass, then the window is shown to be open, and someone is smiling
+  inside the basement with them.** Staged in shots 10-11. The smiling figure is silent and does not move.
+- **Smile restored** ("His smile didn't move"), since the owner now wants a smiling figure.
+
+## Open items (defaults chosen so the file is complete; change any)
+1. **Originality check.** A smiling figure stalking a house is close to Read The Rules' Smiler, which `CLAUDE.md` forbids us
+   to use. To stay clear: there is **no rule about smiling**, nobody says "don't smile back", the figure is never named, and
+   it is a single reveal, not a recurring creature. If you want it kept at a safe distance from that source, the alternative
+   is to make the figure's *face the wrong thing* (too still, no blink) rather than a smile. Your call.
+2. **Whose face the smiling figure has.** Default: the neighbour's (the same imitation that stared into the camera), so the
+   hard rule holds that only the neighbour is ever imitated, never Dad, Nell or Arlo. Say if it should be a stranger.
+3. **Narration person.** Recap line "You chose…" stays viewer-facing; the rest is Nell's "we/I" so the series stays in one
+   voice. Tell me if you want the whole episode in second person.
+4. **The basement is a new set piece** (stair door, short stair, low room, a high window that opens, a hand card, a curtain,
+   a face in a dark corner lit by the window). Arlo is carried by Dad as a card on his arm.
 
 ## Notes for the Mac session (phase 4 onward)
 
