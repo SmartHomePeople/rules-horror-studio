@@ -165,9 +165,11 @@ const FeedScene: React.FC<{ t: number; f: number; man: number; back?: boolean; u
           <ellipse cx={0} cy={60} rx={150} ry={170} fill={back ? "#1f4d33" : "#69b883"} stroke="#06140c" strokeWidth={10} />
           <path d="M-150 20 Q0 -140 150 20 Q150 -10 120 -60 Q0 -150 -120 -60 Q-150 -10 -150 20Z" fill="#2c6b43" stroke="#06140c" strokeWidth={9} />
           {!back && (<><ellipse cx={-52} cy={52} rx={22} ry={30} fill="#eafff0" stroke="#06140c" strokeWidth={7} /><ellipse cx={52} cy={52} rx={22} ry={30} fill="#eafff0" stroke="#06140c" strokeWidth={7} />
-          <circle cx={-52} cy={44} r={11} fill="#06140c" /><circle cx={52} cy={44} r={11} fill="#06140c" />
-          <path d="M-62 108 Q0 166 62 108" fill="none" stroke="#06140c" strokeWidth={11} strokeLinecap="round" /><path d="M-52 104 Q-26 90 0 100 Q26 90 52 104 Q26 116 0 108 Q-26 116 -52 104Z" fill="#244a33" stroke="#06140c" strokeWidth={6} />
-          <path d="M-80 -4 L-26 -16 M26 -16 L80 -4" stroke="#06140c" strokeWidth={11} strokeLinecap="round" />
+          <circle cx={-52} cy={52} r={0} fill="#06140c" />
+          <path d="M-100 98 Q0 128 100 98 Q60 200 0 204 Q-60 200 -100 98Z" fill="#0b1410" stroke="#06140c" strokeWidth={9} strokeLinejoin="round" />
+          {[...Array(11)].map((_, k) => { const x = -86 + k * 17.2, h = 22 + 8 * Math.sin((k / 10) * Math.PI); return <path key={k} d={`M${x - 7} ${104 + 3 * Math.sin((k / 10) * Math.PI)} L${x + 7} ${104 + 3 * Math.sin((k / 10) * Math.PI)} L${x} ${104 + h}Z`} fill="#eafff0" />; })}
+          {[...Array(9)].map((_, k) => { const th = Math.PI * ((k + 1) / 10), x = -80 * Math.cos(th), y = 118 + 82 * Math.sin(th); return <path key={k} d={`M${x - 6} ${y} L${x + 6} ${y} L${x} ${y - 20}Z`} fill="#eafff0" />; })}
+          <path d="M-52 94 Q-26 82 0 92 Q26 82 52 94 Q26 106 0 98 Q-26 106 -52 94Z" fill="#244a33" stroke="#06140c" strokeWidth={6} />
           </>)}
           <path d="M-70 106 Q0 90 70 106" fill="none" stroke="#2c6b43" strokeWidth={14} strokeLinecap="round" />
         </g>

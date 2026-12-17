@@ -228,8 +228,8 @@ const DEF_LIGHT = rad(-120);
 // ---------------- faces ----------------
 export type Expr = "neutral" | "stern" | "grin" | "laugh" | "whistle" | "nervous" | "shock" | "relief" | "relief_open" | "dazed"
   | "pained" | "smile" | "smile_closed" | "lick" | "flat" | "fixed";
-type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral";
-type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick";
+type EyeK = "dot" | "small" | "lid" | "slit" | "happy" | "dash" | "squeeze" | "shock" | "shockHalf" | "spiral" | "glow";
+type MouthK = "dash" | "frown" | "smirk" | "smile" | "smileWide" | "grin" | "laugh" | "o" | "O" | "wave" | "teeth" | "lick" | "rictus";
 /** eyes [back, front], brows [inner, outer] offsets in u (+ = down), mouth kind */
 const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: MouthK }> = {
   neutral: { eye: ["lid", "lid"], brow: [0, -1], mouth: "dash" },
@@ -246,7 +246,7 @@ const FACE: Record<Expr, { eye: [EyeK, EyeK]; brow: [number, number]; mouth: Mou
   smile: { eye: ["dot", "dot"], brow: [0, -1], mouth: "smirk" },
   smile_closed: { eye: ["happy", "happy"], brow: [0, -1], mouth: "smile" },
   lick: { eye: ["dot", "dot"], brow: [0, -1], mouth: "lick" },
-  fixed: { eye: ["dot", "dot"], brow: [0, 0], mouth: "smileWide" },   // a smile that does not change
+  fixed: { eye: ["glow", "glow"], brow: [0, 0], mouth: "rictus" },   // a smile that does not change
   flat: { eye: ["dot", "dot"], brow: [0, 0], mouth: "dash" },   // blank: eyes wide and fixed, mouth a straight line
 };
 const halfLid = (k: EyeK): EyeK => (k === "dot" || k === "small" ? "lid" : k === "lid" ? "slit" : k === "shock" ? "shockHalf" : k);
@@ -258,6 +258,7 @@ const eye = (p: Pen, kind: EyeK, x: number, ey: number, u: number, side: number,
   const lx = x + look * 3 * u, lw = 3.8 * u;
   switch (kind) {
     case "dot": p.ell(lx, ey, 3.8 * u, 5.5 * u, INK, 0); break;
+    case "glow": p.ell(lx, ey, 5.4 * u, 6.8 * u, WHITE, 2.6 * u); break;
     case "small": p.ell(lx, ey, 3 * u, 4.4 * u, INK, 0); break;
     case "lid": p.ell(lx, ey - u, 7 * u, 6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey - u], [x + 9 * u, ey - u]], lw); break;
     case "slit": p.ell(lx, ey, 7 * u, 2.6 * u, INK, 0, 0, 180); p.stroke([[x - 9 * u, ey], [x + 9 * u, ey]], lw); break;
@@ -301,6 +302,12 @@ const mouth = (p: Pen, kind: MouthK, mx: number, my: number, u: number, k = 1) =
       p.poly([[mx - 12 * u * k, my - 4 * u], [mx + 12 * u * k, my - 4 * u], [mx + 11 * u * k, my + 4 * u], [mx - 11 * u * k, my + 4 * u]], WHITE, 3 * u);
       for (const j of [-1, 0, 1]) p.stroke([[mx + j * 6 * u * k, my - 4 * u], [mx + j * 6 * u * k, my + 4 * u]], 1.5 * u);
       break;
+    case "rictus": {   // a very wide dark mouth full of small white teeth (the neighbour's smile)
+      const rx = 17 * u * k, ry = 9 * u, y0 = my - 3 * u; p.ell(mx, y0, rx, ry, MOUTH, 0, 0, 180);
+      const N = 11, w = (2 * rx) / N;
+      for (let i = 0; i < N; i++) { const x = mx - rx + w * (i + 0.5), h = (3.4 + 1.6 * Math.sin((i / (N - 1)) * Math.PI)) * u; p.poly([[x - w * 0.42, y0], [x + w * 0.42, y0], [x, y0 + h]], WHITE, 0); }
+      for (let i = 1; i < N - 1; i++) { const th = Math.PI * (i / (N - 1)), x = mx - rx * Math.cos(th), y = y0 + ry * Math.sin(th), h = 3 * u; p.poly([[x - w * 0.3, y], [x + w * 0.3, y], [x, y - h]], WHITE, 0); }
+      p.ell(mx, y0, rx, ry, null, 2.6 * u, 0, 180); break; }
     case "lick": p.arc(mx, my - 3 * u, 8 * u * k, 4.5 * u, 20, 160, mw); p.ell(mx + 6 * u * k, my + 3 * u, 3.6 * u, 4.6 * u, TONGUE, 2.4 * u); break;
   }
 };

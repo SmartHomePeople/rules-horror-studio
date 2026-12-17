@@ -19,7 +19,7 @@ ONE-FRAME ANOMALIES 0
 
 == IMAGE ==
 LUMA mean 0.188 (min 0.051 @0:58.73, max 0.308 @0:50.03)
-CONTRAST (std) mean 0.186; p2 0.029; p98 0.681
+CONTRAST (std) mean 0.186; p2 0.029; p98 0.682
 SATURATION mean 0.590 (min 0.246, max 0.852)
 NEAR-BLACK frames 0
 BLOWN frames 0
@@ -30,14 +30,14 @@ LUMA FLICKER (sign-reversing frame to frame) 2 frames
   0:18.40 (f552) amplitude 0.0400
 
 == CAMERA ==
-MOTION MIX still 1299 (61%), drift 577 (27%), glide 171 (8%), snap 61 (3%), fast 6 (0%), cut 9 (0%)
+MOTION MIX still 1296 (61%), drift 580 (27%), glide 170 (8%), snap 62 (3%), fast 6 (0%), cut 9 (0%)
   measured at 180 px wide; 1 px here = 6.0 px at output
-  camera is moving in 38% of frame gaps
+  camera is moving in 39% of frame gaps
   NOTE: a mean-difference metric reports most of 'drift' as still. Trust this split, not that one.
-SPEED median 0.045 px/f, p90 0.936, max 168.30 @0:18.40
-  of which PAN median 0.015 px/f, ZOOM median 0.024 px/f at the frame edge
-  zoom-only frames (pan < 0.08 but zoom >= 0.08): 293 -- these are push-ins a translation-only metric would call 'still'
-STATIC HOLDS (>=8 f with a dead camera) 30
+SPEED median 0.047 px/f, p90 0.936, max 168.59 @0:18.40
+  of which PAN median 0.016 px/f, ZOOM median 0.024 px/f at the frame edge
+  zoom-only frames (pan < 0.08 but zoom >= 0.08): 295 -- these are push-ins a translation-only metric would call 'still'
+STATIC HOLDS (>=8 f with a dead camera) 31
   0:00.20 for 0.27 s
   0:03.77 for 0.27 s
   0:04.07 for 0.27 s
@@ -45,12 +45,13 @@ STATIC HOLDS (>=8 f with a dead camera) 30
   0:06.03 for 0.63 s
   0:06.77 for 0.97 s
   0:08.40 for 0.67 s
-  0:09.57 for 0.60 s
+  0:09.57 for 0.47 s
   0:10.47 for 0.87 s
   0:12.10 for 0.40 s
-  0:14.23 for 0.37 s
+  0:14.27 for 0.33 s
   0:14.67 for 0.37 s
-  0:15.10 for 3.27 s
+  0:15.10 for 0.43 s
+  0:15.57 for 2.80 s
   0:18.60 for 8.33 s
   0:32.60 for 0.27 s
   0:33.50 for 0.60 s
@@ -62,9 +63,8 @@ STATIC HOLDS (>=8 f with a dead camera) 30
   0:44.37 for 0.33 s
   0:44.80 for 0.63 s
   0:46.53 for 0.37 s
-  0:47.00 for 0.30 s
 CAMERA JUMPS (>12 px/f, no cut) 18
-  0:18.40 168.3 px/f
+  0:18.40 168.6 px/f
   0:32.53 62.1 px/f
   0:32.90 28.0 px/f
   0:33.17 39.1 px/f
