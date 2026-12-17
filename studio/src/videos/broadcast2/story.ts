@@ -73,7 +73,7 @@ const GL: Cam = c([5.95, 1.5, 3.02], [3.75, 1.2, 3.02], 48);
 export const SHOTS: ShotDef[] = [
   S(1, "recap", 0, "dim", "phone", 0, "the doorbell feed, Part 1's last frame: the neighbour looking up into the lens; creep",
     [0, FEED], [A("nell_1") - 0.1, FEED]),
-  S(2, "stare", A("nell_1") - 0.1, "tvfront", "room", 6, "through the door glass: he stands on the step, smiling, perfectly still",
+  S(2, "stare", A("nell_1") - 0.1, "tvfront", "room", 2.5, "through the door glass: he stands on the step, smiling, perfectly still",
     [A("nell_1") - 0.1, c([5.95, 1.5, 3.02], [3.75, 1.2, 3.02], 52)], [A("turn") + 0.9, c([5.55, 1.5, 3.02], [3.75, 1.2, 3.02], 46)]),
   S(3, "leaves", A("turn") + 0.9, "dim", "phone", 0, "the doorbell feed again: he walks up the path with his back to us and is lost in the dark; the step is empty",
     [A("turn") + 0.9, FEED], [A("bc1") - 0.05, FEED]),
@@ -90,7 +90,7 @@ export const SHOTS: ShotDef[] = [
   S(9, "hand", A("nell_8") - 0.1, "cellar", "cellar", 4, "Nell steps closer: on the other side of the glass, a hand pressed to the pane",
     [A("nell_8") - 0.1, c([BX + 3.7, 1.55, 0.25], [BX + 6, 1.7, 0.0], 47)], [A("reveal") - 0.05, c([BX + 3.9, 1.55, 0.18], [BX + 6, 1.7, 0.0], 45)]),
   S(10, "reveal", A("reveal") - 0.05, "cellar", "cellar", 7, "the window is open; the hand is gone; in the corner, close to them, the smiling neighbour",
-    [A("reveal") - 0.05, c([BX + 0.7, 1.35, 1.4], [BX + 5.0, 1.35, -0.62], 61)], [A("tv2") - 0.1, c([BX + 0.7, 1.35, 1.4], [BX + 5.0, 1.35, -0.62], 58)]),
+    [A("reveal") - 0.05, c([BX + 0.7, 1.35, 1.4], [BX + 5.0, 1.35, -0.62], 61)], [A("tv2") - 0.1, c([BX + 0.9, 1.35, 1.2], [BX + 4.9, 1.3, -0.7], 58)]),
   S(11, "screen_bc2", A("tv2") - 0.1, "alert", "screen", 0, "the television, upstairs, switches itself on: banner",
     [A("tv2") - 0.1, c([9, 1, -1], [9, 1, -4], 40)], [A("nell_10") - 0.1, c([9, 1, -1], [9, 1, -4], 40)]),
   S(12, "trapped", A("nell_10") - 0.1, "cellar", "cellar", 6, "from the stairs: the three at the bottom, the open window behind them, the smiling neighbour closer",

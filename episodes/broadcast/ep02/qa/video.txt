@@ -9,45 +9,47 @@ FAST/TRANSITION RUNS (decorrelated >2 f -- crossfade, flash or whip, NOT cuts) 2
   0:18.37-0:18.57 (6 f)
   0:54.57-0:54.77 (6 f)
 SHOTS declared 13; mean length 5.70 s; shortest 2.87 s, longest 11.93 s
-FROZEN RUNS (>=12 f with no change) 4
+FROZEN RUNS (>=12 f with no change) 5
   0:37.00 for 0.57 s (f1110-1127)
   0:52.23 for 2.33 s (f1567-1637)
   1:02.60 for 0.43 s (f1878-1891)
-  1:03.30 for 0.50 s (f1899-1914)
+  1:03.30 for 1.50 s (f1899-1944)
+  1:05.60 for 0.53 s (f1968-1984)
 ONE-FRAME ANOMALIES 0
 
 == IMAGE ==
-LUMA mean 0.190 (min 0.051 @1:02.60, max 0.300 @0:50.03)
-CONTRAST (std) mean 0.205; p2 0.021; p98 0.719
-SATURATION mean 0.553 (min 0.245, max 0.871)
+LUMA mean 0.188 (min 0.048 @1:02.60, max 0.300 @0:50.03)
+CONTRAST (std) mean 0.203; p2 0.020; p98 0.714
+SATURATION mean 0.553 (min 0.245, max 0.869)
 NEAR-BLACK frames 0
 BLOWN frames 0
 SHADOW CRUSH (>25% of frame under 2% luma) 0 frames
 HIGHLIGHT CLIP (>12% of frame over 98% luma) 0 frames
 LUMA FLICKER (sign-reversing frame to frame) 1 frames
-  0:13.27 (f398) amplitude 0.0043
+  0:13.27 (f398) amplitude 0.0045
 
 == CAMERA ==
-MOTION MIX still 1513 (68%), drift 503 (23%), glide 148 (7%), snap 37 (2%), fast 12 (1%), cut 10 (0%)
+MOTION MIX still 1501 (68%), drift 514 (23%), glide 150 (7%), snap 36 (2%), fast 12 (1%), cut 10 (0%)
   measured at 180 px wide; 1 px here = 6.0 px at output
-  camera is moving in 31% of frame gaps
+  camera is moving in 32% of frame gaps
   NOTE: a mean-difference metric reports most of 'drift' as still. Trust this split, not that one.
-SPEED median 0.035 px/f, p90 0.493, max 150.45 @0:18.40
-  of which PAN median 0.014 px/f, ZOOM median 0.016 px/f at the frame edge
-  zoom-only frames (pan < 0.08 but zoom >= 0.08): 286 -- these are push-ins a translation-only metric would call 'still'
-STATIC HOLDS (>=8 f with a dead camera) 31
+SPEED median 0.039 px/f, p90 0.492, max 168.98 @0:04.40
+  of which PAN median 0.014 px/f, ZOOM median 0.020 px/f at the frame edge
+  zoom-only frames (pan < 0.08 but zoom >= 0.08): 287 -- these are push-ins a translation-only metric would call 'still'
+STATIC HOLDS (>=8 f with a dead camera) 33
   0:00.20 for 0.27 s
   0:03.77 for 0.27 s
   0:04.07 for 0.27 s
   0:05.13 for 0.37 s
   0:05.57 for 0.40 s
-  0:06.07 for 0.27 s
-  0:06.37 for 0.30 s
+  0:06.07 for 0.60 s
   0:06.77 for 0.97 s
   0:08.40 for 0.67 s
   0:09.57 for 0.60 s
   0:10.47 for 0.87 s
   0:12.10 for 0.40 s
+  0:14.23 for 0.37 s
+  0:14.70 for 0.33 s
   0:15.10 for 3.27 s
   0:18.60 for 8.33 s
   0:32.60 for 0.27 s
@@ -60,30 +62,28 @@ STATIC HOLDS (>=8 f with a dead camera) 31
   0:44.37 for 0.33 s
   0:44.80 for 0.63 s
   0:46.53 for 0.63 s
-  0:51.27 for 0.53 s
-CAMERA JUMPS (>12 px/f, no cut) 7
-  0:12.63 23.4 px/f
+CAMERA JUMPS (>12 px/f, no cut) 6
   0:32.53 28.1 px/f
   0:32.90 28.0 px/f
   0:46.47 15.4 px/f
   0:47.33 16.2 px/f
-  0:54.70 12.1 px/f
+  0:54.70 12.2 px/f
   0:54.73 12.3 px/f
 
 == PER SHOT ==
-  recap      0:00.00-0:04.40  4.40s luma 0.188 sat 0.323 cam 0.11 px/f  still 26%
-  stare      0:04.40-0:13.33  8.93s luma 0.214 sat 0.637 cam 0.04 px/f  still 78%  <-- DEAD CAMERA
-  leaves     0:13.33-0:18.40  5.07s luma 0.146 sat 0.324 cam 0.05 px/f  still 75%  <-- DEAD CAMERA
+  recap      0:00.00-0:04.40  4.40s luma 0.188 sat 0.323 cam 0.11 px/f  still 27%
+  stare      0:04.40-0:13.33  8.93s luma 0.214 sat 0.636 cam 0.04 px/f  still 79%  <-- DEAD CAMERA
+  leaves     0:13.33-0:18.40  5.07s luma 0.146 sat 0.325 cam 0.03 px/f  still 86%  <-- DEAD CAMERA
   screen_bc1 0:18.40-0:26.97  8.57s luma 0.274 sat 0.259 cam 0.02 px/f  still 98%  <-- DEAD CAMERA
   downstairs 0:26.97-0:31.90  4.93s luma 0.246 sat 0.491 cam 1.03 px/f  still 6%
   cellar_in  0:31.90-0:37.60  5.70s luma 0.120 sat 0.788 cam 0.05 px/f  still 64%  <-- DEAD CAMERA
   breeze     0:37.60-0:41.33  3.73s luma 0.219 sat 0.746 cam 0.14 px/f  still 35%
   scratch    0:41.33-0:46.00  4.67s luma 0.233 sat 0.730 cam 0.07 px/f  still 57%
   hand       0:46.00-0:50.23  4.23s luma 0.268 sat 0.681 cam 0.11 px/f  still 33%
-  reveal     0:50.23-0:54.60  4.37s luma 0.096 sat 0.863 cam 0.02 px/f  still 91%  <-- DEAD CAMERA
+  reveal     0:50.23-0:54.60  4.37s luma 0.096 sat 0.861 cam 0.06 px/f  still 66%  <-- DEAD CAMERA
   screen_bc2 0:54.60-0:59.33  4.73s luma 0.285 sat 0.285 cam 0.03 px/f  still 96%  <-- DEAD CAMERA
-  trapped    0:59.33-1:02.20  2.87s luma 0.105 sat 0.825 cam 0.10 px/f  still 33%
-  vote       1:02.20-1:14.10 11.90s luma 0.105 sat 0.550 cam 0.01 px/f  still 97%  <-- DEAD CAMERA
+  trapped    0:59.33-1:02.20  2.87s luma 0.105 sat 0.825 cam 0.10 px/f  still 34%
+  vote       1:02.20-1:14.10 11.90s luma 0.096 sat 0.548 cam 0.01 px/f  still 97%  <-- DEAD CAMERA
 
 CONTACT SHEETS 38 written to episodes/broadcast/ep02/qa/video/sheet_*.jpg (60 frames each, frame + timestamp burned in)
 

@@ -185,7 +185,7 @@ const PhoneFeed: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, 
   const sid = SHOTS[shot].id, push = sid === "recap" ? 0.45 * clamp(age / 4.4) : 0;       // 0 until the reveal, then in on the lens until only grain is left
   const scale = 1 + 5.2 * (push * push * (3 - 2 * push)), grainK = 0.25 + 0.75 * push;
   const ring = 0;
-  const w0 = ls("turn") + 0.35, w1 = le("nell_3") + 0.6, walkU = sid === "leaves" ? clamp((t - w0) / (w1 - w0)) : 0, manA = sid === "leaves" ? 1 - clamp((walkU - 0.5) / 0.5) : 1;
+  const w0 = ls("turn") + 0.35, w1 = le("nell_3") + 0.6, walkU = sid === "leaves" ? clamp((t - w0) / (w1 - w0)) : 0, manA = sid === "leaves" ? 1 - clamp((walkU - 0.25) / 0.45) : 1;
   const stamp = `10:${String(27 + Math.floor(t / 60)).padStart(2, "0")}:${String(Math.floor(40 + (t % 60))).padStart(2, "0")}`;
   const intro = clamp(age / 0.18);
   return (
@@ -257,11 +257,11 @@ const VoteCard: React.FC<{ t: number }> = ({ t }) => {
   );
   return (
     <AbsoluteFill style={{ alignItems: "center", top: 330 }}>
-      <div style={{ width: 1000, transform: `scale(${1 + 0.09 * clamp((t - t0) / 12)}) translateY(${-30 * clamp((t - t0) / 12)}px)`, transformOrigin: "50% 40%" }}>
+      <div style={{ width: 1000, transform: `scale(${0.9 + 0.09 * clamp((t - t0) / 12)}) translateY(${-30 * clamp((t - t0) / 12)}px)`, transformOrigin: "50% 40%" }}>
         <div style={{ fontFamily: FONT, fontSize: 82, color: "#fff", textAlign: "center", textShadow: outline(6), opacity: k(0), marginBottom: 56 }}>WHAT SHOULD THEY DO?</div>
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           {card("A", "HIDE IN THE BASEMENT", "", kAt(ls("optA")))}
-          {card("B", "ESCAPE THROUGH THE WINDOW", "", kAt(ls("optB")))}
+          {card("B", "ESCAPE THROUGH THE BASEMENT WINDOW", "", kAt(ls("optB")))}
         </div>
         <div style={{ fontFamily: FONT, fontSize: 52, color: "#fff", textAlign: "center", textShadow: outline(5), opacity: kAt(ls("ctaon")) * (0.8 + 0.2 * Math.sin(t * 5)), marginTop: 64 }}>COMMENT A OR B</div>
       </div>

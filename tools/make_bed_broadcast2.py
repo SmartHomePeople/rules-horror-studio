@@ -89,7 +89,7 @@ put(sfx, wind / rms(wind) * db(-30) + flut / rms(flut) * db(-40), b0, 1.0, 0.0)
 for k in ("scr1", "scr2", "scr3"):
     n = int(0.42 * SR); t_ = np.arange(n) / SR
     sc = bp(rng.standard_normal(n), 1800, 7000) * (0.5 + 0.5 * np.sin(2 * np.pi * 32 * t_)) * np.sin(np.pi * t_ / 0.42) ** 1.5
-    put(sfx, sc / rms(sc) * db(-27), s(k), 1.0, 0.3)
+    put(sfx, sc / rms(sc) * db(-23), s(k), 1.0, 0.3)
 # the palm on the glass: one soft thump
 put(sfx, mixs(thud(150, 0.25, 0.04), 0.4 * click(900, 0.06)), s("handon"), db(-20), 0.3)
 # the reveal: the window swings in, a hard low hit, and the swell under the held smile

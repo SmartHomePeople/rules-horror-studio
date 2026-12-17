@@ -1,0 +1,142 @@
+{
+ "_doc": "broadcast ep02 (Part 2). Facts reach the household and the audience; events act on them. Run: python3 skills/animated-short-studio/scripts/continuity_map.py episodes/broadcast/ep02/continuity.json --timing studio/src/videos/broadcast2/timing.json",
+ "facts": {
+  "recap": "part 1: the door stayed closed (B) and the neighbour is on the doorbell camera",
+  "neighbour_stays": "the neighbour stands outside smiling, does not knock",
+  "neighbour_leaves": "the neighbour turned and walked away into the dark",
+  "bulletin_basement": "bulletin: go to the basement, do not use the front entrance, do not look outside",
+  "family_below": "the family goes down to the basement",
+  "window_open": "the small basement window is open although Nell was sure it was locked",
+  "breeze": "a cold breeze moves the curtains",
+  "scratching": "a soft scratching from the other side of the window",
+  "hand": "a hand on the glass from the outside",
+  "figure_inside": "someone is already inside the basement with them",
+  "bulletin_warns": "bulletin: do not enter your basement (too late)"
+ },
+ "events": [
+  {
+   "id": "nell_h1",
+   "actor": "nell",
+   "delivers": [
+    "recap"
+   ],
+   "to": [
+    "*"
+   ]
+  },
+  {
+   "id": "nell_1",
+   "actor": "nell",
+   "requires": [
+    "recap"
+   ],
+   "delivers": [
+    "neighbour_stays"
+   ]
+  },
+  {
+   "id": "nell_2",
+   "actor": "nell",
+   "requires": [
+    "neighbour_stays"
+   ],
+   "delivers": [
+    "neighbour_leaves"
+   ]
+  },
+  {
+   "id": "nell_3",
+   "actor": "nell",
+   "requires": [
+    "neighbour_leaves"
+   ]
+  },
+  {
+   "id": "bc1",
+   "actor": "broadcast",
+   "requires": [
+    "neighbour_leaves"
+   ],
+   "delivers": [
+    "bulletin_basement"
+   ]
+  },
+  {
+   "id": "nell_4",
+   "actor": "nell",
+   "requires": [
+    "bulletin_basement"
+   ],
+   "delivers": [
+    "family_below"
+   ]
+  },
+  {
+   "id": "nell_5",
+   "actor": "nell",
+   "requires": [
+    "family_below"
+   ],
+   "delivers": [
+    "window_open"
+   ]
+  },
+  {
+   "id": "nell_6",
+   "actor": "nell",
+   "requires": [
+    "window_open"
+   ],
+   "delivers": [
+    "breeze"
+   ]
+  },
+  {
+   "id": "nell_7",
+   "actor": "nell",
+   "requires": [
+    "breeze"
+   ],
+   "delivers": [
+    "scratching"
+   ]
+  },
+  {
+   "id": "nell_8",
+   "actor": "nell",
+   "requires": [
+    "scratching"
+   ],
+   "delivers": [
+    "hand"
+   ]
+  },
+  {
+   "id": "nell_9",
+   "actor": "nell",
+   "requires": [
+    "hand"
+   ],
+   "delivers": [
+    "figure_inside"
+   ]
+  },
+  {
+   "id": "bc2",
+   "actor": "broadcast",
+   "requires": [
+    "figure_inside"
+   ],
+   "delivers": [
+    "bulletin_warns"
+   ]
+  },
+  {
+   "id": "nell_10",
+   "actor": "nell",
+   "requires": [
+    "bulletin_warns"
+   ]
+  }
+ ]
+}

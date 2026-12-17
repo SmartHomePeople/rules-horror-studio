@@ -1,0 +1,44 @@
+CONTINUITY MAP
+13 placed events, 11 declared facts
+
+== TIMELINE ==
+    0.30s nell_h1    nell     delivers recap -> *
+    4.51s nell_1     nell     delivers neighbour_stays -> all; requires recap
+   11.52s nell_2     nell     delivers neighbour_leaves -> all; requires neighbour_stays
+   14.49s nell_3     nell     requires neighbour_leaves
+   18.45s bc1        broadcast delivers bulletin_basement -> all; requires neighbour_leaves
+   27.12s nell_4     nell     delivers family_below -> all; requires bulletin_basement
+   31.99s nell_5     nell     delivers window_open -> all; requires family_below
+   37.71s nell_6     nell     delivers breeze -> all; requires window_open
+   41.45s nell_7     nell     delivers scratching -> all; requires breeze
+   46.11s nell_8     nell     delivers hand -> all; requires scratching
+   50.37s nell_9     nell     delivers figure_inside -> all; requires hand
+   54.76s bc2        broadcast delivers bulletin_warns -> all; requires figure_inside
+   59.43s nell_10    nell     requires bulletin_warns
+
+== SETUP AND PAYOFF ==
+  [ok]     'breeze' set up at 37.71s, used later
+  [ok]     'bulletin_basement' set up at 18.45s, used later
+  [ok]     'bulletin_warns' set up at 54.76s, used later
+  [ok]     'family_below' set up at 27.12s, used later
+  [ok]     'figure_inside' set up at 50.37s, used later
+  [ok]     'hand' set up at 46.11s, used later
+  [ok]     'neighbour_leaves' set up at 11.52s, used later
+  [ok]     'neighbour_stays' set up at 4.51s, used later
+  [ok]     'recap' set up at 0.30s, used later
+  [ok]     'scratching' set up at 41.45s, used later
+  [ok]     'window_open' set up at 31.99s, used later
+
+== ORDERING PROBLEMS ==
+  none: every event acts only on information that has already reached it
+
+== PACING ==
+  first event 0.30s, last 61.40s
+  [MEDIUM] 2.00s with no story event between nell_3 and bc1 (from 16.45s)
+  [MEDIUM] 2.60s with no story event between nell_4 and nell_5 (from 29.39s)
+  [MEDIUM] 1.90s with no story event between nell_6 and nell_7 (from 39.55s)
+  [MEDIUM] 1.30s with no story event between nell_7 and nell_8 (from 44.81s)
+  [MEDIUM] 1.50s with no story event between nell_8 and nell_9 (from 48.87s)
+  [MEDIUM] 2.30s with no story event between nell_9 and bc2 (from 52.46s)
+
+SUMMARY critical 0, high 0, medium 0

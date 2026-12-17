@@ -6,8 +6,8 @@ INTEGRATED -14.2 LUFS   (target -14.0 LUFS)
 RANGE      4.9 LU
 TRUE PEAK  -2.4 dBFS   (ceiling -1.0 dBTP)
 VERDICT loudness is 0.2 LU under target  (ok)
-SAMPLE PEAK +0.59 dBFS
-CLIPPED SAMPLES 974  <-- FIX
+SAMPLE PEAK +0.58 dBFS
+CLIPPED SAMPLES 948  <-- FIX
   NOTE a low-bitrate preview copy can overshoot on decode even when the master is clean.
   Check the deliverable itself before treating this as a mix defect.
 
@@ -23,7 +23,7 @@ HISS MARGIN low band is +46.7 dB above the high band
 == VOICE AGAINST THE BED ==
 measured from stems: voice.wav against bed.wav
   bc2         54.76s margin +11.6 dB
-  nell_7      41.45s margin +13.1 dB
+  nell_7      41.45s margin +11.6 dB
   nell_8      46.11s margin +13.4 dB
   cta         69.91s margin +13.5 dB
   opt_b1      66.19s margin +13.5 dB

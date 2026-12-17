@@ -353,7 +353,7 @@ export class BroadcastWorld {
       b.add(boxGeo(V(x0 - 0.04, ya, za), V(x0 + 0.1, yb, zb)), trim);
     // glazing bars across the pane (they read as "through glass" in every shot taken through it)
     const pm = (pane.z0 + pane.z1) / 2, py = (pane.y0 + pane.y1) / 2;
-    void pm; void py; b.add(boxGeo(V(x0 - 0.01, pane.y0, pane.z1 - 0.1), V(x0 + 0.05, pane.y1, pane.z1 - 0.06)), doorM); b.add(boxGeo(V(x0 - 0.01, 1.26, pane.z0), V(x0 + 0.05, 1.30, pane.z1)), doorM);
+    void pm; void py; b.add(boxGeo(V(x0 - 0.01, pane.y0 - 0.02, pane.z1 - 0.1), V(x0 + 0.05, pane.y1 + 0.02, pane.z1 - 0.06)), doorM); b.add(boxGeo(V(x0 - 0.01, 1.26, pane.z0 - 0.02), V(x0 + 0.05, 1.30, pane.z1 + 0.02)), doorM);
     // coat hooks with coats on the south wall by the door, a shoe rack
     const coat = (z: number, col: string) => b.add(boxGeo(V(x0 + 0.1, 0.9, z - 0.2), V(x0 + 0.34, 1.9, z + 0.2)), lam("coat" + col, () => ({ color: col })));
     b.add(boxGeo(V(x0 + 0.02, 1.95, 3.5), V(x0 + 0.1, 2.0, 4.3)), trim); coat(3.7, "#3a4a6a"); coat(4.05, "#7a5a3a");
