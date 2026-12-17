@@ -323,7 +323,61 @@ export class WhyWorld {
     bx(124.0, 0.1, -6.5, 126.8, 0.36, -4.5, M("anvilB", "#555b68"));
     bx(125.4, 0.36, -5.85, 125.5, 1.5, -5.15, slab);     // the thick steel plate
     bx(124.5, 0.36, -6.2, 125.0, 1.4, -6.0, dkM); bx(124.5, 0.36, -4.8, 125.0, 1.4, -4.6, dkM);
-    for (const x of [120, 140, 160, 180]) bx(x, 0.1, -13.6, x + 3, 2.2, -12.6, M("cab", "#5f6a7c"));
+    // ---- the hall dressed like a real motor works: painted dado, steel columns, high windows, sawtooth roof, pipework, machine tools, a second line, forklifts, pallets ----
+    {
+      const grn = M("dadoG", "#4f7a6a"), cream = M("dadoC", "#d8d0b6"), colB = M("colB", "#34436a"), yel = M("yelF", "#e0b43a"), macG = M("macG", "#5a7a68"), macO = M("macO", "#c8742a"), macD = M("macD", "#3d4250"), rub = M("rubF", "#2a2a30");
+      const pipeR = M("pipeR", "#b4443a"), pipeB = M("pipeB", "#3f6a9a"), pipeG = M("pipeG", "#6a8a5a"), wood = M("pallet", "#a9814f"), crate = M("crateF", "#b88f5c"), sky = M("winSkyF", "#e4eef6"), roofD = M("roofDk", "#454a5c"), shade = M("shadeL", "#2f3a50"), dBlue = M("drumB", "#2f5f8f"), dRed = M("drumR", "#b4443a"), chain = M("chainF", "#2a2d38");
+      const x0 = FACT.x0, x1 = FACT.x1;
+      const wheel = (x: number, y: number, z: number, r: number) => b.add(new THREE.CylinderGeometry(r, r, 0.26, 12).rotateX(Math.PI / 2).translate(x, y, z), rub);
+      // painted dado both long walls, cream rail on top
+      bx(x0 + 0.3, 0, -13.97, x1 - 0.3, 2.3, -13.9, grn); bx(x0 + 0.3, 2.3, -13.97, x1 - 0.3, 2.4, -13.88, cream);
+      bx(x0 + 0.3, 0, 13.9, x1 - 0.3, 2.3, 13.97, grn); bx(x0 + 0.3, 2.3, 13.88, x1 - 0.3, 2.4, 13.97, cream);
+      // tall steel-framed daylight windows high on both long walls
+      for (let x = x0 + 5; x < x1 - 5; x += 6) {
+        for (const [zA, zB] of [[-13.97, -13.9], [13.9, 13.97]] as number[][]) {
+          bx(x, 4.6, zA, x + 3.6, 8.0, zB, sky);
+          for (let k = 0; k <= 3; k++) bx(x + k * 1.2 - 0.04, 4.6, Math.min(zA, zB) - 0.01, x + k * 1.2 + 0.04, 8.0, Math.max(zA, zB) + 0.01, colB);
+          for (const y of [4.6, 5.75, 6.9, 8.0]) bx(x, y - 0.04, Math.min(zA, zB) - 0.01, x + 3.6, y + 0.04, Math.max(zA, zB) + 0.01, colB);
+        }
+      }
+      // steel columns with yellow footings, either side of the aisle, and roof frames between them
+      for (let x = x0 + 8; x < x1; x += 14) for (const z of [-9.2, 9.2]) { if (z > 0 && x < 146) continue; bx(x, 0, z - 0.28, x + 0.56, 8.4, z + 0.28, colB); bx(x - 0.12, 0, z - 0.4, x + 0.68, 0.7, z + 0.4, yel); bx(x - 0.1, 8.0, z - 0.45, x + 0.66, 8.4, z + 0.45, colB); }
+      for (let x = x0 + 8; x < x1; x += 14) { bx(x, 8.4, -9.5, x + 0.56, 8.75, 9.5, colB); for (let k = 0; k < 6; k++) { bx(x + 0.1, 8.75, -9 + k * 3.6, x + 0.18, 9.0, -8.5 + k * 3.6, colB); } }
+      // the sawtooth roof: solid strips with daylight between them (light bars fall across the floor)
+      for (let x = x0; x < x1 - 4; x += 9) bx(x, 9.0, -14.4, x + 5, 9.3, 14.4, roofD);
+      // lamp shades over the hanging lamps
+      for (let x = x0 + 6; x < x1; x += 15) for (const z of [-8, 8]) { b.add(new THREE.CylinderGeometry(0.12, 0.7, 0.55, 12).translate(x + 0.2, 7.55, z), shade); bx(x + 0.18, 7.9, z - 0.02, x + 0.22, 8.2, z + 0.02, chain); }
+      // pipework along both walls
+      bx(x0 + 0.3, 5.1, -13.85, x1 - 0.3, 5.3, -13.65, pipeR); bx(x0 + 0.3, 5.5, -13.85, x1 - 0.3, 5.66, -13.69, pipeB); bx(x0 + 0.3, 3.0, -13.85, x1 - 0.3, 3.14, -13.71, pipeG);
+      bx(x0 + 0.3, 5.1, 13.65, x1 - 0.3, 5.3, 13.85, pipeR); bx(x0 + 0.3, 5.5, 13.69, x1 - 0.3, 5.66, 13.85, pipeB);
+      for (let x = x0 + 9; x < x1; x += 14) { bx(x, 0.4, -13.84, x + 0.14, 5.3, -13.7, pipeR); bx(x + 0.5, 0.4, -13.84, x + 0.64, 3.1, -13.7, pipeG); }
+      // floor safety lanes
+      for (const z of [-6.05, 6.0, -11.0]) bx(x0 + 2, 0.025, z - 0.07, x1 - 2, 0.04, z + 0.07, yel);
+      // north wall: machine tools in a row (presses, lathes, drill presses, a parts rack)
+      for (let i = 0, x = 130; x < x1 - 4; i++, x += 9) {
+        const kind = i % 4;
+        if (kind === 0) { bx(x, 0, -13.8, x + 2.6, 0.55, -11.9, macD); bx(x + 0.2, 0.55, -13.6, x + 0.65, 3.4, -12.1, macG); bx(x + 1.95, 0.55, -13.6, x + 2.4, 3.4, -12.1, macG); bx(x, 3.4, -13.7, x + 2.6, 4.3, -11.9, macG); bx(x + 1.0, 1.9, -13.1, x + 1.6, 3.4, -12.4, macO); bx(x + 0.5, 0.55, -13.2, x + 2.1, 0.95, -12.2, macD); }
+        else if (kind === 1) { bx(x, 0.8, -13.7, x + 3.4, 1.2, -12.4, macG); bx(x + 0.2, 0, -13.5, x + 0.5, 0.8, -12.6, macD); bx(x + 2.9, 0, -13.5, x + 3.2, 0.8, -12.6, macD); bx(x, 1.2, -13.7, x + 1.0, 2.2, -12.4, macO); b.add(new THREE.CylinderGeometry(0.28, 0.28, 0.4, 14).rotateZ(Math.PI / 2).translate(x + 1.25, 1.75, -13.05), macD); bx(x + 2.6, 1.2, -13.4, x + 3.2, 1.8, -12.7, macG); }
+        else if (kind === 2) { bx(x, 0, -13.7, x + 0.3, 3.3, -13.4, colB); bx(x - 0.3, 0, -13.8, x + 0.6, 0.35, -12.8, macD); bx(x - 0.2, 2.3, -13.7, x + 0.7, 3.3, -12.8, macO); bx(x + 0.1, 1.2, -13.0, x + 0.2, 2.3, -12.9, macD); bx(x - 0.5, 1.0, -13.4, x + 0.9, 1.1, -12.4, macD); }
+        else { for (const dx of [0, 3.2]) bx(x + dx, 0, -13.7, x + dx + 0.12, 3.0, -13.5, colB); for (const y of [0.4, 1.3, 2.2]) { bx(x, y, -13.8, x + 3.32, y + 0.08, -13.0, macD); for (let k = 0; k < 4; k++) bx(x + 0.15 + k * 0.8, y + 0.08, -13.6, x + 0.8 + k * 0.8, y + 0.7, -13.1, crate); } }
+      }
+      // the second assembly line: bare chassis frames on a belt, engines waiting
+      bx(130, 0.1, -11.4, 188, 0.5, -9.2, M("belt2", "#4d5260")); bx(130, 0.5, -11.4, 188, 0.56, -9.2, MT("hazB", hazardTex()));
+      for (let x = 132; x < 186; x += 8) {
+        bx(x, 0.62, -10.9, x + 4.8, 0.82, -10.7, macD); bx(x, 0.62, -9.9, x + 4.8, 0.82, -9.7, macD);
+        for (const dx of [0.3, 1.7, 3.1, 4.5]) bx(x + dx, 0.62, -10.9, x + dx + 0.15, 0.78, -9.7, macD);
+        bx(x + 3.6, 0.82, -10.7, x + 4.6, 1.5, -9.9, macO);
+        for (const dx of [0.7, 4.1]) for (const z of [-11.05, -9.55]) wheel(x + dx, 0.62 + 0.4, z, 0.4);
+      }
+      // overhead chain hoists with hanging chassis
+      for (const x of [150, 163, 176]) { bx(x + 0.1, 5.6, -6.58, x + 0.14, 8.0, -6.5, chain); bx(x, 5.0, -6.8, x + 4.2, 5.14, -6.3, macD); bx(x, 4.6, -6.8, x + 0.14, 5.0, -6.3, macD); bx(x + 4.06, 4.6, -6.8, x + 4.2, 5.0, -6.3, macD); bx(x + 4.0, 5.6, -6.58, x + 4.04, 8.0, -6.5, chain); bx(x + 1.4, 5.14, -6.7, x + 1.5, 5.8, -6.4, macD); }
+      // south side (beyond the camera's low path): forklifts, pallets, crates, drums
+      for (const fx of [152, 176]) { bx(fx, 0.25, 8.2, fx + 2.2, 1.0, 9.4, M("forkY", "#e2a82a")); bx(fx + 0.1, 1.0, 8.3, fx + 1.4, 2.4, 9.3, macD); bx(fx + 0.2, 2.35, 8.25, fx + 1.5, 2.45, 9.35, M("forkY", "#e2a82a")); bx(fx + 2.2, 0.2, 8.4, fx + 2.34, 2.8, 8.6, macD); bx(fx + 2.2, 0.2, 9.0, fx + 2.34, 2.8, 9.2, macD); bx(fx + 2.34, 0.25, 8.4, fx + 3.6, 0.35, 8.55, macD); bx(fx + 2.34, 0.25, 9.05, fx + 3.6, 0.35, 9.2, macD); wheel(fx + 0.5, 0.3, 8.2, 0.3); wheel(fx + 1.8, 0.3, 8.2, 0.3); wheel(fx + 0.5, 0.3, 9.4, 0.3); wheel(fx + 1.8, 0.3, 9.4, 0.3); }
+      for (let i = 0; i < 9; i++) { const px = 150 + i * 4.4, pz = 11.2 + (i % 2) * 1.2; bx(px, 0.1, pz, px + 1.6, 0.3, pz + 1.2, wood); const hgt = 0.6 + (i % 3) * 0.55; bx(px + 0.1, 0.3, pz + 0.1, px + 1.5, 0.3 + hgt, pz + 1.1, i % 2 ? crate : M("crateD", "#8a6a44")); }
+      for (let i = 0; i < 7; i++) b.add(new THREE.CylinderGeometry(0.4, 0.4, 0.95, 12).translate(186 - (i % 4) * 0.9, 0.58, 12.4 - Math.floor(i / 4) * 0.9), i % 2 ? dBlue : dRed);
+      // west gate area: stacks of crates and a wheel rack beside the entrance
+      for (let i = 0; i < 4; i++) bx(103 + i * 0.1, 0.1 + i * 0.7, 9.8, 105.4, 0.8 + i * 0.7, 11.6, i % 2 ? crate : M("crateD", "#8a6a44"));
+    }
     // wall year: 1952 on the factory's west wall (a calendar, text-free apart from the year)
     // ---- engineering office, workshop, executive office: open-fronted rooms, floors, back walls, furniture ----
     const GL = lam("glassR", () => ({ color: "#bcd6e6", transparent: true, opacity: 0.14, depthWrite: false })), dk = lam("dkM", () => ({ color: "#3a3d4a" }));
@@ -584,13 +638,13 @@ export class WhyWorld {
       });
       // two on the belt side lifting a steel panel, two carrying one the length of the hall, the crane lifting another
       const cax = 108 + ((t * 2.6) % 60);
-      person("worker", cax, -8.6, { face: "neutral", pose: { la: 1.1, ra: 1.1, stride: Math.round(Math.sin(t * 7) * 2) / 2 }, y: 0.1 + Math.abs(Math.sin(t * 7)) * 0.03 });
-      person("worker2", cax + 2.5, -8.6, { face: "neutral", pose: { la: 1.1, ra: 1.1, stride: Math.round(Math.sin(t * 7 + 1) * 2) / 2 }, flip: true, y: 0.1 + Math.abs(Math.sin(t * 7 + 1)) * 0.03 });
-      this.dyn.carry1.position.set(cax + 1.25, 1.1, -8.6); this.dyn.carry1.visible = near(cax, 130);
+      person("worker", cax, -7.2, { face: "neutral", pose: { la: 1.1, ra: 1.1, stride: Math.round(Math.sin(t * 7) * 2) / 2 }, y: 0.1 + Math.abs(Math.sin(t * 7)) * 0.03 });
+      person("worker2", cax + 2.5, -7.2, { face: "neutral", pose: { la: 1.1, ra: 1.1, stride: Math.round(Math.sin(t * 7 + 1) * 2) / 2 }, flip: true, y: 0.1 + Math.abs(Math.sin(t * 7 + 1)) * 0.03 });
+      this.dyn.carry1.position.set(cax + 1.25, 1.1, -7.2); this.dyn.carry1.visible = near(cax, 130);
       const cbx = 190 - ((t * 2.2 + 20) % 70);
-      person("worker2", cbx, -10.2, { face: "neutral", flip: true, pose: { la: 1.1, ra: 1.1, stride: Math.round(Math.sin(t * 7 + 2) * 2) / 2 } });
-      person("mech", cbx - 2.5, -10.2, { face: "neutral", pose: { la: 1.1, ra: 1.1, stride: Math.round(Math.sin(t * 7 + 3) * 2) / 2 } });
-      this.dyn.carry2.position.set(cbx - 1.25, 1.1, -10.2); this.dyn.carry2.visible = near(cbx, 130);
+      person("worker2", cbx, -7.9, { face: "neutral", flip: true, pose: { la: 1.1, ra: 1.1, stride: Math.round(Math.sin(t * 7 + 2) * 2) / 2 } });
+      person("mech", cbx - 2.5, -7.9, { face: "neutral", pose: { la: 1.1, ra: 1.1, stride: Math.round(Math.sin(t * 7 + 3) * 2) / 2 } });
+      this.dyn.carry2.position.set(cbx - 1.25, 1.1, -7.9); this.dyn.carry2.visible = near(cbx, 130);
       const crx = 106 + ((t - 3) * 2.2 % 70), cr0 = Math.max(106, crx);
       this.dyn.crane.position.set(cr0, 5.6, 6.55); this.dyn.craneCable.position.set(cr0, 5.6, 6.55); this.dyn.craneCable.scale.set(1, 2.4, 1); this.dyn.craneCable.position.y = 5.6; this.dyn.crane.visible = this.dyn.craneCable.visible = near(cr0, 140);
       // the hammer test: a worker hits a thick steel plate; it rings, sparks fly, it does not bend
@@ -692,17 +746,17 @@ export class WhyWorld {
         void kk;
       }
       // the elephants (three, dropped onto the rigid car's cabin on "three"), twenty little dummies onto the crumple car's on "twenty"
-      { const on = t > T_ELE && t < T_ELE_OFF + 0.2; const bl = this.blobs[0]; bl.visible = on; if (on) { bl.position.set(xW + 0.2, 1.62, zA); bl.scale.set(1.5, 0.9, 1); } }
+      { const on = t > T_ELE && t < T_ELE_OFF + 0.2; const bl = this.blobs[0]; bl.visible = on; if (on) { bl.position.set(xW + 0.2, 1.5, zA); bl.scale.set(1.5, 0.9, 1); } }
       for (let k = 0; k < 3; k++) {
         const age = t - T_ELE - k * 0.16;
-        if (age > 0 && t < T_ELE_OFF + 0.2) { const y = lerp(9 + k * 3, 1.55 + k * 2.5, ease(age / 0.34)); const dir = t > T_ELE_OFF ? ease((t - T_ELE_OFF) / 0.2) : 0;
+        if (age > 0 && t < T_ELE_OFF + 0.2) { const y = lerp(9 + k * 3, 1.32 + k * 1.3, ease(age / 0.34)); const dir = t > T_ELE_OFF ? ease((t - T_ELE_OFF) / 0.2) : 0;
           this.people.put(elephantTex(), [xW + 0.2 + (k % 2 ? 0.25 : -0.2), y + dir * 6, zA], cam, 2.6, 0.69, { flip: true }); }
       }
       { const on = t > T_TWENTY && t < ls("n10") - 0.15; const bl = this.blobs[1]; bl.visible = on; if (on) { bl.position.set(B.g.position.x, 1.62, zB + 0.2); bl.scale.set(0.9, 0.5, 1); } }
       const nMini = 20;
       for (let k = 0; k < nMini; k++) {
         const age = t - T_TWENTY - k * 0.045;
-        if (age > 0 && t < ls("n10") - 0.15) { const col = k % 5, row = Math.floor(k / 5), yy = lerp(8 + k * 0.1, 1.6 + row * 0.34, ease(age / 0.3)); const xk = B.g.position.x - 0.55 + col * 0.34;
+        if (age > 0 && t < ls("n10") - 0.15) { const col = k % 5, row = Math.floor(k / 5), yy = lerp(8 + k * 0.1, 1.5 + row * 0.34, ease(age / 0.3)); const xk = B.g.position.x - 0.55 + col * 0.34;
           person("dummy", xk, zB + 0.2 + (k % 2) * 0.2, { face: "calm", heat: 0, h: 0.5, y: yy }); }
       }
       // crew: they walk, point, one carries a clipboard, one waves clear before the run
