@@ -1,5 +1,7 @@
 # SNOW DAY, Part 2: both branches (made after the Part 1 vote)
 
+**Result of the Part 1 vote: B (keep it locked).** The script for this branch is in `SCRIPT.md`.
+
 Format: same as Part 1 v2.
 - 50–60 s, with the hook in the first 2 s.
 - Rules arrive as texts.
