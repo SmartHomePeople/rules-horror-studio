@@ -73,7 +73,7 @@ const GL: Cam = c([5.95, 1.5, 3.02], [3.75, 1.2, 3.02], 48);
 export const SHOTS: ShotDef[] = [
   S(1, "recap", 0, "dim", "phone", 0, "the doorbell feed, Part 1's last frame: the neighbour looking up into the lens; creep",
     [0, FEED], [A("nell_1") - 0.1, FEED]),
-  S(2, "stare", A("nell_1") - 0.1, "tvfront", "room", 2.5, "through the door glass: he stands on the step, smiling, perfectly still",
+  S(2, "stare", A("nell_1") - 0.1, "tvfront", "room", 0, "through the door glass: he stands on the step, smiling, perfectly still",
     [A("nell_1") - 0.1, c([5.95, 1.5, 3.02], [3.75, 1.2, 3.02], 52)], [A("turn") + 0.9, c([5.55, 1.5, 3.02], [3.75, 1.2, 3.02], 46)]),
   S(3, "leaves", A("turn") + 0.9, "dim", "phone", 0, "the doorbell feed again: he walks up the path with his back to us and is lost in the dark; the step is empty",
     [A("turn") + 0.9, FEED], [A("bc1") - 0.05, FEED]),
