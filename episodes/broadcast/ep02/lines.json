@@ -1,35 +1,120 @@
 {
  "speed": 1.08,
  "default_voice": "bf_emma",
- "_comment": "Part 2 (Part 1 vote: B). Voices: nell=bf_emma, dad=bm_george, easton=bm_lewis, broadcast=am_michael (the broadcast is deliberately flat and polite). The dark beats are scored sound-and-image beats, not dead air: set their pauses in voice_opts.json (nell_3b, bc5c, bc6b). The vote narration is slower than Part 1's first cut: the letters are their own lines with a beat after each.",
+ "_comment": "Part 2 from the owner's script. Voices: nell=bf_emma, broadcast=am_michael (flat). The quiet beats are scored, not dead air: set their pauses in voice_opts.json. Vote narration as Part 1: letters are their own lines with a beat after each.",
  "lines": [
-  {"id": "nell_h1", "voice": "bf_emma", "text": "The broadcast thanked us for staying indoors. Nobody had told it we were.", "pause": 0.5},
-  {"id": "bc1", "voice": "am_michael", "text": "Compliance detected. This residence is secure.", "pause": 0.3},
-  {"id": "bc2", "voice": "am_michael", "text": "Occupants detected. Three.", "pause": 0.6},
-  {"id": "easton1", "voice": "bm_lewis", "text": "Nell. It's Alan Easton. I know you can hear this.", "pause": 0.3},
-  {"id": "dad_1", "voice": "bm_george", "text": "Don't answer him.", "pause": 0.4},
-  {"id": "nell_1", "voice": "bf_emma", "text": "He said my name. That was rule three.", "pause": 0.5},
-  {"id": "easton2", "voice": "bm_lewis", "text": "Whatever it asks you next, ask yourself why.", "pause": 0.6},
-  {"id": "bc3", "voice": "am_michael", "text": "Turn off all interior lights. Turn off this screen last.", "pause": 0.5},
-  {"id": "nell_2", "voice": "bf_emma", "text": "Dad did it without asking why. That was the worst part.", "pause": 1.0},
-  {"id": "bc4", "voice": "am_michael", "text": "Remain still. Remain silent. A count will now be taken.", "pause": 1.4},
-  {"id": "nell_3", "voice": "bf_emma", "text": "We sat in the dark and listened to the clock.", "pause": 1.2},
-  {"id": "nell_3b", "voice": "bf_emma", "text": "Across the road, number twelve was dark too. Nobody there was being counted.", "pause": 2.0},
-  {"id": "bc5a", "voice": "am_michael", "text": "One.", "pause": 1.0},
-  {"id": "bc5b", "voice": "am_michael", "text": "Two.", "pause": 1.0},
-  {"id": "bc5c", "voice": "am_michael", "text": "Three.", "pause": 3.0},
-  {"id": "bc6a", "voice": "am_michael", "text": "One.", "pause": 1.0},
-  {"id": "bc6b", "voice": "am_michael", "text": "Two.", "pause": 2.5},
-  {"id": "bc7", "voice": "am_michael", "text": "Occupants detected. Two.", "pause": 0.5},
-  {"id": "nell_4", "voice": "bf_emma", "text": "Arlo was asleep on the sofa. I had my hand on his foot.", "pause": 0.5},
-  {"id": "nell_5", "voice": "bf_emma", "text": "I never felt him go.", "pause": 1.0},
-  {"id": "dad_2", "voice": "bm_george", "text": "Nell. Where is Arlo.", "pause": 0.6},
-  {"id": "bc8", "voice": "am_michael", "text": "The missing occupant will be returned. Remain in position.", "pause": 0.6},
-  {"id": "easton3", "voice": "bm_lewis", "text": "It doesn't give anything back. Open the door, Nell. Please.", "pause": 1.0},
-  {"id": "opt_a1", "voice": "bf_emma", "text": "Option A.", "pause": 0.5, "speed": 1.0},
-  {"id": "opt_a2", "voice": "bf_emma", "text": "Open the door, and let Easton in.", "pause": 0.55, "speed": 1.12},
-  {"id": "opt_b1", "voice": "bf_emma", "text": "Option B.", "pause": 0.5, "speed": 1.0},
-  {"id": "opt_b2", "voice": "bf_emma", "text": "Stay in position, and wait for him to be returned.", "pause": 0.7, "speed": 1.12},
-  {"id": "cta", "voice": "bf_emma", "text": "Comment A to open the door. Comment B to wait.", "pause": 0.3, "speed": 1.15}
+  {
+   "id": "nell_h1",
+   "voice": "bf_emma",
+   "text": "You chose to keep the door closed. And that may have just saved our lives.",
+   "pause": 0.6
+  },
+  {
+   "id": "nell_1",
+   "voice": "bf_emma",
+   "text": "The neighbour stood outside, staring straight into the camera. His face didn't move. He didn't knock again. He just stood there.",
+   "pause": 0.8
+  },
+  {
+   "id": "nell_2",
+   "voice": "bf_emma",
+   "text": "Then, without warning, he turned around and walked away.",
+   "pause": 0.4
+  },
+  {
+   "id": "nell_3",
+   "voice": "bf_emma",
+   "text": "We watched him disappear into the dark.",
+   "pause": 1.4
+  },
+  {
+   "id": "bc1",
+   "voice": "am_michael",
+   "text": "Attention. If you are still inside your home, proceed to your basement immediately. Do not use the front entrance. Do not look outside.",
+   "pause": 0.6
+  },
+  {
+   "id": "nell_4",
+   "voice": "bf_emma",
+   "text": "Dad grabbed Arlo. We headed downstairs.",
+   "pause": 0.6
+  },
+  {
+   "id": "nell_5",
+   "voice": "bf_emma",
+   "text": "But at the basement door, something was wrong. The small window was open. I was certain it had been locked.",
+   "pause": 0.7
+  },
+  {
+   "id": "nell_6",
+   "voice": "bf_emma",
+   "text": "A cold breeze moved the curtains.",
+   "pause": 0.9
+  },
+  {
+   "id": "nell_7",
+   "voice": "bf_emma",
+   "text": "Then I heard it. A soft scratching, from the other side of the window.",
+   "pause": 0.9
+  },
+  {
+   "id": "nell_8",
+   "voice": "bf_emma",
+   "text": "I stepped closer. And through the glass, I saw a hand.",
+   "pause": 1.1
+  },
+  {
+   "id": "nell_9",
+   "voice": "bf_emma",
+   "text": "Someone was already inside the basement.",
+   "pause": 1.2
+  },
+  {
+   "id": "bc2",
+   "voice": "am_michael",
+   "text": "Attention. If you are hearing this message, do not enter your basement.",
+   "pause": 0.8
+  },
+  {
+   "id": "nell_10",
+   "voice": "bf_emma",
+   "text": "But it was too late. We were already there.",
+   "pause": 1.0
+  },
+  {
+   "id": "opt_a1",
+   "voice": "bf_emma",
+   "text": "Option A.",
+   "pause": 0.5,
+   "speed": 1.0
+  },
+  {
+   "id": "opt_a2",
+   "voice": "bf_emma",
+   "text": "Hide in the basement.",
+   "pause": 0.55,
+   "speed": 1.12
+  },
+  {
+   "id": "opt_b1",
+   "voice": "bf_emma",
+   "text": "Option B.",
+   "pause": 0.5,
+   "speed": 1.0
+  },
+  {
+   "id": "opt_b2",
+   "voice": "bf_emma",
+   "text": "Escape through the basement window.",
+   "pause": 0.7,
+   "speed": 1.12
+  },
+  {
+   "id": "cta",
+   "voice": "bf_emma",
+   "text": "Comment A to hide. Comment B to escape.",
+   "pause": 0.3,
+   "speed": 1.15
+  }
  ]
 }
