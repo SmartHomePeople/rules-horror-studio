@@ -49,7 +49,7 @@ Every hold creeps (no flat holds).
 | 8 | The breeze | The curtain lifting. Hold, creeping. | `nell_6` "A cold breeze moved the curtains." |
 | 9 | The scratching | Close on the window. Sound only: a soft scratch on the glass frame. | `nell_7` "Then I heard it. A soft scratching, from the other side of the window." |
 | 10 | The hand | Nell steps closer to the window. On the **other side of the glass**, a hand pressed flat against the pane. Close, creeping in. | `nell_8` "I stepped closer. And through the glass, I saw a hand." |
-| 11 | **Inside** | Pull back and turn: there is no glass in the frame, **the window is open**, the "hand" is gone from the sill. Behind Nell, in the dark corner of the basement, someone is standing close with them: a face lit by the moon from the window, **smiling**, perfectly still. Nobody else reacts yet. Hold, creeping. | `nell_9` "Someone was already inside the basement." |
+| 11 | **Inside** | Pull back and turn: there is no glass in the frame, **the window is open**, the "hand" is gone from the sill. Behind Nell, in the dark corner of the basement, someone is standing close with them: **Easton's face**, lit by the moon from the window, **smiling**, perfectly still. Nobody else reacts yet. Hold, creeping. | `nell_9` "Someone was already inside the basement." |
 | 12 | Contradiction | Back upstairs, as the television switches itself on again over the open basement door. | `bc2` "Attention. If you are hearing this message, do not enter your basement." |
 | 13 | Too late | The basement, from the stairs: the three of them at the bottom, the open window behind them. | `nell_10` "But it was too late. We were already there." |
 | 14 | Vote | The A/B card over a dimmed frame, A left, equal weight. | opt_a1 "Option A." · opt_a2 "Hide in the basement." · opt_b1 "Option B." · opt_b2 "Escape through the basement window." · cta "Comment A to hide. Comment B to escape." |
@@ -86,8 +86,7 @@ rewards B (the family is alive and together) and still leaves them in danger, so
    to use. To stay clear: there is **no rule about smiling**, nobody says "don't smile back", the figure is never named, and
    it is a single reveal, not a recurring creature. If you want it kept at a safe distance from that source, the alternative
    is to make the figure's *face the wrong thing* (too still, no blink) rather than a smile. Your call.
-2. **Whose face the smiling figure has.** Default: the neighbour's (the same imitation that stared into the camera), so the
-   hard rule holds that only the neighbour is ever imitated, never Dad, Nell or Arlo. Say if it should be a stranger.
+2. **Whose face the smiling figure has: decided by the owner, the neighbour's (Alan Easton's).** Same face as the figure that stared into the camera, so only the neighbour is ever imitated, never Dad, Nell or Arlo. The figure in the basement is the same imitation that was at the front door.
 3. **Narration person.** Recap line "You chose…" stays viewer-facing; the rest is Nell's "we/I" so the series stays in one
    voice. Tell me if you want the whole episode in second person.
 4. **The basement is a new set piece** (stair door, short stair, low room, a high window that opens, a hand card, a curtain,
