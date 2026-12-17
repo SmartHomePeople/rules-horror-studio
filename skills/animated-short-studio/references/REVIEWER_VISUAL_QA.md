@@ -86,3 +86,10 @@ Per issue:
 
 **Blocking.** A visual continuity defect — flicker, vanishing geometry, a character changing between shots — is
 CRITICAL and stops the release.
+
+
+## Added: realism (owner rules)
+- Read the project's realism note. For each location view three full-size frames and count the props and light source;
+  an interior with fewer than 8 distinct props or a street with only a wall and a car is a HIGH.
+- For each character confirm 3+ clothing details and a unique silhouette; costume changes between shots are a defect.
+- Run `qa_density.py` and `qa_lipsync.py`. A character line with no visible moving mouth is a MEDIUM unless declared off-screen.

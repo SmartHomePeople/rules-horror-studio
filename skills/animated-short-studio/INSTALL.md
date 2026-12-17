@@ -67,3 +67,7 @@ Then ask for the five reviewers.
 **Never travels:** characters, places, props, plot, dialogue, rules, episode events. Each project is its own
 folder and starts empty. For a sequel, read the previous episode's outline deliberately — that is the one
 sanctioned exception, and it is a read, not a default.
+
+
+## Windows
+See `WINDOWS.md` (install steps, Git Bash/WSL for the shell scripts, `faster-whisper` instead of `mlx-whisper`, review-only use in chat).

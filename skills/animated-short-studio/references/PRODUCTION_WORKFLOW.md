@@ -95,3 +95,7 @@ five. Continue until the stopping criteria are met; escalate rather than loop mo
 
 Deliver: final video, audio mix, supporting files, the final QA report, known limitations, and any unresolved
 issues or accepted exceptions. State plainly what was verified against the newest render and what was not.
+
+
+## Realism gate (added)
+Before stills: write the realism note (REALISM_STANDARDS.md section 5). After the full render run `qa_density.py`, `qa_lipsync.py` and `qa_pacing.py` alongside the other QA scripts.

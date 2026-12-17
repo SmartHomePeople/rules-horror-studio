@@ -27,6 +27,7 @@ Load the other reference files only when you reach the phase that needs them:
 | `references/PRODUCTION_STANDARDS.md` | always, first |
 | `references/PRODUCTION_WORKFLOW.md` | always, phase 1 |
 | `references/LOOK_BIBLE.md` | building or restyling the 3D look |
+| `references/REALISM_STANDARDS.md` | building any location or character: set dressing, costumes, mouths. Read before building the world |
 | `references/AGENT_OWNERSHIP.md` | before putting more than one agent on a project |
 | `references/REVIEW_PROTOCOL.md` | phase 9, before the reviewers start |
 | `references/REVIEWER_*.md` | one per reviewer, at phase 9 |
@@ -47,6 +48,8 @@ Load the other reference files only when you reach the phase that needs them:
   folder. Only the standards and the QA machinery travel.
 - **Reference footage is study material.** Measure it, write down numbers, never publish, commit or redistribute
   the frames.
+- **Realistic, lived-in scenes.** No plain empty worlds. Follow `references/REALISM_STANDARDS.md`: dense set dressing, costume
+  detail per character, and every spoken character line seen with a moving mouth. `qa_density.py` and `qa_lipsync.py` must pass.
 - **Originality.** World, rules, characters, villain, script and voices are always our own.
 
 ## The measurement scripts
@@ -56,6 +59,12 @@ All take a rendered file and write both a human report and JSON. No OpenCV, no s
 ```bash
 # every frame: structure, cuts, freezes, one-frame pops, flicker, colour, camera pan AND zoom
 python scripts/qa_video.py render.mp4 qa/ --shots shots.json --sheets
+
+# empty-looking shots (flat walls, nothing in the world)
+python scripts/qa_density.py render.mp4 --shots shots.json [--exempt mist_shot_id]
+
+# every character line is seen being spoken (shots.json lists which faces are visible per shot)
+python scripts/qa_lipsync.py voice/lines_timed.json shots.json --speakers nell=nell,dad=dad [--offscreen bc1]
 
 # voice gaps: flags any silence over the limit, longer if people are walking
 python scripts/qa_pacing.py voice/lines_timed.json --max-gap 1.2
