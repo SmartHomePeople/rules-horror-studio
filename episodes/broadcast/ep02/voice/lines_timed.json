@@ -2,119 +2,119 @@
  {
   "id": "nell_h1",
   "s": 0.3,
-  "e": 4.006,
+  "e": 4.002,
   "voice": "bf_emma",
   "text": "You chose to keep the door closed. And that may have just saved our lives."
  },
  {
   "id": "nell_1",
-  "s": 4.506,
-  "e": 10.819,
+  "s": 4.502,
+  "e": 10.815,
   "voice": "bf_emma",
   "text": "The neighbour stood outside, staring straight into the camera. His smile didn't move. He didn't knock again. He just stood there."
  },
  {
   "id": "nell_2",
-  "s": 11.519,
-  "e": 14.193,
+  "s": 11.515,
+  "e": 14.189,
   "voice": "bf_emma",
   "text": "Then, without warning, he turned around and walked away."
  },
  {
   "id": "nell_3",
-  "s": 14.493,
-  "e": 16.454,
+  "s": 14.489,
+  "e": 16.45,
   "voice": "bf_emma",
   "text": "We watched him disappear into the dark."
  },
  {
   "id": "bc1",
-  "s": 18.454,
-  "e": 26.521,
+  "s": 17.35,
+  "e": 25.417,
   "voice": "am_michael",
   "text": "Attention. If you are still inside your home, proceed to your basement immediately. Do not use the front entrance. Do not look outside."
  },
  {
   "id": "nell_4",
-  "s": 27.121,
-  "e": 29.386,
+  "s": 26.017,
+  "e": 28.281,
   "voice": "bf_emma",
   "text": "Dad grabbed Arlo. We headed downstairs."
  },
  {
   "id": "nell_5",
-  "s": 31.986,
-  "e": 37.111,
+  "s": 29.481,
+  "e": 34.607,
   "voice": "bf_emma",
   "text": "But at the basement door, something was wrong. The small window was open. I was certain it had been locked."
  },
  {
   "id": "nell_6",
-  "s": 37.711,
-  "e": 39.548,
+  "s": 35.207,
+  "e": 37.044,
   "voice": "bf_emma",
   "text": "A cold breeze moved the curtains."
  },
  {
   "id": "nell_7",
-  "s": 41.448,
-  "e": 44.806,
+  "s": 38.944,
+  "e": 42.302,
   "voice": "bf_emma",
   "text": "Then I heard it. A soft scratching, from the other side of the window."
  },
  {
   "id": "nell_8",
-  "s": 46.106,
-  "e": 48.873,
+  "s": 43.602,
+  "e": 46.369,
   "voice": "bf_emma",
   "text": "I stepped closer. And through the glass, I saw a hand."
  },
  {
   "id": "nell_9",
-  "s": 50.373,
-  "e": 52.46,
+  "s": 47.869,
+  "e": 49.957,
   "voice": "bf_emma",
   "text": "Someone was already inside the basement."
  },
  {
   "id": "nell_10",
-  "s": 55.66,
-  "e": 56.972,
+  "s": 53.157,
+  "e": 54.467,
   "voice": "bf_emma",
   "text": "We were already down there."
  },
  {
   "id": "opt_a1",
-  "s": 59.172,
-  "e": 60.007,
+  "s": 56.667,
+  "e": 57.503,
   "voice": "bf_emma",
   "text": "Option A."
  },
  {
   "id": "opt_a2",
-  "s": 60.507,
-  "e": 61.713,
+  "s": 58.003,
+  "e": 59.208,
   "voice": "bf_emma",
   "text": "Hide in the basement."
  },
  {
   "id": "opt_b1",
-  "s": 62.263,
-  "e": 63.042,
+  "s": 59.758,
+  "e": 60.538,
   "voice": "bf_emma",
   "text": "Option B."
  },
  {
   "id": "opt_b2",
-  "s": 63.542,
-  "e": 65.278,
+  "s": 61.038,
+  "e": 62.773,
   "voice": "bf_emma",
   "text": "Escape through the basement window."
  },
  {
   "id": "cta",
-  "s": 65.978,
-  "e": 68.373,
+  "s": 63.473,
+  "e": 65.868,
   "voice": "bf_emma",
   "text": "Comment A to hide. Comment B to escape."
  }

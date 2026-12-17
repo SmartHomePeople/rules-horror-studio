@@ -143,5 +143,5 @@ export const EASTON_WALK: Walk = (() => {
   w.speed = 1.55; return w;
 })();
 /** Dad (carrying Arlo) and Nell cross the room to the cellar door */
-export const WALK_DAD: Walk = { pts: [[9.15, ROOM.floor, 0.0], [9.5, ROOM.floor, -1.3], [10.5, ROOM.floor, -3.5], [10.75, ROOM.floor, -5.2]], t0: A("grab") + 0.2, speed: 1.15 };
-export const WALK_NELL: Walk = { pts: [[8.4, ROOM.floor, 0.1], [9.1, ROOM.floor, -1.3], [10.25, ROOM.floor, -3.6], [10.75, ROOM.floor, -5.2]], t0: A("grab") + 0.55, speed: 1.15 };
+export const WALK_DAD: Walk = { pts: [[9.15, ROOM.floor, 0.0], [9.5, ROOM.floor, -1.3], [10.5, ROOM.floor, -3.5], [10.75, ROOM.floor, -5.2]], t0: A("grab") + 0.2, speed: 1.7 };
+export const WALK_NELL: Walk = { pts: [[8.4, ROOM.floor, 0.1], [9.1, ROOM.floor, -1.3], [10.25, ROOM.floor, -3.6], [10.75, ROOM.floor, -5.2]], t0: A("grab") + 0.55, speed: 1.7 };

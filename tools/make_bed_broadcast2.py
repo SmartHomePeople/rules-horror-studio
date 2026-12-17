@@ -85,11 +85,22 @@ b0, b1 = s("breeze"), s("reveal") + 0.3; n = int((b1 - b0) * SR); t_ = np.arange
 wind = bp(rng.standard_normal(n), 120, 900) * (0.4 + 0.6 * (t_ / t_[-1])) * (0.7 + 0.3 * np.sin(2 * np.pi * 0.35 * t_))
 flut = bp(rng.standard_normal(n), 1200, 4500) * (0.5 + 0.5 * np.sin(2 * np.pi * 3.1 * t_)) ** 3 * (t_ / t_[-1])
 put(sfx, wind / rms(wind) * db(-30) + flut / rms(flut) * db(-40), b0, 1.0, 0.0)
-# three soft scratches on the glass from the other side
-for k in ("scr1", "scr2", "scr3"):
-    n = int(0.42 * SR); t_ = np.arange(n) / SR
-    sc = bp(rng.standard_normal(n), 1800, 7000) * (0.5 + 0.5 * np.sin(2 * np.pi * 32 * t_)) * np.sin(np.pi * t_ / 0.42) ** 1.5
-    put(sfx, sc / rms(sc) * db(-23), s(k), 1.0, 0.3)
+# three fingernail scratches on the glass from the other side: stick-slip grains (irregular, dry), a thin glass ring, a slow drag
+def scratch(dur, f0=3400, grain=95):
+    n = int(dur * SR); t_ = np.arange(n) / SR; u = t_ / dur
+    drag = np.sin(np.pi * u) ** 0.7 * (0.55 + 0.45 * lp(rng.standard_normal(n), 14) / (rms(lp(rng.standard_normal(n), 14)) * 3 + 1e-9))
+    pulses = np.zeros(n); k = 0
+    while k < n:
+        pulses[k:k + int(0.0012 * SR)] += rng.uniform(0.15, 1.0); k += int(SR / (grain * rng.uniform(0.5, 1.6)))
+    grains = lp(pulses, 900)
+    nz = bp(rng.standard_normal(n), 2200, 9500)
+    ring = np.sin(2 * np.pi * np.cumsum(f0 * (1.0 - 0.18 * u) + 60 * np.sin(2 * np.pi * 7 * t_)) / SR) * (0.3 + 0.7 * pulses / (pulses.max() + 1e-9))
+    y = (nz * (0.25 + grains / (grains.max() + 1e-9)) + 0.18 * ring * rms(nz)) * np.clip(drag, 0, None)
+    y += 0.3 * rms(y) * lp(rng.standard_normal(n), 700) * (grains / (grains.max() + 1e-9))   # a little body from the glass
+    return y / rms(y) * np.minimum(np.minimum(t_ / 0.03, (dur - t_) / 0.08), 1)
+for k, (d, f0) in zip(("scr1", "scr2", "scr3"), ((0.55, 3300), (0.42, 3700), (0.7, 3100))):
+    sc = scratch(d, f0)
+    put(sfx, reverb(sc, 0.7, 0.18), s(k), db(-23), 0.3)
 # the palm on the glass: one soft thump
 put(sfx, mixs(thud(150, 0.25, 0.04), 0.4 * click(900, 0.06)), s("handon"), db(-20), 0.3)
 # the reveal: the window swings in, a hard low hit, and the swell under the held smile

@@ -1,88 +1,93 @@
 VIDEO final.mp4
-SPECS 1080x1920 @ 30.000 fps, 70.90 s, 2124 frames declared
+SPECS 1080x1920 @ 30.000 fps, 68.40 s, 2049 frames declared
 AUDIO aac 48000 Hz 2ch
-DECODED 2124 frames at 180x320 (70.80 s of frames)
+DECODED 2049 frames at 180x320 (68.30 s of frames)
 
 == STRUCTURE ==
-HARD CUTS (unplanned) 9: 0:04.40(f132), 0:12.67(f380), 0:12.77(f383), 0:13.33(f400), 0:26.97(f809), 0:31.90(f957), 0:37.60(f1128), 0:41.33(f1240), 0:50.23(f1507)
+HARD CUTS (unplanned) 9: 0:04.40(f132), 0:12.67(f380), 0:12.77(f383), 0:13.30(f399), 0:25.87(f776), 0:29.37(f881), 0:35.10(f1053), 0:38.83(f1165), 0:47.73(f1432)
 FAST/TRANSITION RUNS (decorrelated >2 f -- crossfade, flash or whip, NOT cuts) 1
-  0:18.37-0:18.57 (6 f)
-FROZEN RUNS (>=12 f with no change) 7
-  0:33.50 for 0.60 s (f1005-1023)
-  0:37.00 for 0.57 s (f1110-1127)
-  0:56.87 for 1.37 s (f1706-1747)
-  0:59.37 for 0.73 s (f1781-1803)
-  1:00.13 for 0.73 s (f1804-1826)
-  1:00.90 for 1.13 s (f1827-1861)
-  1:10.20 for 0.57 s (f2106-2123)
+  0:17.27-0:17.47 (6 f)
+FROZEN RUNS (>=12 f with no change) 9
+  0:31.00 for 0.60 s (f930-948)
+  0:32.60 for 0.53 s (f978-994)
+  0:34.50 for 0.57 s (f1035-1052)
+  0:52.53 for 0.40 s (f1576-1588)
+  0:54.53 for 1.10 s (f1636-1669)
+  0:56.87 for 0.50 s (f1706-1721)
+  0:57.40 for 0.57 s (f1722-1739)
+  0:59.17 for 0.53 s (f1775-1791)
+  1:07.70 for 0.57 s (f2031-2048)
 ONE-FRAME ANOMALIES 0
 
 == IMAGE ==
-LUMA mean 0.188 (min 0.051 @0:58.73, max 0.308 @0:50.03)
-CONTRAST (std) mean 0.186; p2 0.029; p98 0.682
-SATURATION mean 0.590 (min 0.246, max 0.852)
+LUMA mean 0.187 (min 0.051 @0:56.17, max 0.295 @0:47.67)
+CONTRAST (std) mean 0.187; p2 0.030; p98 0.685
+SATURATION mean 0.597 (min 0.246, max 0.850)
 NEAR-BLACK frames 0
 BLOWN frames 0
 SHADOW CRUSH (>25% of frame under 2% luma) 0 frames
 HIGHLIGHT CLIP (>12% of frame over 98% luma) 0 frames
-LUMA FLICKER (sign-reversing frame to frame) 2 frames
-  0:13.27 (f398) amplitude 0.0045
-  0:18.40 (f552) amplitude 0.0400
+LUMA FLICKER (sign-reversing frame to frame) 3 frames
+  0:12.00 (f360) amplitude 0.0040
+  0:17.30 (f519) amplitude 0.0454
+  0:26.47 (f794) amplitude 0.0042
 
 == CAMERA ==
-MOTION MIX still 1296 (61%), drift 580 (27%), glide 170 (8%), snap 62 (3%), fast 6 (0%), cut 9 (0%)
+MOTION MIX still 1243 (61%), drift 585 (29%), glide 137 (7%), snap 68 (3%), fast 6 (0%), cut 9 (0%)
   measured at 180 px wide; 1 px here = 6.0 px at output
   camera is moving in 39% of frame gaps
   NOTE: a mean-difference metric reports most of 'drift' as still. Trust this split, not that one.
-SPEED median 0.047 px/f, p90 0.936, max 168.59 @0:18.40
-  of which PAN median 0.016 px/f, ZOOM median 0.024 px/f at the frame edge
-  zoom-only frames (pan < 0.08 but zoom >= 0.08): 295 -- these are push-ins a translation-only metric would call 'still'
+SPEED median 0.048 px/f, p90 0.720, max 147.76 @0:17.30
+  of which PAN median 0.015 px/f, ZOOM median 0.024 px/f at the frame edge
+  zoom-only frames (pan < 0.08 but zoom >= 0.08): 276 -- these are push-ins a translation-only metric would call 'still'
 STATIC HOLDS (>=8 f with a dead camera) 31
   0:00.20 for 0.27 s
   0:03.77 for 0.27 s
   0:04.07 for 0.27 s
-  0:05.13 for 0.60 s
+  0:05.13 for 0.37 s
+  0:05.57 for 0.37 s
   0:06.03 for 0.63 s
   0:06.77 for 0.97 s
+  0:08.07 for 0.27 s
   0:08.40 for 0.67 s
-  0:09.57 for 0.47 s
+  0:09.57 for 0.57 s
   0:10.47 for 0.87 s
   0:12.10 for 0.40 s
   0:14.27 for 0.33 s
-  0:14.67 for 0.37 s
-  0:15.10 for 0.43 s
-  0:15.57 for 2.80 s
-  0:18.60 for 8.33 s
-  0:32.60 for 0.27 s
-  0:33.50 for 0.60 s
-  0:35.10 for 0.57 s
-  0:36.70 for 0.87 s
-  0:38.97 for 0.37 s
-  0:41.87 for 0.40 s
-  0:42.87 for 0.37 s
-  0:44.37 for 0.33 s
-  0:44.80 for 0.63 s
-  0:46.53 for 0.37 s
-CAMERA JUMPS (>12 px/f, no cut) 18
-  0:18.40 168.6 px/f
-  0:32.53 62.1 px/f
-  0:32.90 28.0 px/f
-  0:33.17 39.1 px/f
-  0:33.43 25.0 px/f
-  0:34.13 37.1 px/f
-  0:34.53 18.0 px/f
-  0:34.87 24.3 px/f
-  0:35.70 16.0 px/f
-  0:36.00 25.8 px/f
-  0:36.50 32.2 px/f
-  0:36.63 22.3 px/f
-  0:46.47 15.3 px/f
-  0:47.33 16.2 px/f
-  0:50.63 18.6 px/f
-  0:50.87 32.9 px/f
-  0:51.17 13.1 px/f
-  0:51.80 16.0 px/f
+  0:14.63 for 0.37 s
+  0:15.10 for 2.17 s
+  0:17.50 for 8.33 s
+  0:30.10 for 0.27 s
+  0:31.00 for 0.60 s
+  0:32.60 for 0.53 s
+  0:34.20 for 0.87 s
+  0:36.47 for 0.37 s
+  0:39.47 for 0.40 s
+  0:40.37 for 0.37 s
+  0:41.87 for 0.30 s
+  0:44.03 for 0.63 s
+CAMERA JUMPS (>12 px/f, no cut) 23
+  0:12.60 16.9 px/f
+  0:17.30 147.8 px/f
+  0:29.73 26.1 px/f
+  0:30.03 28.1 px/f
+  0:30.40 28.0 px/f
+  0:30.63 30.0 px/f
+  0:30.93 25.0 px/f
+  0:31.63 45.4 px/f
+  0:32.03 18.0 px/f
+  0:32.33 38.9 px/f
+  0:32.53 21.2 px/f
+  0:33.17 16.0 px/f
+  0:33.33 13.7 px/f
+  0:33.47 19.1 px/f
+  0:33.97 32.0 px/f
+  0:34.13 22.3 px/f
+  0:40.27 19.5 px/f
+  0:44.83 16.2 px/f
+  0:48.13 21.8 px/f
+  0:48.37 32.9 px/f
 
-CONTACT SHEETS 36 written to episodes/broadcast/ep02/qa/video/sheet_*.jpg (60 frames each, frame + timestamp burned in)
+CONTACT SHEETS 35 written to episodes/broadcast/ep02/qa/video/sheet_*.jpg (60 frames each, frame + timestamp burned in)
 
 -> episodes/broadcast/ep02/qa/video/video_qa.txt and video_qa.json

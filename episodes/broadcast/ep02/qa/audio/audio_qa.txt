@@ -1,54 +1,54 @@
 AUDIO QA final.mp4
-DECODED 70.85 s mono @ 48000 Hz
+DECODED 68.35 s mono @ 48000 Hz
 
 == LEVEL ==
 INTEGRATED -14.2 LUFS   (target -14.0 LUFS)
-RANGE      5.1 LU
-TRUE PEAK  -2.3 dBFS   (ceiling -1.0 dBTP)
+RANGE      4.8 LU
+TRUE PEAK  -2.2 dBFS   (ceiling -1.0 dBTP)
 VERDICT loudness is 0.2 LU under target  (ok)
-SAMPLE PEAK +0.53 dBFS
-CLIPPED SAMPLES 782  <-- FIX
+SAMPLE PEAK +0.55 dBFS
+CLIPPED SAMPLES 847  <-- FIX
   NOTE a low-bitrate preview copy can overshoot on decode even when the master is clean.
   Check the deliverable itself before treating this as a mix defect.
 
 == SILENCE ==
 DIGITAL-SILENCE runs >=0.2 s below -60 dB: 0
-NEAR-SILENCE runs >=0.2 s below -45 dB: 0
+NEAR-SILENCE runs >=0.2 s below -45 dB: 1
+    0.00-  0.22 s (0.22 s)
 
 == NOISE FLOOR ==
-quietest 10% of the file: 60-340 Hz +18.1 dB, 2-20 kHz -30.2 dB
-HISS MARGIN low band is +48.2 dB above the high band
+quietest 10% of the file: 60-340 Hz +17.6 dB, 2-20 kHz -29.4 dB
+HISS MARGIN low band is +47.0 dB above the high band
   (ok) the quiet passages are low-frequency room, not hiss.
 
 == VOICE AGAINST THE BED ==
 measured from stems: voice.wav against bed.wav
-  nell_7      41.45s margin +11.5 dB
-  nell_8      46.11s margin +13.1 dB
-  nell_9      50.37s margin +14.6 dB
-  bc1         18.45s margin +15.1 dB
-  cta         65.98s margin +15.3 dB
-  opt_b1      62.26s margin +15.5 dB
-  opt_b2      63.54s margin +15.7 dB
-  opt_a1      59.17s margin +15.7 dB
-  nell_10     55.66s margin +16.3 dB
-  nell_6      37.71s margin +16.8 dB
-  opt_a2      60.51s margin +16.9 dB
-  nell_5      31.99s margin +17.6 dB
-  nell_4      27.12s margin +18.1 dB
-  nell_2      11.52s margin +20.8 dB
-  nell_3      14.49s margin +21.0 dB
-  nell_1       4.51s margin +21.2 dB
-  nell_h1      0.30s margin +23.4 dB
-WORST LINE nell_7 at +11.5 dB over the bed; median +16.3 dB
+  nell_7      38.94s margin +12.1 dB
+  nell_8      43.60s margin +13.6 dB
+  opt_a1      56.67s margin +14.2 dB
+  opt_b1      59.76s margin +14.3 dB
+  cta         63.47s margin +14.5 dB
+  nell_9      47.87s margin +14.5 dB
+  opt_b2      61.04s margin +14.6 dB
+  opt_a2      58.00s margin +15.3 dB
+  bc1         17.35s margin +15.5 dB
+  nell_10     53.16s margin +16.8 dB
+  nell_6      35.21s margin +17.1 dB
+  nell_5      29.48s margin +18.1 dB
+  nell_4      26.02s margin +18.4 dB
+  nell_2      11.52s margin +21.1 dB
+  nell_3      14.49s margin +21.3 dB
+  nell_1       4.50s margin +21.4 dB
+  nell_h1      0.30s margin +23.7 dB
+WORST LINE nell_7 at +12.1 dB over the bed; median +15.5 dB
   guide: under +6 dB the bed competes with the words; +9 dB and up is comfortable.
 
-SPEECH COVERAGE 68% of the running time
-DEAD AIR 32%
-  gap  16.45- 18.45 s (2.00 s) <-- long enough to lose a viewer
-  gap  29.39- 31.99 s (2.60 s) <-- long enough to lose a viewer
-  gap  39.55- 41.45 s (1.90 s) <-- long enough to lose a viewer
-  gap  44.81- 46.11 s (1.30 s) <-- long enough to lose a viewer
-  gap  48.87- 50.37 s (1.50 s) <-- long enough to lose a viewer
-  gap  52.46- 55.66 s (3.20 s) <-- long enough to lose a viewer
-  gap  56.97- 59.17 s (2.20 s) <-- long enough to lose a viewer
-  gap  68.37- 70.85 s (2.47 s) <-- long enough to lose a viewer
+SPEECH COVERAGE 71% of the running time
+DEAD AIR 29%
+  gap  28.28- 29.48 s (1.20 s) <-- long enough to lose a viewer
+  gap  37.04- 38.94 s (1.90 s) <-- long enough to lose a viewer
+  gap  42.30- 43.60 s (1.30 s) <-- long enough to lose a viewer
+  gap  46.37- 47.87 s (1.50 s) <-- long enough to lose a viewer
+  gap  49.96- 53.16 s (3.20 s) <-- long enough to lose a viewer
+  gap  54.47- 56.67 s (2.20 s) <-- long enough to lose a viewer
+  gap  65.87- 68.35 s (2.48 s) <-- long enough to lose a viewer
