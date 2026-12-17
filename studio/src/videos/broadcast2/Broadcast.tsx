@@ -89,7 +89,6 @@ const lineText = (line: string) => WORDS.filter((w) => w.line === line).map((w) 
 type Screen = { line: string; head: string; tone: "red" | "amber"; sub?: string; emph?: string };
 const SCREENS: Record<string, Screen> = {
   screen_bc1: { line: "bc1", head: "EMERGENCY BROADCAST", tone: "red", sub: "ALL STATIONS  ·  ALL CHANNELS" },
-  screen_bc2: { line: "bc2", head: "BROADCAST UPDATE", tone: "amber", sub: "ALL STATIONS  ·  ALL CHANNELS" },
 };
 const TvScreen: React.FC<{ shot: number; t: number; f: number }> = ({ shot, t, f }) => {
   const S = SHOTS[shot], sc = SCREENS[S.id];

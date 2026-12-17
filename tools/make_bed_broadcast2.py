@@ -102,7 +102,7 @@ put(sfx, reverb(imp, 1.6, 0.3), rv, db(-17))
 # the television upstairs comes on by itself: a thump, a burst of static, the hum
 n = int(0.9 * SR); t_ = np.arange(n) / SR
 st = lp(rng.standard_normal(n), 6000) * np.exp(-t_ / 0.12) + 0.5 * np.sin(2 * np.pi * 120 * t_) * np.exp(-t_ / 0.5)
-put(sfx, mixs(thud(60, 0.5, 0.1), st), s("tv2"), db(-16))
+put(sfx, reverb(thud(40, 1.2, 0.2), 1.8, 0.3), s("grin"), db(-21))
 # the vote: a slow heartbeat, then nothing
 t = s("vote")
 while t < END - 0.8:

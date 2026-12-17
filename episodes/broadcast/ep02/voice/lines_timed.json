@@ -16,20 +16,20 @@
  {
   "id": "nell_2",
   "s": 11.519,
-  "e": 14.194,
+  "e": 14.193,
   "voice": "bf_emma",
   "text": "Then, without warning, he turned around and walked away."
  },
  {
   "id": "nell_3",
-  "s": 14.494,
-  "e": 16.455,
+  "s": 14.493,
+  "e": 16.454,
   "voice": "bf_emma",
   "text": "We watched him disappear into the dark."
  },
  {
   "id": "bc1",
-  "s": 18.455,
+  "s": 18.454,
   "e": 26.521,
   "voice": "am_michael",
   "text": "Attention. If you are still inside your home, proceed to your basement immediately. Do not use the front entrance. Do not look outside."
@@ -44,20 +44,20 @@
  {
   "id": "nell_5",
   "s": 31.986,
-  "e": 37.112,
+  "e": 37.111,
   "voice": "bf_emma",
   "text": "But at the basement door, something was wrong. The small window was open. I was certain it had been locked."
  },
  {
   "id": "nell_6",
-  "s": 37.712,
-  "e": 39.549,
+  "s": 37.711,
+  "e": 39.548,
   "voice": "bf_emma",
   "text": "A cold breeze moved the curtains."
  },
  {
   "id": "nell_7",
-  "s": 41.449,
+  "s": 41.448,
   "e": 44.806,
   "voice": "bf_emma",
   "text": "Then I heard it. A soft scratching, from the other side of the window."
@@ -72,56 +72,49 @@
  {
   "id": "nell_9",
   "s": 50.373,
-  "e": 52.463,
+  "e": 52.46,
   "voice": "bf_emma",
   "text": "Someone was already inside the basement."
  },
  {
-  "id": "bc2",
-  "s": 54.763,
-  "e": 58.629,
-  "voice": "am_michael",
-  "text": "Attention. If you are hearing this message, do not enter your basement."
- },
- {
   "id": "nell_10",
-  "s": 59.429,
-  "e": 61.401,
+  "s": 55.66,
+  "e": 56.972,
   "voice": "bf_emma",
-  "text": "But it was too late. We were already there."
+  "text": "We were already down there."
  },
  {
   "id": "opt_a1",
-  "s": 63.101,
-  "e": 63.937,
+  "s": 59.172,
+  "e": 60.007,
   "voice": "bf_emma",
   "text": "Option A."
  },
  {
   "id": "opt_a2",
-  "s": 64.437,
-  "e": 65.641,
+  "s": 60.507,
+  "e": 61.713,
   "voice": "bf_emma",
   "text": "Hide in the basement."
  },
  {
   "id": "opt_b1",
-  "s": 66.191,
-  "e": 66.97,
+  "s": 62.263,
+  "e": 63.042,
   "voice": "bf_emma",
   "text": "Option B."
  },
  {
   "id": "opt_b2",
-  "s": 67.47,
-  "e": 69.206,
+  "s": 63.542,
+  "e": 65.278,
   "voice": "bf_emma",
   "text": "Escape through the basement window."
  },
  {
   "id": "cta",
-  "s": 69.906,
-  "e": 72.301,
+  "s": 65.978,
+  "e": 68.373,
   "voice": "bf_emma",
   "text": "Comment A to hide. Comment B to escape."
  }

@@ -30,7 +30,7 @@ const G_CELLAR: GradeParams = { ky: [0, 0.07, 0.2, 0.46, 0.75, 0.92, 1], sat: [0
 export const LIGHTS: Record<LightName, Preset> = {
   // the basement: moon through one small window, almost nothing else
   cellar: { az: 105, el: 10, lit: [0.42, 0.52, 0.86], shade: [0.04, 0.045, 0.1], lift: [0.012, 0.016, 0.04], lambert: 0.4, sideK: 0.85, term: 0.2,
-    charTint: [0.62, 0.7, 1.0], charShade: 0.8, charGrad: 0.08, bodyGrad: 0.2, sideTint: [0.7, 0.76, 1.0], fogNear: 80, fogFar: 400, sunCol: "#a9c0ff", sunI: 1.3, sat: 1.0, grade: G_CELLAR },
+    charTint: [0.62, 0.7, 1.0], charShade: 0.8, charGrad: 0.08, bodyGrad: 0.2, sideTint: [0.7, 0.76, 1.0], fogNear: 1.2, fogFar: 7.5, sunCol: "#a9c0ff", sunI: 1.3, sat: 1.0, grade: G_CELLAR },
   // the road at night, thick: he fades into it
   deepnight: { az: 150, el: 28, lit: [0.5, 0.62, 1.0], shade: [0.07, 0.09, 0.2], lift: [0.02, 0.03, 0.08], lambert: 0.3, sideK: 0.84, term: 0.15,
     charTint: [0.66, 0.74, 1.0], charShade: 0.84, charGrad: 0.08, bodyGrad: 0.2, sideTint: [0.75, 0.8, 1.0], fogNear: 5, fogFar: 26, sunCol: "#b9c8ff", sunI: 1.5, sat: 1.0, grade: G_NIGHT },
@@ -97,6 +97,19 @@ const glowTex = () => ctex("bcGlow", 256, 256, (g) => {
   gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.35, "rgba(255,255,255,0.4)"); gr.addColorStop(1, "rgba(255,255,255,0)");
   g.fillStyle = gr; g.fillRect(0, 0, 256, 256);
 });
+const grinTex = () => ctex("bcGrin", 512, 320, (g, r) => {
+  const bl = g.createRadialGradient(256, 160, 10, 256, 160, 158); bl.addColorStop(0, "rgba(0,0,6,0.95)"); bl.addColorStop(0.6, "rgba(0,0,6,0.6)"); bl.addColorStop(1, "rgba(0,0,6,0)");
+  g.fillStyle = bl; g.fillRect(0, 0, 512, 320);
+  g.shadowColor = "#fff"; g.shadowBlur = 22; g.fillStyle = "#fff";
+  for (const ex of [176, 336]) { g.beginPath(); g.ellipse(ex, 104, 19, 23, 0, 0, Math.PI * 2); g.fill(); }
+  const P = (u: number): [number, number] => [52 + 408 * u, 168 + 92 * Math.sin(u * Math.PI) - 18 * Math.pow(Math.abs(u - 0.5) * 2, 3)];
+  g.shadowBlur = 8; g.strokeStyle = "#fff"; g.lineWidth = 3; g.lineCap = "round"; g.beginPath();
+  for (let i = 0; i <= 60; i++) { const [x, y] = P(i / 60); i ? g.lineTo(x, y) : g.moveTo(x, y); } g.stroke();
+  for (let i = 0; i < 30; i++) { const u = 0.03 + 0.94 * (i + r() * 0.5) / 30, [x, y] = P(u), h = (10 + 30 * Math.sin(u * Math.PI)) * (0.55 + 0.7 * r()); g.lineWidth = 3 + 3 * r();
+    g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 4, y - h); g.stroke();
+    if (r() < 0.8) { g.lineWidth = 3 + 3 * r(); const h2 = h * (0.5 + 0.6 * r()); g.beginPath(); g.moveTo(x + 3, y + 1); g.lineTo(x + 3 + (r() - 0.5) * 4, y + h2); g.stroke(); } }
+  g.lineWidth = 2.5; for (const u of [0.3, 0.52, 0.7]) { const [x, y] = P(u); g.beginPath(); g.moveTo(x, y + 36); g.lineTo(x, y + 60 + 40 * r()); g.stroke(); }
+});
 const dustTex = () => ctex("bcDust", 32, 32, (g) => {
   const gr = g.createRadialGradient(16, 16, 0, 16, 16, 16); gr.addColorStop(0, "rgba(255,255,255,0.9)"); gr.addColorStop(1, "rgba(255,255,255,0)");
   g.fillStyle = gr; g.fillRect(0, 0, 32, 32);
@@ -162,8 +175,8 @@ const castFor = (shot: string, t: number): Pose[] => {
     }
     case "cellar_in": return cellarFam(FAM6);
     case "breeze": case "scratch": case "hand": return [];
-    case "reveal": return [{ kid: "easton", p: EASTON_B, view: "front", fo: { mode: "stand", expr: "fixed", look: 0 } }];
-    case "trapped": case "vote": return [...cellarFam(FAM12), { kid: "easton", p: EASTON_B2, view: "front", fo: { mode: "stand", expr: "fixed", look: 0 } }];
+    case "reveal": return [];
+    case "trapped": case "vote": return [];
     default: return [];
   }
 };
@@ -227,7 +240,7 @@ export class BroadcastWorld {
   private hand: Fx | null = null;
   private sway: { g: THREE.Group; ph: number }[] = [];
   private cellar = new THREE.Group(); private cdoor = new THREE.Group(); private curtain!: THREE.Mesh; private curtain0!: Float32Array;
-  private halo!: THREE.Mesh; private lowSash = new THREE.Group(); private upSash = new THREE.Group(); private spill!: THREE.MeshBasicMaterial; private moon!: THREE.MeshBasicMaterial; private moonGlow!: THREE.MeshBasicMaterial;
+  private halo!: THREE.Mesh; private mist: THREE.Mesh[] = []; private lowSash = new THREE.Group(); private upSash = new THREE.Group(); private spill!: THREE.MeshBasicMaterial; private moon!: THREE.MeshBasicMaterial; private moonGlow!: THREE.MeshBasicMaterial;
 
   constructor() {
     const R = this.root;
@@ -453,8 +466,10 @@ export class BroadcastWorld {
       for (let k = 0; k < ix.length; k += 3) { const cols = [ix[k], ix[k + 1], ix[k + 2]].map((v) => v % 11); if (cols.every((c) => c <= 2) || cols.every((c) => c >= 8)) keep.push(ix[k], ix[k + 1], ix[k + 2]); }
       cg.setIndex(keep); }
     this.curtain = new THREE.Mesh(cg, lam("bccurt", () => ({ color: "#9a90b4", side: THREE.DoubleSide }))); this.curtain0 = new Float32Array(cg.attributes.position.array); C.add(this.curtain);
-    this.halo = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.6), new THREE.MeshBasicMaterial({ map: glowTex(), color: "#7f9cff", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.0, fog: false }));
-    this.halo.position.set(EASTON_B[0] + 0.5, 1.0, EASTON_B[2] - 0.35); this.halo.rotation.y = -Math.PI / 2 + 0.5; this.halo.layers.set(NOINK); this.halo.renderOrder = 2; C.add(this.halo);
+    this.mist = [1.6, 2.4, 3.1].map((dx) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(7, 4.2), new THREE.MeshBasicMaterial({ color: "#2c3c78", transparent: true, depthWrite: false, opacity: 0.3, fog: false }));
+      m.rotation.y = -Math.PI / 2; m.position.set(BX + dx, 1.4, 0); m.layers.set(NOINK); m.renderOrder = 1; C.add(m); return m; });
+    this.halo = new THREE.Mesh(new THREE.PlaneGeometry(1.15, 0.72), new THREE.MeshBasicMaterial({ map: grinTex(), transparent: true, depthWrite: false, opacity: 0.0, fog: false }));
+    this.halo.rotation.y = -Math.PI / 2; this.halo.layers.set(NOINK); this.halo.renderOrder = 2; C.add(this.halo);
     const rod = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 1.3), trim); rod.position.set(x1 - 0.1, BWIN.y1 + 0.12, 0); C.add(rod);
     C.traverse((o) => { o.castShadow = false; });
   }
@@ -487,7 +502,7 @@ export class BroadcastWorld {
     NIGHT_SKY.sky.forEach((h, k) => untone(h, su["c" + k].value));
     const e = NIGHT_SKY.skyE.map((d) => THREE.MathUtils.degToRad(d)); su.e.value.set(e[1], e[2], e[3], e[4]);
     this.sky.position.copy(cam.position);
-    untone(NIGHT_SKY.fog, this.fog.color); this.fog.near = P.fogNear; this.fog.far = P.fogFar; scene.fog = this.fog; scene.background = null;
+    untone(s.light === "cellar" ? "#2e3f78" : NIGHT_SKY.fog, this.fog.color); this.fog.near = P.fogNear; this.fog.far = P.fogFar; scene.fog = this.fog; scene.background = null;
     // ---- the TV screen and the light it throws ----
     const tvc = new THREE.Color(Math.min(2.6, tv[0] * 1.2), Math.min(2.6, tv[1] * 1.2), Math.min(2.6, tv[2] * 1.2));
     this.tvScreen.color.copy(tvc).multiplyScalar(1.4);
@@ -509,7 +524,10 @@ export class BroadcastWorld {
     // ---- the basement window and its curtain ----
     const breeze = smooth((t - ls("breeze")) / 1.2) * 0.9 + 0.1, reveal = smooth((t - ls("reveal")) / 0.35);
     const shiver = [ls("scr1"), ls("scr2"), ls("scr3")].reduce((m, c) => Math.max(m, t >= c && t < c + 0.35 ? 1 - (t - c) / 0.35 : 0), 0) * Math.sin(t * 90) * 0.008;
-    (this.halo.material as THREE.MeshBasicMaterial).opacity = 0.42 * reveal * (0.9 + 0.1 * Math.sin(t * 1.3));
+    { const g0 = ls("grin"), gm = this.halo.material as THREE.MeshBasicMaterial, near = Math.min(1, Math.max(0, (t - g0) / 5)), v = Math.min(1, Math.max(0, (t - ls("vote")) / 12));
+      gm.opacity = smooth((t - g0) / 0.9) * (0.5 + 0.3 * near) * (0.92 + 0.08 * Math.sin(t * 2.1));
+      this.halo.position.set(BX + 4.6 - 0.8 * near - 0.4 * v, 1.5 + 0.03 * Math.sin(t * 0.8), -1.0 + 0.08 * Math.sin(t * 0.5));
+      this.mist.forEach((m, k) => { (m.material as THREE.MeshBasicMaterial).opacity = 0.27 + 0.05 * Math.sin(t * 0.6 + k * 2); m.position.z = 0.12 * Math.sin(t * 0.3 + k * 1.7); m.visible = s.stage === "cellar" || s.stage === "vote"; }); }
     this.upSash.rotation.z = -1.05 + 0.04 * Math.sin(t * 1.1); this.lowSash.rotation.z = reveal * 1.25 + shiver;
     { const pos = this.curtain.geometry.attributes.position.array as Float32Array, y1 = BWIN.y1 + 0.1;
       for (let k = 0; k < pos.length / 3; k++) {

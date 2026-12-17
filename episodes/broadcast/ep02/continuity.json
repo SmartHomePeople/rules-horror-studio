@@ -10,8 +10,7 @@
   "breeze": "a cold breeze moves the curtains",
   "scratching": "a soft scratching from the other side of the window",
   "hand": "a hand on the glass from the outside",
-  "figure_inside": "someone is already inside the basement with them",
-  "bulletin_warns": "bulletin: do not enter your basement (too late)"
+  "figure_inside": "someone is already inside the basement with them"
  },
  "events": [
   {
@@ -122,20 +121,10 @@
    ]
   },
   {
-   "id": "bc2",
-   "actor": "broadcast",
-   "requires": [
-    "figure_inside"
-   ],
-   "delivers": [
-    "bulletin_warns"
-   ]
-  },
-  {
    "id": "nell_10",
    "actor": "nell",
    "requires": [
-    "bulletin_warns"
+    "figure_inside"
    ]
   }
  ]

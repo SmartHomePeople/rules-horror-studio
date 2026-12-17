@@ -99,3 +99,9 @@ rewards B (the family is alive and together) and still leaves them in danger, so
   cue timing, five reviewers on Sonnet, creative director last. Stills at 0.5 scale first. Do not redo the look study.
 - Talking mouths: Nell is the only on-screen speaker and she is narrating over shots where she is mostly in frame;
   animate her mouth only when she is on screen, as in Part 1.
+
+
+## Owner revision (round 3)
+- Second broadcast removed. Only the first bulletin ("go to the basement") exists. nell_10 is now "We were already down there."
+- The basement is misty: you cannot see the far end of the room.
+- The neighbour is never shown in the basement. A pale-eyed toothy grin (reference image supplied by the owner) shows far off in the mist from Nell's point of view; the family and the grin are never in the same frame, so the viewer cannot tell hiding is pointless from the picture alone.

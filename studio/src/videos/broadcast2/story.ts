@@ -89,15 +89,13 @@ export const SHOTS: ShotDef[] = [
     [A("nell_7") - 0.1, c([BX + 3.5, 1.55, 0.3], [BX + 6, 1.7, 0.0], 50)], [A("nell_8") - 0.1, c([BX + 3.7, 1.55, 0.25], [BX + 6, 1.7, 0.0], 47)]),
   S(9, "hand", A("nell_8") - 0.1, "cellar", "cellar", 4, "Nell steps closer: on the other side of the glass, a hand pressed to the pane",
     [A("nell_8") - 0.1, c([BX + 3.7, 1.55, 0.25], [BX + 6, 1.7, 0.0], 47)], [A("reveal") - 0.05, c([BX + 3.9, 1.55, 0.18], [BX + 6, 1.7, 0.0], 45)]),
-  S(10, "reveal", A("reveal") - 0.05, "cellar", "cellar", 5, "the window swings open; the hand is gone; in the corner the smiling neighbour; then a slow push in until he fills the frame",
-    [A("reveal") - 0.05, c([BX + 0.7, 1.35, 1.4], [BX + 5.0, 1.35, -0.62], 61)], [A("reveal") + 0.9, c([BX + 0.8, 1.35, 1.3], [BX + 5.0, 1.35, -0.7], 58)],
-    [A("tv2") - 0.1, c([BX + 2.5, 1.4, -0.1], [BX + 4.35, 1.28, -1.45], 54)]),
-  S(11, "screen_bc2", A("tv2") - 0.1, "alert", "screen", 0, "the television, upstairs, switches itself on: banner",
-    [A("tv2") - 0.1, c([9, 1, -1], [9, 1, -4], 40)], [A("nell_10") - 0.1, c([9, 1, -1], [9, 1, -4], 40)]),
-  S(12, "trapped", A("nell_10") - 0.1, "cellar", "cellar", 6, "from the stairs: the three at the bottom, the open window behind them, the smiling neighbour closer",
-    [A("nell_10") - 0.1, c([BX + 0.7, 1.35, -0.95], [BX + 4.6, 1.2, -0.95], 60)], [A("vote"), c([BX + 1.0, 1.35, -0.95], [BX + 4.6, 1.2, -0.95], 52)]),
-  S(13, "vote", A("vote"), "cellar", "vote", 0, "the A/B card, equal weight, A on the left",
-    [A("vote"), c([BX + 0.8, 1.35, -0.95], [BX + 4.6, 1.2, -0.95], 54)], [END_T, c([BX + 0.8, 1.35, -0.95], [BX + 4.6, 1.2, -0.95], 54)]),
+  S(10, "reveal", A("reveal") - 0.05, "cellar", "cellar", 5, "the window swings open, the hand is gone; Nell's eyes go into the mist: two pale eyes and a wide grin far off in it. Nobody else in frame",
+    [A("reveal") - 0.05, c([BX + 0.7, 1.35, 1.4], [BX + 5.0, 1.35, -0.62], 61)], [A("grin") - 0.4, c([BX + 0.9, 1.35, 0.9], [BX + 5.0, 1.45, -0.9], 54)],
+    [A("nell_10") - 0.1, c([BX + 1.3, 1.4, 0.3], [BX + 4.4, 1.5, -1.0], 48)]),
+  S(11, "trapped", A("nell_10") - 0.1, "cellar", "cellar", 6, "still Nell's view: the grin in the mist, nearer",
+    [A("nell_10") - 0.1, c([BX + 1.3, 1.4, 0.3], [BX + 4.2, 1.5, -1.0], 46)], [A("vote"), c([BX + 1.5, 1.4, 0.2], [BX + 4.0, 1.5, -1.0], 44)]),
+  S(12, "vote", A("vote"), "cellar", "vote", 0, "the A/B card, equal weight, A on the left; the grin faint behind it",
+    [A("vote"), c([BX + 1.5, 1.4, 0.2], [BX + 3.9, 1.5, -1.0], 44)], [END_T, c([BX + 1.7, 1.4, 0.2], [BX + 3.7, 1.5, -1.0], 44)]),
 ];
 export const SHOT_START = SHOTS.map((s, i) => (i === 0 ? 0 : Math.round(s.t0 * FPS)));
 export const shotAt = (f: number) => {

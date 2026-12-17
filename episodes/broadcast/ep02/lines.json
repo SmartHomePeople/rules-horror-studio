@@ -70,15 +70,9 @@
    "pause": 1.2
   },
   {
-   "id": "bc2",
-   "voice": "am_michael",
-   "text": "Attention. If you are hearing this message, do not enter your basement.",
-   "pause": 0.8
-  },
-  {
    "id": "nell_10",
    "voice": "bf_emma",
-   "text": "But it was too late. We were already there.",
+   "text": "We were already down there.",
    "pause": 1.0
   },
   {
