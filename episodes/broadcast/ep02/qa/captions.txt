@@ -1,0 +1,7 @@
+CAPTION QA
+180 caption words across 18 lines
+suppressed on purpose (not checked for coverage): bc1, bc2, cta, opt_a1, opt_a2, opt_b1, opt_b2
+
+no caption defects found
+
+SUMMARY clean

@@ -257,7 +257,7 @@ const VoteCard: React.FC<{ t: number }> = ({ t }) => {
   );
   return (
     <AbsoluteFill style={{ alignItems: "center", top: 330 }}>
-      <div style={{ width: 1000, transform: `scale(${1 + 0.04 * clamp((t - t0) / 12.5)}) translateY(${-16 * clamp((t - t0) / 12.5)}px)`, transformOrigin: "50% 40%" }}>
+      <div style={{ width: 1000, transform: `scale(${1 + 0.09 * clamp((t - t0) / 12)}) translateY(${-30 * clamp((t - t0) / 12)}px)`, transformOrigin: "50% 40%" }}>
         <div style={{ fontFamily: FONT, fontSize: 82, color: "#fff", textAlign: "center", textShadow: outline(6), opacity: k(0), marginBottom: 56 }}>WHAT SHOULD THEY DO?</div>
         <div style={{ display: "flex", justifyContent: "space-between" }}>
           {card("A", "HIDE IN THE BASEMENT", "", kAt(ls("optA")))}
