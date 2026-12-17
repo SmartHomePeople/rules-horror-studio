@@ -1,0 +1,41 @@
+AUDIO QA final.mp4
+DECODED 63.62 s mono @ 48000 Hz
+
+== LEVEL ==
+INTEGRATED -15.1 LUFS   (target -14.0 LUFS)
+RANGE      1.9 LU
+TRUE PEAK  -1.1 dBFS   (ceiling -1.0 dBTP)
+VERDICT loudness is 1.1 LU under target  <-- FIX
+SAMPLE PEAK -1.24 dBFS
+CLIPPED SAMPLES 0
+
+== SILENCE ==
+DIGITAL-SILENCE runs >=0.2 s below -60 dB: 0
+NEAR-SILENCE runs >=0.2 s below -45 dB: 0
+
+== NOISE FLOOR ==
+quietest 10% of the file: 60-340 Hz +27.0 dB, 2-20 kHz -2.2 dB
+HISS MARGIN low band is +29.2 dB above the high band
+  (ok) the quiet passages are low-frequency room, not hiss.
+
+== VOICE AGAINST THE BED ==
+measured from stems: voice.wav against bed.wav
+  n10         46.63s margin  +6.4 dB  <-- thin
+  n7          28.78s margin  +6.4 dB  <-- thin
+  n8          32.79s margin  +6.8 dB  <-- thin
+  n6          21.89s margin  +7.4 dB  <-- thin
+  n13         57.27s margin  +7.9 dB  <-- thin
+  n11         49.34s margin  +8.2 dB  <-- thin
+  n9          34.83s margin  +8.5 dB  <-- thin
+  n12         55.06s margin  +8.6 dB  <-- thin
+  n1           0.00s margin  +9.2 dB
+  n2           3.26s margin +10.7 dB
+  n4          13.49s margin +11.0 dB
+  n3          11.21s margin +11.4 dB
+  n5          18.02s margin +11.8 dB
+  n5b         18.94s margin +14.4 dB
+WORST LINE n10 at +6.4 dB over the bed; median +8.5 dB
+  guide: under +6 dB the bed competes with the words; +9 dB and up is comfortable.
+
+SPEECH COVERAGE 95% of the running time
+DEAD AIR 5%

@@ -1,0 +1,87 @@
+VIDEO final.mp4
+SPECS 1080x1920 @ 30.000 fps, 63.63 s, 1909 frames declared
+AUDIO aac 24000 Hz 1ch
+DECODED 1909 frames at 180x320 (63.63 s of frames)
+
+== STRUCTURE ==
+HARD CUTS (unplanned) 21: 0:00.80(f24), 0:03.00(f90), 0:03.40(f102), 0:04.97(f149), 0:05.03(f151), 0:09.93(f298), 0:10.00(f300), 0:11.00(f330), 0:11.07(f332), 0:17.73(f532), 0:17.87(f536), 0:17.93(f538), 0:18.00(f540), 0:21.87(f656), 0:22.33(f670), 0:32.70(f981), 0:46.53(f1396), 0:46.63(f1399), 0:49.00(f1470), 0:57.27(f1718), 1:03.53(f1906)
+FAST/TRANSITION RUNS (decorrelated >2 f -- crossfade, flash or whip, NOT cuts) 4
+  0:07.70-0:08.00 (9 f)
+  0:08.07-0:08.47 (12 f)
+  0:21.43-0:21.57 (4 f)
+  0:56.97-0:57.07 (3 f)
+FROZEN RUNS (>=12 f with no change) 0
+ONE-FRAME ANOMALIES 0
+
+== IMAGE ==
+LUMA mean 0.487 (min 0.000 @1:03.53, max 0.860 @0:49.00)
+CONTRAST (std) mean 0.189; p2 0.110; p98 0.822
+SATURATION mean 0.355 (min 0.000, max 0.730)
+NEAR-BLACK frames 3 first 1:03.53
+BLOWN frames 0
+SHADOW CRUSH (>25% of frame under 2% luma) 3 frames, first 1:03.53
+HIGHLIGHT CLIP (>12% of frame over 98% luma) 1 frames, first 0:04.93
+LUMA FLICKER (sign-reversing frame to frame) 34 frames
+  0:03.13 (f94) amplitude 0.0078
+  0:03.23 (f97) amplitude 0.0289
+  0:03.27 (f98) amplitude 0.0289
+  0:03.30 (f99) amplitude 0.0449
+  0:03.37 (f101) amplitude 0.0170
+  0:03.40 (f102) amplitude 0.0048
+  0:03.43 (f103) amplitude 0.0048
+  0:04.97 (f149) amplitude 0.0324
+  0:05.07 (f152) amplitude 0.0044
+  0:08.60 (f258) amplitude 0.0045
+  0:09.93 (f298) amplitude 0.0303
+  0:11.03 (f331) amplitude 0.0225
+  0:17.93 (f538) amplitude 0.0206
+  0:19.27 (f578) amplitude 0.0045
+  0:21.47 (f644) amplitude 0.0100
+  0:21.50 (f645) amplitude 0.0100
+  0:21.57 (f647) amplitude 0.0353
+  0:21.60 (f648) amplitude 0.0046
+  0:21.63 (f649) amplitude 0.0046
+  0:21.67 (f650) amplitude 0.0371
+  0:21.70 (f651) amplitude 0.0378
+  0:21.77 (f653) amplitude 0.0116
+  0:21.80 (f654) amplitude 0.0116
+  0:21.90 (f657) amplitude 0.0072
+  0:22.33 (f670) amplitude 0.0284
+
+== CAMERA ==
+MOTION MIX still 167 (9%), drift 419 (22%), glide 742 (39%), snap 531 (28%), fast 28 (1%), cut 21 (1%)
+  measured at 180 px wide; 1 px here = 6.0 px at output
+  camera is moving in 90% of frame gaps
+  NOTE: a mean-difference metric reports most of 'drift' as still. Trust this split, not that one.
+SPEED median 1.318 px/f, p90 10.086, max 187.42 @0:03.23
+  of which PAN median 0.388 px/f, ZOOM median 0.624 px/f at the frame edge
+  zoom-only frames (pan < 0.08 but zoom >= 0.08): 159 -- these are push-ins a translation-only metric would call 'still'
+STATIC HOLDS (>=8 f with a dead camera) 5
+  0:15.90 for 0.33 s
+  0:33.57 for 0.27 s
+  0:38.13 for 0.50 s
+  0:38.77 for 0.33 s
+  0:39.13 for 3.33 s
+CAMERA JUMPS (>12 px/f, no cut) 148
+  0:03.13 97.5 px/f
+  0:03.17 32.3 px/f
+  0:03.20 51.4 px/f
+  0:03.23 187.4 px/f
+  0:04.93 32.2 px/f
+  0:07.77 12.1 px/f
+  0:07.80 12.2 px/f
+  0:07.83 13.8 px/f
+  0:07.87 14.0 px/f
+  0:07.90 14.1 px/f
+  0:07.93 14.8 px/f
+  0:07.97 14.7 px/f
+  0:08.00 13.1 px/f
+  0:08.20 14.1 px/f
+  0:08.27 14.8 px/f
+  0:08.30 15.3 px/f
+  0:08.60 12.1 px/f
+  0:08.63 13.8 px/f
+  0:09.73 14.6 px/f
+  0:10.20 12.4 px/f
+
+CONTACT SHEETS 32 written to episodes/why/ep01/qa10/sheet_*.jpg (60 frames each, frame + timestamp burned in)
