@@ -57,6 +57,9 @@ All take a rendered file and write both a human report and JSON. No OpenCV, no s
 # every frame: structure, cuts, freezes, one-frame pops, flicker, colour, camera pan AND zoom
 python scripts/qa_video.py render.mp4 qa/ --shots shots.json --sheets
 
+# voice gaps: flags any silence over the limit, longer if people are walking
+python scripts/qa_pacing.py voice/lines_timed.json --max-gap 1.2
+
 # loudness, true peak, clipping, dead air, hiss, and per-line voice-to-bed margin
 python scripts/qa_audio.py render.mp4 qa/ --timing voice/lines_timed.json \
        [--voice voice.wav --bed bed.wav]      # stems give the only honest margin figure

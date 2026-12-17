@@ -71,3 +71,9 @@ the only pause long enough to scroll on" is a finding.
 
 You **flag**; you do not block. A HIGH from you must be answered by the creative director in writing, but it
 does not stop a release on its own.
+
+
+## Added after Broadcast ep2 (owner rules)
+- List every stretch with no spoken line over 1.2 s and what is on screen. A walking or travelling shot with a
+  long voiceless gap is a HIGH: the viewer scrolls. Pure scare holds may run to 2-3 s, once.
+- Check the film is within the series length target; if it is shorter, say so rather than demanding padding.

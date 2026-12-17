@@ -63,6 +63,18 @@ dialogue, missing effects, mistimed effects, unnatural silence, voice/music over
 - Every line should sit at least 9 dB over the bed. Under 6 dB the bed is competing with the words.
 - A low-bitrate preview can overshoot on decode. Judge clipping on the deliverable, not the review copy.
 
+### Sound effects must sound like the real thing (owner feedback, Broadcast ep2)
+
+A synthetic effect that is "noise with an envelope" reads as fake. Build each one from how it is really made.
+
+- **Scratching** (nail, claw, glass, wood): stick-slip. Irregular dry grains at 60-130 per second with random
+  amplitude, a thin ring in the 3-4 kHz band that glides down in pitch, a slow drag envelope, a little body.
+  Never a smooth sine-modulated noise burst. Vary each instance (length, pitch) so three scratches are not one clip.
+- **Footsteps, doors, cloth, breath**: vary every instance; never loop one sample.
+- Tie an effect to the word or beat it belongs to, and keep it audible (about 8-11 dB under the voice, not 20).
+- Before shipping, name what each effect is meant to be in a line and check the synthesis does that. If you
+  cannot hear it, mark it `UNVERIFIED BY EAR` in the report; do not call it done.
+
 ## 4. Visuals and animation
 
 Not a slideshow of images with zoom on them. Real movement.
@@ -90,6 +102,21 @@ Every second earns its place.
 - **No static sequence.** Every hold creeps. A flat hold reads as a freeze to a viewer and to QA.
 - No long stretch without new information. Over ~1.2 s with no story event is a hole.
 - Momentum is maintained to the final frame.
+- **Movement scenes are short and the voice keeps going (owner rule).** When someone walks (a neighbour
+  leaving, a parent carrying a child to the basement), do not give the walk its full real-time length in silence.
+  Keep any stretch with no voice under about 1.2 s while people walk; at most 2 s for a pure scare beat, and one
+  such hold per film. Speed the walk up (about 1.6-1.8 m/s for a hurried walk), shorten the path, or cut away
+  mid-walk, rather than padding a pause. A viewer who hears nothing for 2-3 s scrolls away. Run
+  `scripts/qa_pacing.py` on the timed lines and fix every flag before rendering.
+- A shorter film than the target is better than dead air. Say so in the report; never pad.
+
+### Recurring-villain look (interactive horror)
+
+Once the owner supplies a reference for the creature or smile, apply it to **every** appearance in the film:
+the 3D cards, any 2D feed or overlay drawing, covers and cut-away faces. Search the code for every place the
+character's face is drawn (cards, phone/camera feeds, thumbnails) before you call the change done.
+Hide-and-seek stakes: never put the family and the threat in the same frame if that makes the right vote
+obvious; imply presence (mist, eyes, a grin far off) instead.
 
 ## 6. Captions
 

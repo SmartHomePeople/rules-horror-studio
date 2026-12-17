@@ -73,3 +73,9 @@ proposed fix, and whether it needs a re-record, a re-mix or a re-time.
 
 **Blocking.** Dialogue that cannot be understood, constant hiss, clipping on the deliverable, or music burying
 a line is CRITICAL and stops the release.
+
+
+## Added after Broadcast ep2 (owner rules)
+- For every synthesized effect, state what real sound it imitates and judge the *method* (see PRODUCTION_STANDARDS
+  section 3, sound effects). A smooth modulated noise burst standing in for scratching, steps or doors is a
+  MEDIUM. Mark how it sounds `UNVERIFIED BY EAR` if you cannot listen.
