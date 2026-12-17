@@ -40,7 +40,7 @@ if (process.env.BC_DIR === "broadcast2") {
   for (const k of Object.keys(SUBJ)) delete SUBJ[k];
   Object.assign(SUBJ, {
     stare: [B("Easton knees-up", 3.75, 0.6, 3.02, 0.3, 1.3)], cellar_in: [W("window")], breeze: [W("window")], scratch: [W("window")], hand: [B("palm", BX + 6, 1.3, 0, 0.2, 0.4)],
-    reveal: [W("window"), B("Easton in the corner", BX + 4.35, 0.2, -1.45, 0.3, 1.5)], trapped: [B("Easton behind them", BX + 4.6, 0.2, -0.95, 0.3, 1.5)],
+    reveal: [B("Easton in the corner", BX + 4.35, 0.2, -1.45, 0.3, 1.55)], trapped: [B("Easton behind them", BX + 4.6, 0.2, -0.95, 0.3, 1.5)],
   });
 }
 const proj = (cam, p) => {

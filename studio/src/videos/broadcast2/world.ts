@@ -227,7 +227,7 @@ export class BroadcastWorld {
   private hand: Fx | null = null;
   private sway: { g: THREE.Group; ph: number }[] = [];
   private cellar = new THREE.Group(); private cdoor = new THREE.Group(); private curtain!: THREE.Mesh; private curtain0!: Float32Array;
-  private lowSash = new THREE.Group(); private upSash = new THREE.Group(); private spill!: THREE.MeshBasicMaterial; private moon!: THREE.MeshBasicMaterial; private moonGlow!: THREE.MeshBasicMaterial;
+  private halo!: THREE.Mesh; private lowSash = new THREE.Group(); private upSash = new THREE.Group(); private spill!: THREE.MeshBasicMaterial; private moon!: THREE.MeshBasicMaterial; private moonGlow!: THREE.MeshBasicMaterial;
 
   constructor() {
     const R = this.root;
@@ -453,6 +453,8 @@ export class BroadcastWorld {
       for (let k = 0; k < ix.length; k += 3) { const cols = [ix[k], ix[k + 1], ix[k + 2]].map((v) => v % 11); if (cols.every((c) => c <= 2) || cols.every((c) => c >= 8)) keep.push(ix[k], ix[k + 1], ix[k + 2]); }
       cg.setIndex(keep); }
     this.curtain = new THREE.Mesh(cg, lam("bccurt", () => ({ color: "#9a90b4", side: THREE.DoubleSide }))); this.curtain0 = new Float32Array(cg.attributes.position.array); C.add(this.curtain);
+    this.halo = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 2.6), new THREE.MeshBasicMaterial({ map: glowTex(), color: "#7f9cff", transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, opacity: 0.0, fog: false }));
+    this.halo.position.set(EASTON_B[0] + 0.5, 1.0, EASTON_B[2] - 0.35); this.halo.rotation.y = -Math.PI / 2 + 0.5; this.halo.layers.set(NOINK); this.halo.renderOrder = 2; C.add(this.halo);
     const rod = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.03, 1.3), trim); rod.position.set(x1 - 0.1, BWIN.y1 + 0.12, 0); C.add(rod);
     C.traverse((o) => { o.castShadow = false; });
   }
@@ -507,6 +509,7 @@ export class BroadcastWorld {
     // ---- the basement window and its curtain ----
     const breeze = smooth((t - ls("breeze")) / 1.2) * 0.9 + 0.1, reveal = smooth((t - ls("reveal")) / 0.35);
     const shiver = [ls("scr1"), ls("scr2"), ls("scr3")].reduce((m, c) => Math.max(m, t >= c && t < c + 0.35 ? 1 - (t - c) / 0.35 : 0), 0) * Math.sin(t * 90) * 0.008;
+    (this.halo.material as THREE.MeshBasicMaterial).opacity = 0.42 * reveal * (0.9 + 0.1 * Math.sin(t * 1.3));
     this.upSash.rotation.z = -1.05 + 0.04 * Math.sin(t * 1.1); this.lowSash.rotation.z = reveal * 1.25 + shiver;
     { const pos = this.curtain.geometry.attributes.position.array as Float32Array, y1 = BWIN.y1 + 0.1;
       for (let k = 0; k < pos.length / 3; k++) {
