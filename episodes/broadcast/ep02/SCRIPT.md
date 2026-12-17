@@ -60,9 +60,9 @@ Every hold creeps (no flat holds).
 WHAT SHOULD THEY DO?
 
    A                          B
-   HIDE IN THE BASEMENT       ESCAPE THROUGH
-                              THE BASEMENT WINDOW
+   HIDE IN THE BASEMENT       ESCAPE THROUGH THE WINDOW
 ```
+(no sub-lines: the owner's two options as written; the cards are equal in size, border and weight.)
 
 Equal weight, A on the left, no tick, no highlight. Each card appears as its option is narrated (headline first), then both
 are equal; "COMMENT A OR B" appears with the closing prompt. Captions are suppressed on the banner lines (`bc1`, `bc2`)
